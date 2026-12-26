@@ -1,0 +1,214 @@
+---
+title: "V2Ray JSON 配置结构：顶层字段、最小示例与内核校验命令"
+description: "逐项对照 V2Fly v4、v5 与 Xray 官方文档列出的顶层字段，给出一份只监听 127.0.0.1 的最小结构示例，整理尾逗号、注释、引号等 JSON 语法错误，并分别列出 V2Fly 与 Xray 校验配置文件的命令写法。"
+h1: "V2Ray JSON 配置文件：从顶层字段到内核校验"
+navLabel: "JSON 配置结构"
+keyword: "V2Ray JSON 配置"
+section: config
+priority: P1
+template: doc
+lead: "一份能用的配置要过三关：JSON 语法没错、字段是所用内核认识的、填的内容与服务器对得上。本页先看两份官方文档各列了哪些顶层字段，再给一份只在本机监听的最小示例，最后说明怎样让内核自己告诉你文件有没有问题。"
+published: 2026-12-24
+updated: 2026-12-24
+appliesTo: "V2Ray Core v5.x（V2Fly，v4 与 v5 两种配置格式）与 Xray-core v26.x 的在线文档，2026-12-24 查阅"
+tested: false
+testNote: "字段与命令均来自官方文档、上游指南与 v2ray-core 源码，本站没有运行任何命令。示例为 V2Fly v4 格式的结构示意，未在任何内核上加载；改写成 Xray 写法的要点是按文档字段推导的，未实测。V2Fly v5 的 test 子命令与 -format jsonv5 的组合用法是把两处上游说明合在一起得出的，未单独核验。Xray 文档是否允许配置文件带注释，没有读到明确说明。"
+sources: [cfg-v2fly-v4-overview, cfg-v2fly-v5-overview, cfg-xray-config-index, cfg-v2fly-command, cfg-v2fly-test-cmd, cfg-v2fly-guide-vmess, cfg-xray-command, cfg-xray-multiple, cfg-v2fly-v4-inbounds, cfg-v2fly-v4-socks, cfg-v2fly-v4-vmess, cfg-v2fly-v4-vless, cfg-v2fly-v4-transport, cfg-v2fly-v4-routing, cfg-v2fly-v5-router, cfg-xray-out-vmess, cfg-xray-routing, cfg-xray-inbound, cfg-v2fly-env, v2rayn-wiki-files]
+faq:
+  - q: "V2Ray 的配置文件里可以写注释吗？"
+    a: "标准 JSON 不允许注释。上游《新 V2Ray 白话文指南》说明 V2Ray 从 2.11 起允许在配置文件里写 `//` 和 `/**/` 注释，同时提醒带注释的文件在通用格式化工具里会被判为语法错误。Xray 文档的示例里也出现了 `//` 标注，但本站没有读到它对注释的明确说明。想让文件在各种工具里都能通过，就不要写注释。"
+  - q: "测试命令显示通过，为什么还是连不上？"
+    a: "测试命令只检查配置能否被内核解析，不会去连接服务器。地址、端口、用户 ID、传输方式与服务器是否一致，系统时间是否准确，端口是否被别的程序占用，这些都要到运行时才暴露。按客户端排查的入口见 [故障排查](/troubleshooting/)。"
+  - q: "顶层字段的先后顺序有讲究吗？"
+    a: "对象里的键谁先谁后没有影响，`log` 写在最前或最后都一样。有讲究的是数组内部的顺序：两份文档都写明 `outbounds` 里排在最前的那个是主出站，路由规则也是从上到下逐条匹配。"
+  - q: "端口号加了引号会不会出错？"
+    a: "V2Fly 与 Xray 的入站文档都写明 `port` 可以是整数，也可以是 `\"1234\"` 这样的字符串或 `\"5-10\"` 这样的范围，所以端口带引号本身不算错。但这不代表所有数值字段都能这样写，其它字段的类型请以对应文档为准。"
+next:
+  href: /config/inbounds-outbounds/
+  label: "下一课：入站与出站，一条连接走过的路"
+---
+
+## 学习目标
+
+- 说得出配置文件的顶层有哪几块，各自管什么。
+- 能读懂一份最小的本地配置，并指出每一段在回答什么问题。
+- 分得清“JSON 语法错误”和“内核不接受”，知道用哪条命令校验。
+
+## 顶层字段：三份文档各列了什么
+
+下面的“有”表示该文档的顶层字段清单里列出了这一项，“未列出”表示本站查阅的那一页没有它，不等于内核一定不支持。
+
+| 顶层字段 | 管什么 | V2Fly v4 | V2Fly v5 `jsonv5` | Xray |
+| --- | --- | --- | --- | --- |
+| `log` | 日志输出方式与级别 | 有 | 有 | 有 |
+| `dns` | 内置 DNS；不配置时使用本机的 DNS 设置 | 有 | 有 | 有 |
+| `routing` | 路由，决定流量从哪个出站发出 | 有 | 改名为 `router` | 有 |
+| `inbounds` | 入站数组，每个元素是一个入站 | 有 | 有 | 有 |
+| `outbounds` | 出站数组，每个元素是一个出站 | 有 | 有 | 有 |
+| `policy` | 本地策略 | 有 | 归入 `services` | 有 |
+| `api`、`stats` | 远程控制与流量统计 | 有 | `stats` 归入 `services` | 有 |
+| `transport` | 传输方式的全局设置 | 有 | 未列出 | 未列出 |
+| `reverse` | 反向代理 | 有 | 未列出 | 未列出 |
+| `fakedns` | FakeDNS | 有 | 放在 `dns` 之下 | 有 |
+| `observatory` | 连接观测 | 有 | 归入 `services` | 有，另有 `burstObservatory` |
+| `env`、`metrics`、`geodata`、`version` | 环境变量、指标导出、地理数据热更新、限定可运行的内核版本 | 未列出 | 未列出 | 有 |
+
+（来源：V2Fly 文档《配置文件格式》v4、v5 两页；Xray 文档《配置文件》。）
+
+读这张表时记住三件事：
+
+- V2Fly v4 文档建议初学者从 `inbounds` 和 `outbounds` 入手，只填必须的选项。其余各块大多可以先不写。
+- 省略某一块时内核会用默认行为。例如 V2Fly v5 文档写明：不写 `dns` 就使用主机的 DNS 设置，不写 `router` 则所有流量走排在最前的出站。
+- V2Fly v5 的页面自述“仍是草案，随时可能修改”；Xray 的页面则说明文档与最新版本同步，可能领先于你安装的发行。两种情况都意味着：字段以你手里那个版本的行为为准。
+
+## 一份只在本机监听的最小示例
+
+<Callout type="warn" title="这是结构示意，不能直接用于连接">
+
+示例里的服务器地址、端口、用户 ID 都是占位值，`example.com` 不是可用的服务器。它采用 V2Fly v4 的 JSON 写法，本站没有在任何内核上加载过。请只在你自有或已获授权的服务器上，用真实参数替换后再用内核测试命令校验。
+
+</Callout>
+
+```json
+{
+  "log": {
+    "loglevel": "warning"
+  },
+  "inbounds": [
+    {
+      "tag": "socks-in",
+      "listen": "127.0.0.1",
+      "port": 10808,
+      "protocol": "socks",
+      "settings": {
+        "auth": "noauth",
+        "udp": false
+      }
+    }
+  ],
+  "outbounds": [
+    {
+      "tag": "proxy",
+      "protocol": "vmess",
+      "settings": {
+        "vnext": [
+          {
+            "address": "example.com",
+            "port": 443,
+            "users": [
+              {
+                "id": "00000000-0000-4000-8000-000000000000",
+                "alterId": 0,
+                "security": "auto"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "example.com"
+        }
+      }
+    },
+    {
+      "tag": "direct",
+      "protocol": "freedom",
+      "settings": {}
+    },
+    {
+      "tag": "block",
+      "protocol": "blackhole",
+      "settings": {}
+    }
+  ],
+  "routing": {
+    "domainStrategy": "AsIs",
+    "rules": [
+      {
+        "type": "field",
+        "ip": ["geoip:private"],
+        "outboundTag": "direct"
+      }
+    ]
+  }
+}
+```
+
+| 示例里的片段 | 它在回答的问题 | 延伸阅读 |
+| --- | --- | --- |
+| `inbounds` 里的 `socks`、`127.0.0.1`、`10808` | 本机程序把流量交到哪里；端口号是随手选的示例值 | [入站与出站](/config/inbounds-outbounds/) |
+| `listen` 明确写成回环地址 | 只接受本机发来的连接；不写这一项时两份文档的默认值都是监听所有网卡 | [入站与出站](/config/inbounds-outbounds/) |
+| 排在最前的 `proxy` 出站 | 没有规则命中时，流量默认从这里发出 | [VMess](/protocols/vmess/) |
+| `streamSettings` 里的 `tls` 与 `serverName` | 出站连接是否加上 TLS、按哪个域名校验证书 | [传输方式](/config/transports/) |
+| `direct` 与 `block` 两个出站 | 给路由规则准备“直连”和“阻断”两个去处 | [入站与出站](/config/inbounds-outbounds/) |
+| `rules` 里的 `geoip:private` | 目标是私有地址时不走代理，改走 `direct` | [路由规则](/config/routing/) |
+
+`geoip:` 这类写法依赖地理数据文件。V2Fly 文档《环境变量》写明资源目录应当包含 `geoip.dat` 与 `geosite.dat`，默认位置与内核程序相同；文件不在，这类规则就没有数据可查。
+
+### 换到 Xray 写法要留意什么
+
+按 2026-12-24 查阅的 Xray 文档，同样的意思有几处写法不同，以下均未实测：
+
+- VMess 出站的 `settings` 是扁平写法，直接写 `address`、`port`、`id`、`security`，文档示例里没有 `vnext`，也没有出现 `alterId`。
+- 路由规则的字段清单里没有 `type` 这一项，域名条件的键是 `domain`（V2Fly v4 文档是 `domains`）。
+- `streamSettings` 用 `method` 选择传输方式。示例没有写这一项，用的是默认传输。
+
+旧写法在你安装的 Xray 版本里是否仍被接受，文档没有说明。最稳妥的办法不是猜，而是把文件交给内核测试。
+
+## JSON 语法里常见的五类错误
+
+| 错误类型 | 典型样子 | 为什么不行 | 怎样尽早发现 |
+| --- | --- | --- | --- |
+| 尾逗号 | 数组或对象的末项后面多了一个逗号 | 标准 JSON 不允许末项带逗号 | 任何 JSON 校验工具都会指出位置 |
+| 注释 | 行尾加了 `//` 说明，或整段 `/* */` | 标准 JSON 没有注释语法；内核是否容忍取决于内核 | 用标准解析器检查会报错，见下文 |
+| 引号 | 键名没加引号、用了单引号，或从文档里粘来了中文弯引号 | 键名和字符串只能用英文双引号 | 编辑器的语法高亮通常会变色 |
+| 括号不配对 | 少了一个右花括号，或方括号与花括号交错 | 解析器无法确定结构在哪里结束 | 让编辑器自动缩进，观察层级是否突然错位 |
+| 元素之间漏逗号 | 两个出站对象之间没有逗号 | 数组元素必须用逗号分隔 | 报错位置通常落在下一个元素的开头 |
+
+本站的 [本地检查工具](/lab/) 可以在浏览器里定位这类错误。它按标准 JSON 解析，因此带注释的文件会被判为错误；粘贴前请先把真实地址、用户 ID、密码换成占位值。
+
+## 语法正确，不等于内核接受
+
+一份文件可以是完美的 JSON，却仍然被内核拒绝。把问题分成三层会清楚很多：
+
+1. **语法层**：括号、逗号、引号。通用工具就能查。
+2. **结构层**：字段名有没有拼错、值是不是内核认识的取值。上游指南举过一个例子：把协议名 `vmess` 误写成 `vmss`，JSON 检查发现不了，内核的测试选项可以（来源：新 V2Ray 白话文指南《VMess》）。V2Fly 的 VLESS 文档也写明，`encryption` 填错时运行或测试都会报错。同一个取值在不同格式里连大小写都可能不同，例如路由的域名策略在 V2Fly v4 文档写作 `IPIfNonMatch`，在 v5 文档写作 `IpIfNonMatch`。
+3. **运行层**：端口被占用、数据文件缺失、服务器参数对不上。这些只有真正启动并连接时才会出现。
+
+第二层要靠内核自带的测试命令。三种写法分别如下，请把 `config.json` 换成你的文件路径。
+
+```bash
+# V2Fly 文档《命令行参数》与上游指南给出的旧式写法
+v2ray -test -config config.json
+
+# V2Fly v5 命令行的 test 子命令（依据 v2ray-core 源码中的用法说明）
+v2ray test -c config.json
+
+# Xray 文档《命令参数》：run 子命令加 -test
+xray run -test -c config.json
+```
+
+| 内核与格式 | 命令 | 依据 | 备注 |
+| --- | --- | --- | --- |
+| V2Fly，旧式命令行 | `v2ray -test -config config.json` | V2Fly 文档《命令行参数》；上游指南 | 指南给出的成功输出是 `Configuration OK.`；文档页没有标注适用的大版本 |
+| V2Fly v5 命令行 | `v2ray test -c config.json` | 源码 `main/commands/test.go` | 说明为“测试配置文件而不启动 V2Ray”；`-format` 默认 `auto` |
+| V2Fly v5 的 `jsonv5` 格式 | 在上一条后追加 `-format jsonv5` | v5 概览页的运行命令使用了同一参数 | 组合用法为本站推导，未单独核验 |
+| Xray | `xray run -test -c config.json` | Xray 文档《命令参数》 | `-test` 的说明是“测试配置文件的合法性”；多文件可用 `-confdir`，加 `-dump` 查看合并结果 |
+
+不确定参数时，以你安装的那个内核的帮助输出为准。使用图形客户端的读者通常不需要自己敲这些命令；如果想手动校验，v2rayN 的发布包自带部分内核并放在 `bin` 目录（来源：v2rayN Wiki《发布文件介绍》，该页针对 v8.x），可执行文件的具体位置以你安装的版本为准。
+
+## 修改配置时的三个习惯
+
+- **先备份再改**。把能用的那份另存一份，出错时直接换回去。
+- **一次只改一处**。改完立刻跑测试命令，报错就知道是哪一处引起的。
+- **凭据不外传**。求助时贴配置，先把地址、用户 ID、密码替换成占位值。
+
+## 自测
+
+1. 一份文件通过了 JSON 校验，但内核测试报错，问题最可能出在哪一层？
+2. 示例里如果把 `direct` 出站挪到数组最前面，没有规则命中的流量会去哪里？
+3. 为什么示例要把 `listen` 明确写出来，而不是省略？
+
+答案分别在本页“语法正确，不等于内核接受”一节、[入站与出站](/config/inbounds-outbounds/) 和它的监听地址部分。

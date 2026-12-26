@@ -1,0 +1,118 @@
+---
+title: "v2rayNG 和 v2flyNG 区别：内核、版本、APK 与签名校验逐项对比"
+description: "逐项对比 v2rayNG 与 v2flyNG：内核、当前版本与发布日期、更新节奏、APK 种类、签名校验、最低系统、包名、界面时期、反馈渠道与文档，每一格都注明依据；并回答该选哪个、能否同时安装、配置能否互通。"
+h1: "v2rayNG 与 v2flyNG 有什么不同：十项事实对比与选择建议"
+navLabel: "v2rayNG 对比 v2flyNG"
+keyword: "v2rayNG 和 v2flyNG 区别"
+section: compare
+priority: P0
+template: doc
+lead: "两款都是 2dust 名下的安卓客户端，v2flyNG 的源码复制自 v2rayNG。真正的差别在三处：带的内核不同、更新节奏相差一年以上、可用的校验手段不同。下面把能查证的事实逐项列出，再给出选择建议。"
+published: 2026-12-24
+updated: 2026-12-24
+appliesTo: "v2rayNG 2.3.15（稳定版）与 2.4.8（预发布）；v2flyNG 1.10.31。数据核验于 2026-12-24"
+tested: false
+testNote: "对比表依据两个仓库的 README、GitHub 发行数据、构建配置与 Wiki 目录。「v2flyNG 界面对应 v2rayNG 1.10.x 时期」是由发行说明得出的推论。本站没有在实机上安装或对比两款客户端，不含任何速度或稳定性结论。"
+sources: [v2rayng-readme, v2rayng-releases, v2rayng-gradle, v2rayng-wiki-files, v2rayng-wiki-index, v2rayng-release-2-3-15, v2rayng-release-1-10-31, v2flyng-readme, v2flyng-releases, v2flyng-gradle, v2rayng-issues, v2fly-docs-config-nav, android-vpn-guide]
+releaseProjects: [v2rayng, v2flyng]
+faq:
+  - q: "v2flyNG 的版本号为什么比 v2rayNG 低那么多？"
+    a: "两者各自编号。v2flyNG 1.10.31 的发行说明写的是同步 v2rayNG 最新代码，并链接到 v2rayNG 1.10.31；此后 v2rayNG 继续发布到 2.3.15 和 2.4.x，而 v2flyNG 没有新的发行，版本号就停在了那里。"
+  - q: "v2rayNG 的 README 说也支持 v2fly core，那 v2flyNG 还有必要吗？"
+    a: "对多数人来说必要性不大。v2flyNG 的不可替代之处主要有两点：它是一个只带 V2Fly 内核的独立应用；它的最低系统是 Android 5.0，而 v2rayNG 的构建配置要求 Android 7.0 起。v2rayNG 的发行包里两种内核如何提供，本站没有实机核对。"
+  - q: "两款客户端哪一个更安全？"
+    a: "本站不做这种笼统的判断，只列出可以查证的差异：v2rayNG 的每个 APK 都附带 GPG 签名文件，最近的稳定版发布于 2026-11-01 并标注了紧急安全更新；v2flyNG 的发行没有签名文件，最近一次发行在 2025-12-12。请据此自行权衡。"
+  - q: "v2flyNG 有 universal 包或 fdroid 变体吗？"
+    a: "1.10.31 的发行里都没有，只有 arm64-v8a、armeabi-v7a、x86、x86_64 四个 APK。因此安装 v2flyNG 前必须先确认设备的 ABI，方法见 [APK 架构选择](/guide/android-apk/)。"
+next:
+  href: /download/android/
+  label: "下一步：到 Android 下载页选择文件"
+---
+
+## 一句话区别
+
+[v2rayNG](/v2rayng/) 是仍在频繁发布的安卓主力客户端，README 自述支持 Xray core 与 v2fly core；[v2flyNG](/v2flyng/) 是它的一份只带 V2Fly 内核的副本，发行停在 2025 年 12 月。
+
+## 当前发行快照
+
+<ReleaseSnapshot projects={['v2rayng', 'v2flyng']} />
+
+## 逐项对比
+
+| 对比项 | v2rayNG | v2flyNG | 依据 |
+| --- | --- | --- | --- |
+| 内核 | Xray core 与 v2fly core | v2fly core | 各自的 README 自述 |
+| 当前版本与发布日期 | 稳定版 2.3.15（2026-11-01）；预发布 2.4.8（2026-12-23） | 1.10.31（2025-12-12），没有预发布 | GitHub 发行数据 |
+| 更新节奏 | 2.4.1 至 2.4.8 连续发布了多个预发布版本 | 最近一次发行距核验日已超过一年 | GitHub 发行数据 |
+| APK 种类 | 十个：标准版与 fdroid 变体各五种架构，含 universal | 四个：`arm64-v8a`、`armeabi-v7a`、`x86`、`x86_64`；没有 universal，没有 fdroid 文件 | 发行页资产 |
+| 签名校验 | 每个 APK 附 `.apk.sig`，另附公钥文件；发行页有 SHA-256 | 没有签名文件和公钥文件；只有发行页的 SHA-256 | 发行页资产 |
+| 最低系统 | minSdk 24，Android 7.0 起；targetSdk 37（master 分支，2.3.15 未单独核验） | minSdk 21，Android 5.0 起；targetSdk 35（main 分支） | 构建配置 |
+| 包名 | `com.v2ray.ang`（fdroid 变体追加 `.fdroid`） | `com.v2ray.v2fly` | 构建配置 |
+| 界面时期 | 2.3.15 起迁移到 Jetpack Compose | 对应 v2rayNG 1.10.x 时期，早于界面改版（推论） | 2.3.15 发行说明；v2flyNG 1.10.31 发行说明 |
+| 问题反馈渠道 | 本仓库的 issues | README 要求到 v2rayNG 的 issues 反馈 | 各自的 README |
+| 文档 | Wiki 有三个页面：Home、Mode、Release files introduction for Android | 没有独立的 Wiki，README 只有寥寥数行 | Wiki 目录与 README |
+
+表里没有速度、延迟、耗电这类项目，因为本站没有做过测试，也不引用无法核实的结论。
+
+## 这些差异在使用中意味着什么
+
+**内核不同，决定了哪些配置能用。** V2Fly 与 Xray 是各自独立发行的两个内核，实现的协议和传输并不完全重合。一条配置如果用到只有 Xray 才实现的类型，在 v2flyNG 上就可能无法工作。本站没有逐项实测，具体的核对方法见 [v2flyNG 订阅核对](/v2flyng/subscription/)。
+
+**更新节奏不同，决定了功能和修复的跟进。** v2rayNG 2.3.15 带来了新界面、订阅的组合后台任务、自定义 HTTP headers 等变化，并跟进了一次被标注为紧急安全更新的内核版本。v2flyNG 停在这些变化之前；它内置的 V2Fly 内核具体是哪个版本，本站未核验。
+
+**校验手段不同，决定了你能确认到哪一步。** SHA-256 比对只能证明文件与发行页一致；GPG 签名还能证明文件由持有上游私钥的人签发。v2rayNG 两者都能做，v2flyNG 只能做前者，因此对下载来源的要求更严格。校验的具体做法见[下载校验指南](/guide/verify-download/)。
+
+## 什么时候选哪个
+
+| 你的情况 | 建议 | 理由 |
+| --- | --- | --- |
+| 没有特别偏好，只想在安卓上稳妥使用 | v2rayNG 稳定版 | 持续发布，可做签名校验，有 universal 包 |
+| 配置里有 V2Fly 文档目录中找不到的协议或传输 | v2rayNG | 这类配置在 v2flyNG 上需要重点核对，可能无法使用（本站未实测） |
+| 订阅服务端要求自定义请求标头 | v2rayNG 2.3.15 及以上 | 该功能见于 2.3.15 的发行说明 |
+| 设备停留在 Android 5 或 6 | v2flyNG | v2rayNG 当前版本无法安装；同时请评估旧系统本身的风险 |
+| 明确只想使用 V2Fly 内核，且配置已确认在其范围内 | v2flyNG，或 v2rayNG | 两者都自述支持 v2fly core；v2flyNG 是只带这一个内核的独立应用 |
+| 想尝试较新的功能，能接受变动 | v2rayNG 预发布 | 2.4.8 被上游标记为 Pre-release，不属于稳定版 |
+| 希望不查 ABI 直接安装 | v2rayNG 的 universal 包 | v2flyNG 没有 universal |
+
+## 能同时安装吗
+
+可以。两者包名不同，Android 把它们视为两个独立的应用：
+
+- 各有各的数据目录，配置、订阅、设置互不相通；
+- 系统的 VPN 授权按应用记录，各自需要同意一次；
+- **同一时间只有一个 VPN 生效。** Android 规定每个用户下只能有一个活动的 VPN 服务，启动其中一个，另一个会被系统自动停止（来源：Android 开发者文档）。
+
+并存的一个实际用途是排查问题：同一条配置在两边各试一次，就能分辨故障来自内核差异还是来自服务器。系统层的机制详见 [Android VPN 模式说明](/guide/android-vpn/)。
+
+## 配置能互通吗
+
+不能一概而论。把配置从一边搬到另一边之前，逐项核对：
+
+| 要核对的内容 | 为什么需要核对 | 怎样核对 |
+| --- | --- | --- |
+| 协议类型 | v2flyNG 只带 V2Fly 内核 | 对照 V2Fly 配置文档的协议目录 |
+| 传输方式 | 两个内核实现的传输不完全相同 | 对照 V2Fly 配置文档的传输方式目录 |
+| 协议的附加字段 | 同名协议在不同内核里可用的选项可能不同 | 以所用内核版本的文档为准，并实际启动验证 |
+| 分享或导出的格式 | v2rayNG 2.x 新增的格式（如 `v2rayn://` 内部分享）早于它的版本未必识别 | 导入后核对条目数量与内容 |
+| 路由、DNS、按应用代理等设置 | 它们属于应用设置，不随单条配置迁移 | 在目标应用里重新设置 |
+| 订阅的附加设置 | 自定义 HTTP headers 等是 2.3.15 才出现的功能 | 见两边各自的订阅页 |
+
+从 v2flyNG 迁到 v2rayNG 时，由于后者的 README 自述同时支持两种内核，条目本身通常更容易沿用；反方向则要先过上面这张表。整包备份文件能否在 1.10.x 与 2.x 之间直接互相导入，本站未实测，稳妥的做法是按条目重新导入，步骤参考[备份与迁移](/guide/backup-migration/)。
+
+## 常见误解
+
+| 说法 | 可以查证的事实 |
+| --- | --- |
+| "v2flyNG 只是界面风格不同" | README 写明的差异是内核（v2fly core）、包名和部分资源 |
+| "两款都在活跃更新" | v2flyNG 最近一次发行是 2025-12-12；v2rayNG 的最近一次预发布在 2026-12-23 |
+| "同一个订阅两边一定通用" | 取决于订阅里的协议与传输是否在 V2Fly 内核范围内 |
+| "v2flyNG 有电脑版" | 发行页只有 APK；电脑端请看 [v2rayN](/v2rayn/) |
+| "v2flyNG 有 F-Droid 构建的安装包" | 1.10.31 的发行资产里没有 fdroid 文件；其它分发渠道的情况本站未核验 |
+
+## 自测
+
+1. 两款客户端在"校验"这一项上的差别是什么？它对下载来源提出了什么要求？
+2. 同一台设备上能否让两者同时处于连接状态？依据是什么？
+3. 把一条配置从 v2rayNG 搬到 v2flyNG 之前，最先要核对的两项是什么？
+
+选定之后，到 [Android 下载页](/download/android/)获取文件；想看三款客户端的整体分工，见 [V2Ray 客户端总览](/clients/)，或回到[对比中心](/compare/)查看 [V2Ray 与 Xray 内核的区别](/compare/v2ray-xray/)。

@@ -1,0 +1,84 @@
+---
+import { getProject, getReleases, getNote, formatDate } from '../lib/releases';
+
+interface Props {
+  projects?: string[];
+  /** 是否显示本站自行概括的变更摘要 */
+  notes?: boolean;
+  heading?: 'h2' | 'h3' | 'h4';
+}
+
+const { projects = ['v2rayn', 'v2rayng', 'v2flyng'], notes = false, heading: H = 'h3' } = Astro.props;
+const VERIFY: Record<string, { text: string; href: string }> = {
+  v2rayn: { text: '每个文件配 GPG .sig 签名 + 发行页 SHA-256', href: '/guide/verify-download/' },
+  v2rayng: { text: '每个 APK 配 GPG .sig 签名 + 发行页 SHA-256', href: '/guide/verify-download/' },
+  v2flyng: { text: '无签名文件，仅有发行页 SHA-256', href: '/guide/verify-download/' },
+  'v2ray-core': { text: '每个 zip 配 .dgst 摘要文件', href: '/guide/verify-download/' },
+  'xray-core': { text: '每个 zip 配 .dgst 摘要文件', href: '/guide/verify-download/' },
+};
+---
+
+<div class="grid grid--3">
+  {
+    projects.map((slug) => {
+      const p = getProject(slug);
+      const r = getReleases(slug);
+      const s = r.stable;
+      const pre = r.prerelease;
+      const note = s ? getNote(slug, s.tag) : undefined;
+      return (
+        <article class="card snapshot">
+          <H class="card__title">
+            <a href={p.page}>{p.name}</a>
+          </H>
+          {s ? (
+            <p>
+              <span class="snapshot__ver">{s.tag}</span> <span class="chip chip--stable">稳定版</span>
+            </p>
+          ) : (
+            <p>暂无可验证的稳定版数据</p>
+          )}
+          <dl>
+            {s && (
+              <>
+                <dt>上游发布</dt>
+                <dd>{formatDate(s.publishedAt)}</dd>
+              </>
+            )}
+            {pre && (
+              <>
+                <dt>预发布</dt>
+                <dd>
+                  <a href={pre.releaseUrl} rel="noopener noreferrer">
+                    {pre.tag}
+                  </a>
+                  （{formatDate(pre.publishedAt)}，非稳定版）
+                </dd>
+              </>
+            )}
+            <dt>本站核验</dt>
+            <dd>{r.verifiedAt ?? '未核验'}</dd>
+            <dt>校验方式</dt>
+            <dd>
+              <a href={VERIFY[slug].href}>{VERIFY[slug].text}</a>
+            </dd>
+            <dt>来源</dt>
+            <dd>
+              <a href={s?.releaseUrl ?? p.releasesUrl} rel="noopener noreferrer">
+                {p.repo} Releases
+              </a>
+            </dd>
+          </dl>
+          {notes && note && (
+            <ul>
+              {note.summary.slice(0, 3).map((line) => (
+                <li>{line}</li>
+              ))}
+            </ul>
+          )}
+          {note?.caution && <p class="card__meta">{note.caution}</p>}
+        </article>
+      );
+    })
+  }
+</div>

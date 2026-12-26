@@ -1,0 +1,126 @@
+---
+title: "v2rayNG 安卓下载与使用教程 2027｜APK 版本指南"
+description: "v2rayNG 是 Android 上的 V2Ray 客户端，支持 Xray 与 V2Fly 内核。本页整理稳定版 2.3.15 的上游 APK、ABI 选择、签名校验、导入与设置步骤和常见故障入口。"
+h1: "v2rayNG 安卓客户端：下载、导入与设置"
+navLabel: "v2rayNG 专题"
+keyword: "v2rayNG"
+section: v2rayng
+priority: P0
+template: hub
+lead: "v2rayNG 是 2dust 维护的安卓客户端，支持 Xray 内核与 V2Fly 内核。当前稳定版 2.3.15 提供 10 个 APK，每个都带 GPG 签名；2.4.x 仍是预发布。它只有安卓版，没有 iOS 或电脑版。"
+published: 2026-12-24
+updated: 2026-12-26
+appliesTo: "v2rayNG 2.3.15（稳定版，2026-11-01）；2.4.8（预发布，2026-12-23）单独标注"
+sources: [v2rayng-readme, v2rayng-releases, v2rayng-wiki-files, v2rayng-gradle, v2rayn-readme, v2rayn-allowinsecure]
+releaseProjects: [v2rayng]
+software: v2rayng
+faq:
+  - q: "v2rayNG 应该下载哪个 APK？"
+    a: "近几年的安卓手机选 `v2rayNG_2.3.15_arm64-v8a.apk`，上游 Wiki 也把它标为首选。不确定架构时选 `universal` 包，它包含全部架构，体积约为单架构包的两倍。详见 [APK 架构与选包](/guide/android-apk/)。"
+  - q: "文件名带 fdroid 的 APK 是什么？"
+    a: "上游 Wiki 的说明是：F-Droid 版本只是包名不同（多了 `.fdroid` 后缀），用于一些特殊的系统设备。因为包名不同，它和标准版会被系统当作两个应用，不能互相覆盖升级。"
+  - q: "v2rayNG 在应用商店能下载吗？"
+    a: "本站只核验了上游 GitHub 发行页的文件，没有核验任何应用商店里的条目，因此不对商店版本作判断。从发行页下载并校验签名，是可以自己验证来源的方式。"
+  - q: "v2rayNG 有 iOS 版或电脑版吗？"
+    a: "都没有。电脑上请用同一开发者的 [v2rayN](/v2rayn/)；iOS 上不存在这个项目发布的版本，见 [iOS 说明](/guide/ios/)。"
+next:
+  href: /v2rayng/tutorial/
+  label: "下一步：v2rayNG 使用教程"
+---
+
+## v2rayNG 是什么
+
+v2rayNG 是安卓上的图形客户端。上游 README 的描述是"A V2Ray client for Android"，支持 Xray 内核与 V2Fly 内核。它通过安卓系统的 VPN 接口接管流量，所以第一次连接时系统会弹出 VPN 授权确认。
+
+和所有同类客户端一样，它不自带服务器。装好之后需要导入你自有或已获授权的配置。
+
+| 项目 | 事实 | 出处 |
+| --- | --- | --- |
+| 开发者 | 2dust | 上游仓库 |
+| 许可证 | GPL-3.0 | 仓库元数据 |
+| 包名 | `com.v2ray.ang`；F-Droid 变体为 `com.v2ray.ang.fdroid` | 构建配置（master） |
+| 最低系统 | Android 7.0（API 24） | 构建配置 minSdk 与 README 徽章（master，对应 2.4.8；2.3.15 未单独核验） |
+| 稳定版 | 2.3.15，2026-11-01 发布 | GitHub Releases |
+| 预发布 | 2.4.8，2026-12-23 发布 | GitHub Releases |
+
+## 下载：稳定版 2.3.15 的 APK
+
+下面是标准版的 5 个 APK，链接指向上游 GitHub 发行页。本站不托管 APK。
+
+<ReleaseTable project="v2rayng" variants={['standard']} />
+
+| 你的设备 | 选择 |
+| --- | --- |
+| 近几年的手机、平板 | `arm64-v8a` |
+| 较老的 32 位设备、部分电视盒子 | `armeabi-v7a` |
+| 电脑上的安卓模拟器、x86 平板 | `x86_64`（32 位模拟器选 `x86`） |
+| 不确定 | `universal` |
+
+F-Droid 变体的 5 个 APK、以及它与 v2flyNG 的并排对比，在 [安卓下载页](/download/android/)。如何确认设备的 ABI，见 [APK 架构与选包](/guide/android-apk/)。
+
+### 预发布 2.4.8
+
+2.4.1 到 2.4.8 在上游都标记为 Pre-release。它们包含更新的功能（例如 MASQUE 协议支持、Android TV 界面重构），但不属于稳定版。想提前试用的人可以到[上游发行页](https://github.com/2dust/v2rayNG/releases)获取，并做好回退准备；变化摘要见 [v2rayNG 版本记录](/versions/v2rayng/)。
+
+## 校验签名
+
+2.3.15 的每个 APK 都有对应的 `.apk.sig` 签名文件，发行页附带公钥 `v2rayN-public-key.asc`——它与 v2rayN 发行页上的是同一个文件。上游 README 公布了公钥指纹，校验步骤见 [安装包校验](/guide/verify-download/)。
+
+<Callout type="warn" title="签名冲突不是故障">
+
+如果手机上已经装过别处来源的 v2rayNG，再装上游的 APK 时系统可能提示无法安装。这是安卓的签名保护在起作用：签名不一致的包不能互相覆盖。此时应先弄清旧版本的来源，备份配置后卸载，再安装校验过的上游版本。
+
+</Callout>
+
+## 安装、导入与设置
+
+1. **选对 APK 并校验**，见上文。
+2. **安装**：从浏览器或文件管理器打开 APK 时，系统会要求授予该应用"安装未知应用"的权限。只授予这一次用到的应用，装完后可以在系统设置里收回。
+3. **导入配置**：把你自有或已获授权的配置导入进来，常见的形式是分享链接或订阅地址，具体入口以你安装的版本为准。2.3.15 的发行说明提到可以导入 v2rayN 的内部分享链接 `v2rayn://`。
+4. **授予 VPN 权限**：第一次连接时系统弹出 VPN 连接请求，确认后状态栏出现钥匙图标。
+5. **核对连接**：用应用内的测试功能和日志确认，而不是只看开关状态。
+6. **断开**：不用时在应用内断开，系统的钥匙图标随之消失。
+
+完整步骤与注意事项：
+
+<LinkCards items={[
+  { href: '/v2rayng/tutorial/', title: 'v2rayNG 使用教程', desc: '从安装到第一次连接的完整流程' },
+  { href: '/v2rayng/subscription/', title: '订阅导入与更新', desc: '订阅分组与后台任务' },
+  { href: '/guide/android-vpn/', title: 'VPN 模式与权限', desc: '授权弹窗、钥匙图标与后台限制' },
+  { href: '/guide/android-apk/', title: 'APK 架构与选包', desc: '确认 ABI 的方法' },
+]} />
+
+## 兼容性与版本提醒
+
+- **界面已改版。** 2.3.15 的发行说明写明界面迁移到了 Jetpack Compose。网上大量教程基于旧界面，菜单的位置和名称可能已经不同，操作时以你安装的版本为准。
+- **内核随应用更新。** 2.3.15 的发行说明把这一版标为紧急安全更新，并引用 Xray-core v26.10.31；2.4.8 引用的是 v26.12.22。应用版本和内核版本是两套编号，不要混为一谈。
+- **跳过证书验证的参数已移除。** 发行说明置顶链接了关于 allowInsecure 参数被移除的[上游说明](https://github.com/2dust/v2rayN/discussions/9460)，依赖它的旧配置需要调整。
+- **规则数据文件。** README 说明 geoip.dat 与 geosite.dat 位于 `Android/data/com.v2ray.ang/files/assets`，部分设备路径可能不同。
+- **订阅未必通用。** 同一份订阅在不同客户端、不同内核下能用的条目可能不同，导入后请逐条核对。
+
+## 常见故障入口
+
+| 现象 | 先看哪里 |
+| --- | --- |
+| 提示解析包出错、无法安装 | [安装失败排查](/troubleshooting/install-failed/) |
+| 钥匙图标亮了但打不开网页 | [v2rayNG 无法连接](/troubleshooting/v2rayng-no-connection/) |
+| 订阅更新失败 | [订阅更新失败](/troubleshooting/subscription-update/) |
+| 锁屏一会儿就断开 | [VPN 模式与权限](/guide/android-vpn/) 中的后台限制 |
+| 换手机后配置没了 | [备份与迁移](/guide/backup-migration/) |
+
+## 和 v2flyNG 的关系
+
+v2flyNG 的源码复制自 v2rayNG，但只使用 V2Fly 内核，且版本停留在 1.10.31。多数人应该选 v2rayNG；两者的逐项差别见 [v2rayNG 和 v2flyNG 的区别](/compare/v2rayng-v2flyng/)。
+
+## 上游出处
+
+- 仓库与 README：[github.com/2dust/v2rayNG](https://github.com/2dust/v2rayNG)
+- 发行页：[github.com/2dust/v2rayNG/releases](https://github.com/2dust/v2rayNG/releases)
+- 发布文件说明：[v2rayNG Wiki](https://github.com/2dust/v2rayNG/wiki/Release-files-introduction-for-Android)
+- 问题反馈：[v2rayNG issues](https://github.com/2dust/v2rayNG/issues)
+
+## v2rayNG 可以搭配哪些机场
+
+v2rayNG 只是客户端，需要另外准备订阅。如果你还没有自己的服务器，可以看站内的推广专区，排序规则写在页面里。
+
+<ProviderPicks client="v2rayng" />

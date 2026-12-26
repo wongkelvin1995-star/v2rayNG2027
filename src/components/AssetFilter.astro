@@ -1,0 +1,58 @@
+---
+import { getProject, getReleases, archLabel, variantLabel, PLATFORM_LABEL } from '../lib/releases';
+
+interface Props {
+  /** 本页出现的项目 */
+  projects: string[];
+  /** 要提供的筛选维度 */
+  keys?: ('client' | 'channel' | 'platform' | 'arch' | 'type' | 'variant')[];
+  platform?: string;
+}
+
+const { projects, keys = ['platform', 'arch', 'type'], platform } = Astro.props;
+
+const assets = projects.flatMap((slug) => {
+  const r = getReleases(slug);
+  return [...(r.stable?.assets ?? []), ...(r.prerelease?.assets ?? [])].filter((a) => !platform || a.platform === platform);
+});
+const uniq = (list: string[]) => [...new Set(list)];
+const hasPre = projects.some((slug) => getReleases(slug).prerelease);
+
+const options: Record<string, { label: string; items: { value: string; text: string }[] }> = {
+  client: { label: '客户端 / 项目', items: projects.map((s) => ({ value: s, text: getProject(s).name })) },
+  channel: {
+    label: '发行通道',
+    items: [{ value: 'stable', text: '稳定版' }, ...(hasPre ? [{ value: 'prerelease', text: '预发布' }] : [])],
+  },
+  platform: {
+    label: '系统',
+    items: uniq(assets.map((a) => a.platform)).map((v) => ({ value: v, text: PLATFORM_LABEL[v] ?? v })),
+  },
+  arch: { label: 'CPU 架构', items: uniq(assets.map((a) => a.architecture)).map((v) => ({ value: v, text: archLabel(v) })) },
+  type: { label: '包类型', items: uniq(assets.map((a) => a.packageType)).map((v) => ({ value: v, text: v })) },
+  variant: { label: '变体', items: uniq(assets.map((a) => a.variant)).map((v) => ({ value: v, text: variantLabel(v) })) },
+};
+---
+
+<div class="filter-bar" data-asset-filter hidden>
+  {
+    keys
+      .filter((k) => options[k].items.length > 1)
+      .map((k) => (
+        <label>
+          {options[k].label}
+          <select data-key={k}>
+            <option value="">全部</option>
+            {options[k].items.map((o) => (
+              <option value={o.value}>{o.text}</option>
+            ))}
+          </select>
+        </label>
+      ))
+  }
+  <button type="button" data-filter-reset>重置</button>
+  <p class="filter-status" data-filter-status aria-live="polite"></p>
+</div>
+<noscript>
+  <p class="verify-note">当前浏览器未运行脚本：下方表格已完整列出全部文件，可直接按文件名中的系统与架构挑选。</p>
+</noscript>

@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "note": "项目级事实均来自上游仓库 README / Wiki / 构建配置，核验日期见各字段 checkedAt。具体发行版的资产见 releases.json。",
+  "projects": [
+    {
+      "slug": "v2rayn",
+      "name": "v2rayN",
+      "kind": "gui",
+      "repo": "2dust/v2rayN",
+      "repoUrl": "https://github.com/2dust/v2rayN",
+      "releasesUrl": "https://github.com/2dust/v2rayN/releases",
+      "wikiUrl": "https://github.com/2dust/v2rayN/wiki",
+      "issuesUrl": "https://github.com/2dust/v2rayN/issues",
+      "releaseSourceId": "v2rayn-releases",
+      "license": "GPL-3.0",
+      "developer": "2dust",
+      "page": "/v2rayn/",
+      "platforms": ["windows", "macos", "linux"],
+      "upstreamDescription": "A GUI client for Windows, Linux and macOS, support Xray and sing-box and others",
+      "cores": {
+        "bundled": ["Xray", "sing-box", "mihomo"],
+        "bundledSource": "v2rayn-wiki-files",
+        "supported": ["Xray", "v2fly", "mihomo", "sing-box", "hysteria2", "naiveproxy", "tuic", "juicity", "brook", "overtls", "shadowquic"],
+        "supportedSource": "v2rayn-wiki-cores"
+      },
+      "minimumOS": {
+        "appliesTo": "上游 Wiki《发布文件介绍 (v8.x)》",
+        "sourceId": "v2rayn-wiki-files",
+        "windows": "Windows 10+",
+        "macos": "macOS 13.6+",
+        "linux": "Debian 12+ / Ubuntu 24.04+ / Fedora 36+ / Redhat 9+"
+      },
+      "signing": {
+        "method": "GPG 分离签名（每个发行文件配一个 .sig，公钥文件 v2rayN-public-key.asc 随发行附带）",
+        "fingerprint": "7694 5E9F 3E9A 168F 8070 F195 805D 661C 134D FAF6 8903 C199 463C 31E5 AE90 3AE0",
+        "fingerprintSource": "v2rayn-readme"
+      },
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "slug": "v2rayng",
+      "name": "v2rayNG",
+      "kind": "gui",
+      "repo": "2dust/v2rayNG",
+      "repoUrl": "https://github.com/2dust/v2rayNG",
+      "releasesUrl": "https://github.com/2dust/v2rayNG/releases",
+      "wikiUrl": "https://github.com/2dust/v2rayNG/wiki",
+      "issuesUrl": "https://github.com/2dust/v2rayNG/issues",
+      "releaseSourceId": "v2rayng-releases",
+      "license": "GPL-3.0",
+      "developer": "2dust",
+      "page": "/v2rayng/",
+      "platforms": ["android"],
+      "upstreamDescription": "A V2Ray client for Android, support Xray core and v2fly core",
+      "applicationId": "com.v2ray.ang",
+      "applicationIdFdroid": "com.v2ray.ang.fdroid",
+      "minimumOS": {
+        "appliesTo": "master 分支构建配置（versionName 2.4.8）：minSdk 24；README 徽章同为 API 24+。旧版本未逐一核验。",
+        "sourceId": "v2rayng-gradle",
+        "android": "Android 7.0（API 24）及以上"
+      },
+      "signing": {
+        "method": "GPG 分离签名（每个 APK 配一个 .apk.sig，公钥文件 v2rayN-public-key.asc 随发行附带）",
+        "fingerprint": "7694 5E9F 3E9A 168F 8070 F195 805D 661C 134D FAF6 8903 C199 463C 31E5 AE90 3AE0",
+        "fingerprintSource": "v2rayn-readme"
+      },
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "slug": "v2flyng",
+      "name": "v2flyNG",
+      "kind": "gui",
+      "repo": "2dust/v2flyNG",
+      "repoUrl": "https://github.com/2dust/v2flyNG",
+      "releasesUrl": "https://github.com/2dust/v2flyNG/releases",
+      "wikiUrl": null,
+      "issuesUrl": "https://github.com/2dust/v2rayNG/issues",
+      "releaseSourceId": "v2flyng-releases",
+      "license": "GPL-3.0",
+      "developer": "2dust",
+      "page": "/v2flyng/",
+      "platforms": ["android"],
+      "upstreamDescription": "A V2Ray client for Android, support v2fly core",
+      "applicationId": "com.v2ray.v2fly",
+      "minimumOS": {
+        "appliesTo": "main 分支构建配置（versionName 1.10.31）：minSdk 21、targetSdk 35",
+        "sourceId": "v2flyng-gradle",
+        "android": "Android 5.0（API 21）及以上"
+      },
+      "signing": {
+        "method": "1.10.31 发行页只有 4 个 APK，没有 .sig 签名文件和公钥文件；只能使用 GitHub 发行页显示的 SHA-256 摘要比对。",
+        "fingerprint": null
+      },
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "slug": "v2ray-core",
+      "name": "V2Ray Core（V2Fly）",
+      "kind": "core",
+      "repo": "v2fly/v2ray-core",
+      "repoUrl": "https://github.com/v2fly/v2ray-core",
+      "releasesUrl": "https://github.com/v2fly/v2ray-core/releases",
+      "docsUrl": "https://www.v2fly.org/",
+      "issuesUrl": "https://github.com/v2fly/v2ray-core/issues",
+      "releaseSourceId": "v2fly-releases",
+      "license": "MIT",
+      "developer": "V2Fly 社区",
+      "page": "/download/core/",
+      "platforms": ["windows", "macos", "linux", "android", "freebsd", "openbsd", "dragonfly"],
+      "upstreamDescription": "A platform for building proxies to bypass network restrictions.",
+      "signing": {
+        "method": "每个 zip 配一个 .dgst 摘要文件；发行页另有 Release / Release.unsigned 清单文件。",
+        "fingerprint": null
+      },
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "slug": "xray-core",
+      "name": "Xray-core",
+      "kind": "core",
+      "repo": "XTLS/Xray-core",
+      "repoUrl": "https://github.com/XTLS/Xray-core",
+      "releasesUrl": "https://github.com/XTLS/Xray-core/releases",
+      "docsUrl": "https://xtls.github.io/",
+      "issuesUrl": "https://github.com/XTLS/Xray-core/issues",
+      "releaseSourceId": "xray-releases",
+      "license": "MPL-2.0",
+      "developer": "Project X（XTLS）",
+      "page": "/download/core/",
+      "platforms": ["windows", "macos", "linux", "android", "freebsd", "openbsd"],
+      "upstreamDescription": "Xray, Penetrates Everything. Also the best v2ray-core.",
+      "signing": {
+        "method": "每个 zip 配一个 .dgst 摘要文件。",
+        "fingerprint": null
+      },
+      "checkedAt": "2026-12-24"
+    }
+  ]
+}

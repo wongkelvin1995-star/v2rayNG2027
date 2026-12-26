@@ -1,0 +1,116 @@
+---
+title: "V2Ray Core 下载｜V2Fly 与 Xray 独立内核各平台文件"
+description: "V2Ray Core 与 Xray-core 是没有图形界面的命令行内核。本页列出两个内核稳定版在 Windows、macOS、Linux 等平台的上游 zip 文件、架构命名规则与摘要校验文件。"
+h1: "V2Ray Core 下载：独立内核的平台与架构"
+navLabel: "内核下载"
+keyword: "V2Ray Core 下载"
+section: download
+priority: P0
+template: download
+lead: "内核是真正处理网络流量的命令行程序，没有图形界面，需要自己编写 JSON 配置。V2Ray Core（V2Fly 社区维护）与 Xray-core 是两个独立发行的内核，版本号互不相干。普通用户通常不需要单独下载它们。"
+published: 2026-12-24
+updated: 2026-12-24
+appliesTo: "V2Ray Core v5.53.0（稳定版）、v5.57.2（预发布）；Xray-core v26.12.22（稳定版）"
+sources: [v2fly-releases, v2fly-repo, v2fly-docs, xray-releases, xray-repo, xray-docs, v2rayn-wiki-cores]
+releaseProjects: [v2ray-core, xray-core]
+faq:
+  - q: "我已经装了 v2rayN 或 v2rayNG，还需要单独下载内核吗？"
+    a: "一般不需要。v2rayN 的发布包自带 Xray、sing-box、mihomo；安卓客户端把内核打包在 APK 里。只有想在 v2rayN 里使用没有自带的内核（例如 V2Fly），或想脱离图形界面运行时，才需要单独下载。"
+  - q: "V2Ray Core 和 Xray-core 可以互相替换吗？"
+    a: "它们的配置格式同源但已经分化，各自有对方没有的功能。把为一个内核写的配置直接交给另一个内核，不保证能用。区别见 [V2Ray 和 Xray 的区别](/compare/v2ray-xray/)。"
+  - q: "文件名里的 arm64-v8a、arm32-v7a 是什么意思？"
+    a: "是 CPU 架构。`64` 表示 x86-64，`32` 表示 32 位 x86，`arm64-v8a` 表示 64 位 ARM，`arm32-v7a` 等表示不同代的 32 位 ARM，另有 mips、riscv64、loong64 等。在 Linux 上用 `uname -m` 查看自己的架构。"
+next:
+  href: /config/
+  label: "下一步：配置原理"
+---
+
+## 谁需要单独下载内核
+
+| 你的情况 | 是否需要 |
+| --- | --- |
+| 在电脑或手机上用图形客户端 | 不需要，客户端已自带 |
+| 想在 v2rayN 里使用 V2Fly 内核 | 需要，下载后放入 v2rayN 的 `bin` 文件夹 |
+| 在服务器、路由器、容器等无界面环境运行 | 需要 |
+| 想学习配置原理、自己写 JSON | 需要 |
+
+单独使用内核意味着没有界面帮你生成配置。请先读 [配置原理](/config/) 与 [JSON 配置结构](/config/json/)。
+
+## 两个内核
+
+<ReleaseSnapshot projects={['v2ray-core', 'xray-core']} />
+
+| 对比项 | V2Ray Core | Xray-core |
+| --- | --- | --- |
+| 仓库 | [v2fly/v2ray-core](https://github.com/v2fly/v2ray-core) | [XTLS/Xray-core](https://github.com/XTLS/Xray-core) |
+| 许可证 | MIT | MPL-2.0 |
+| 版本号形式 | v5.x | 与发布日期对应的数字（v26.12.22 发布于 2026-12-22） |
+| 官方文档 | [v2fly.org](https://www.v2fly.org/) | [xtls.github.io](https://xtls.github.io/) |
+| 文件名前缀 | `v2ray-` | `Xray-` |
+| 摘要文件 | 每个 zip 一个 `.dgst` | 每个 zip 一个 `.dgst` |
+
+## 文件命名规则
+
+两个项目的文件名都是"前缀-系统-架构.zip"：
+
+| 片段 | 含义 |
+| --- | --- |
+| `windows`、`linux`、`macos`、`freebsd`、`openbsd`、`android` | 目标系统 |
+| `64` | x86-64（常见的 Intel、AMD 64 位处理器） |
+| `32` | 32 位 x86 |
+| `arm64-v8a` | 64 位 ARM |
+| `arm32-v7a`、`arm32-v6`、`arm32-v5` | 不同代的 32 位 ARM |
+| `-pie` | 按命名是位置无关可执行文件（PIE）构建，见于 V2Ray Core 的部分 Linux 包 |
+| `win7` | 按命名是面向 Windows 7 的构建，仅 Xray-core 的发行里有；适用范围以上游说明为准 |
+
+## V2Ray Core v5.53.0（稳定版）
+
+下面列出 Windows、macOS、Linux 三个系统的文件。FreeBSD、OpenBSD 等系统的文件请到[上游发行页](https://github.com/v2fly/v2ray-core/releases)查看。
+
+<AssetFilter projects={['v2ray-core', 'xray-core']} keys={['client', 'platform', 'arch']} />
+
+<ReleaseTable project="v2ray-core" platform="windows" showHash={false} />
+
+<ReleaseTable project="v2ray-core" platform="macos" showHash={false} />
+
+<ReleaseTable project="v2ray-core" platform="linux" showHash={false} />
+
+V2Ray Core 另有一个更新的预发布版本 v5.57.2（2026-11-30），在上游标记为 Pre-release，这里不展开列出。
+
+## Xray-core v26.12.22（稳定版）
+
+<ReleaseTable project="xray-core" platform="windows" showHash={false} />
+
+<ReleaseTable project="xray-core" platform="macos" showHash={false} />
+
+<ReleaseTable project="xray-core" platform="linux" showHash={false} />
+
+## 校验
+
+两个项目都为每个 zip 提供一个同名的 `.dgst` 文件，里面记录了该 zip 的哈希值。下载 zip 后在本地计算哈希，再与 `.dgst` 里的对应行比较：
+
+```bash
+sha256sum v2ray-linux-64.zip
+cat v2ray-linux-64.zip.dgst
+```
+
+Windows 上用 PowerShell：
+
+```powershell
+Get-FileHash .\Xray-windows-64.zip -Algorithm SHA256
+```
+
+`.dgst` 与 zip 来自同一个发行页，所以这种比对主要用于发现下载过程中的损坏或替换。更多说明见 [安装包校验](/guide/verify-download/)。
+
+## 下载之后做什么
+
+1. 解压到一个固定目录。
+2. 准备配置文件：本地监听请使用 `127.0.0.1`，不要对外开放。写法见 [入站与出站](/config/inbounds-outbounds/)。
+3. 用内核自带的测试命令检查配置是否被接受，具体命令见 [JSON 配置结构](/config/json/)。
+4. 想先粗查语法，可以用本站的 [本地配置检查工具](/lab/)。
+
+<Callout type="note" title="内核不附带任何服务器">
+
+内核只是程序。配置里的服务器地址与凭据需要来自你自有或已获授权的服务。
+
+</Callout>

@@ -1,0 +1,172 @@
+---
+title: "VLESS 协议详解：为什么必须配合 TLS，encryption 与 flow 的含义"
+description: "VLESS 是不自带加密的轻量协议，安全性来自外层的 TLS 等传输安全。本页依据 V2Fly 与 Xray 官方文档说明 encryption 字段为什么要写 none、flow 与 XTLS、REALITY 属于哪个内核，并逐条标注两家文档的支持与弃用状态。"
+h1: "VLESS：把加密交给外层的轻量协议"
+navLabel: "VLESS"
+keyword: "VLESS"
+section: protocols
+priority: P1
+template: doc
+lead: "理解 VLESS 只需要先记住一句话：在常规用法下，协议本身不加密，载荷的保密与服务器身份的核实都靠外层的传输安全来完成。encryption 字段里的 none 说的就是这件事。其余的 flow、XTLS、REALITY，都是 Xray 一侧在这个前提上加出来的能力。"
+published: 2026-12-24
+updated: 2026-12-24
+appliesTo: "V2Ray Core v5.x（V2Fly）与 Xray-core v26.x 的在线文档，2026-12-24 查阅；flow、REALITY、VLESS Encryption 以 Xray 文档为准，并以你所用内核版本为准"
+tested: false
+testNote: "全部内容来自 V2Fly 与 Xray 官方文档，没有做任何连接测试。两段示例是按文档字段写出的结构示意，未在内核上加载。VLESS Encryption、XTLS Vision 与 REALITY 只转述了 Xray 文档的说明，它们在各个 Xray 版本中的引入时间与具体行为本站未核验。v2rayN 上游 Wiki 的《VLESS 分享链接说明》只给出一条外部提案链接，提案正文本站未读。v2flyNG 上 VLESS 及相关选项是否可用，本站未实测。"
+sources: [cfg-v2fly-v4-vless, cfg-v2fly-v5-vless, cfg-xray-out-vless, cfg-xray-in-vless, cfg-xray-transport, cfg-xray-tls, cfg-xray-reality, cfg-xray-command, cfg-v2rayn-wiki-vless-link, v2rayn-wiki-cores, v2rayng-readme, v2flyng-readme]
+faq:
+  - q: "encryption 写的是 none，是不是说明我的流量没有加密？"
+    a: "只说明“VLESS 这一层”没有加密。流量最终是否受保护，要看外层：`streamSettings` 里是否启用了 TLS 或 REALITY，以及证书验证有没有被跳过。外层启用且验证有效，载荷就是加密的；外层是 `none`，那就确实是明文，Xray 文档对这种情况只允许连接私网地址。"
+  - q: "flow 这一项应该填什么？"
+    a: "填服务器那一端要求的值。按 Xray 文档，留空或不写表示普通的 TLS 代理，`xtls-rprx-vision` 表示启用带内层握手随机填充的 XTLS 模式，`xtls-rprx-vision-udp443` 与前者相同但不拦截目标为 443 端口的 UDP 流量。这个字段只出现在 Xray 的文档里，V2Fly 的 VLESS 页面没有它。"
+  - q: "V2Fly 文档说 VLESS 已被弃用，我现在的 VLESS 配置会失效吗？"
+    a: "那句话是 V2Fly 内核的文档写的，原文是“已被弃用并且可能被移除”，并建议以 Trojan 替代；Xray 的文档里没有这样的标注。所以要先看你的客户端调用的是哪个内核。“已弃用”也不等于“已移除”，具体到某个版本是否还能用，请以该版本的发行说明为准。"
+  - q: "VLESS 不依赖系统时间，那时钟不准也没关系吗？"
+    a: "不能这样推。不依赖时间的只是 VLESS 自己的认证。外层 TLS 校验证书时要判断证书是否在有效期内，时钟偏差太大同样会校验失败；Xray 的 REALITY 文档里服务端也有一个可选的最大时间差设置。保持系统时间自动同步仍然是必要的。"
+next:
+  href: /protocols/trojan/
+  label: "下一课：Trojan 与 TLS 证书校验"
+---
+
+## 关键前提：协议本身不负责加密
+
+三份文档在这一点上说法一致，只是语气一份比一份重：
+
+- V2Fly v4 文档的提示框：目前 VLESS 没有自带加密，请用于可靠信道，如 TLS。
+- V2Fly v5 文档的提示框：VLESS 没有自带加密，请用于可靠信道，如 TLS。
+- Xray 文档的警示：VLESS 必须配合传输安全层使用；只有当对端是私有地址且链路处于受信网络中，或者已启用 VLESS Encryption 时，才允许把传输安全设为 `none`。
+
+文档对 VLESS 的定位是“无状态的轻量传输协议”：和 VMess 一样用 UUID 认证，但不依赖系统时间，也不需要 `alterId`。轻量的代价就是它把保密这件事交了出去。
+
+<Callout type="danger" title="没有外层安全的 VLESS 等于明文">
+
+在常规用法下，VLESS 不加密载荷。如果外层没有 TLS 或 REALITY，途中的任何一方都能看到你访问的目标和内容，也能看到用来认证的 UUID。同理，启用了 TLS 却跳过证书验证，保护同样形同虚设，原因见 [传输方式](/config/transports/) 里关于证书校验的说明。
+
+Xray 文档为此设了一道限制：传输安全为 `none` 时，未启用 Encryption 的 VLESS 只允许连接私网地址。
+
+</Callout>
+
+## encryption 字段到底在说什么
+
+`encryption` 是 VLESS 配置里最容易被误读的字段。它在三份文档里的含义并不相同。
+
+| 文档 | 字段 | 文档的说明 |
+| --- | --- | --- |
+| V2Fly v4 | 出站用户的 `encryption`，入站的 `decryption` | 现阶段必须填 `none`，且不能留空。文档解释了两个理由：提醒使用者这里没有加密；以及防止将来有了加密方式之后填错。填错时运行或测试都会报错 |
+| V2Fly v5 | 无此字段 | 出站只有 `address`、`port`、`uuid` 三项 |
+| Xray | 出站的 `encryption`，入站的 `decryption` | 用来配置 VLESS Encryption；不能留空，要禁用必须显式写成 `none`；文档建议用 `xray vlessenc` 命令生成，避免手写出错 |
+
+所以，绝大多数配置里看到的 `"encryption": "none"` 不是疏忽，而是协议要求你明确写下“这一层不加密”。
+
+Xray 文档里的 VLESS Encryption 是在这个字段上扩展出来的可选能力。文档对它的效果只有一句概括：启用后，即使传输安全为 `none` 也可以连接公网地址，它能保护 VLESS 的载荷。它的取值格式比较长，文档自己也建议用命令生成，本页不展开。这项能力只出现在 Xray 文档里。
+
+## flow、XTLS 与 REALITY：都在 Xray 这一侧
+
+围绕 VLESS 的几个常见名词，按“哪份文档里有”逐条标注如下。“页面未出现”指的是本站查阅的 V2Fly VLESS 页面里没有这个词，不代表本站验证过 V2Fly 内核的实际行为。
+
+| 能力 | Xray 文档的说明 | V2Fly v4 文档 | V2Fly v5 文档 | Xray 文档 |
+| --- | --- | --- | --- | --- |
+| `flow` 字段 | 选择 XTLS 的流控模式；留空或不写即普通 TLS 代理 | 页面未出现 | 页面未出现 | 有 |
+| XTLS（Vision） | 在 TCP 加 TLS 或 REALITY 的组合下，被代理的流量本身是 TLS 1.3 时，尝试在底层直接转发已加密的数据，省去重复处理的开销 | 页面未出现 | 页面未出现 | 有 |
+| REALITY | 对 TLS 的修改，作为 `security` 的一种取值；仅支持 RAW、XHTTP、gRPC 三种传输 | 传输安全取值中未列出 | 传输安全取值中未列出 | 有 |
+| VLESS Encryption | `encryption` 字段的非 `none` 取值 | 必须为 `none` | 无此字段 | 有 |
+| 自定义字符串作 ID | 不超过 30 字节的字符串会映射成一个 UUID | 必须是合法 UUID | 必须是合法 UUID | 有 |
+| 回落（fallbacks） | 入站的可选分流配置 | 有（v4.27.2+，仅适用于 TCP 加 TLS） | 所读页面未列出 | 有 |
+| 文档对协议状态的标注 | 无弃用标注 | 已被弃用并且可能被移除，建议以 Trojan 替代 | 同左 | 无弃用标注 |
+
+（来源：V2Fly 文档《VLESS》v4 与 v5 两页、《Transport》《Stream》；Xray 文档《VLESS 出站》《VLESS 入站》《传输配置》《REALITY》。）
+
+这张表对客户端的含义：
+
+- [v2rayN](/v2rayn/) 与 [v2rayNG](/v2rayng/) 都可以调用 Xray 内核，上述 Xray 一侧的能力以 Xray 文档和你安装的内核版本为准；界面上的选项名称本站未实机核对。
+- [v2flyNG](/v2flyng/) 面向 v2fly 内核。V2Fly 的文档里没有 `flow` 与 REALITY，并把 VLESS 标为已弃用。带这些选项的配置在 v2flyNG 上是否可用，取决于 v2fly 内核本身，本站未实测，请不要想当然地照搬为 Xray 准备的配置。
+
+REALITY 的客户端字段，Xray 文档列有 `serverName`、`fingerprint`、`shortId`、`password`（旧称 `publicKey`）等，这些值全部由服务器一端决定，客户端只负责照填。
+
+## 几种组合里，载荷由谁保护
+
+| 组合 | 载荷的保护来自 | 文档依据 | 适用范围 |
+| --- | --- | --- | --- |
+| VLESS 加 TLS，`encryption` 为 `none` | TLS | V2Fly 与 Xray 文档 | 两个内核的文档都有；V2Fly 一侧带弃用标注 |
+| VLESS 加 TLS，再加 `flow` | TLS；条件满足时 XTLS 省去重复处理的开销 | Xray 文档 | 仅 Xray 文档 |
+| VLESS 加 REALITY | REALITY | Xray 文档 | 仅 Xray 文档，且限 RAW、XHTTP、gRPC |
+| VLESS 启用 Encryption，传输安全为 `none` | VLESS Encryption | Xray 文档 | 仅 Xray 文档 |
+| VLESS，传输安全为 `none`，未启用 Encryption | 没有保护 | Xray 文档明确限制为私网地址且受信网络 | 不应出现在经过公网的连接上 |
+
+## 占位出站示例
+
+<Callout type="warn" title="这是结构示意，不能直接用于连接">
+
+两段示例的地址、端口、UUID 都是占位值，没有在任何内核上加载过。它们都保留了 TLS 与 `serverName`，没有任何跳过证书验证的设置。请只在你自有或已获授权的服务器上使用真实参数。
+
+</Callout>
+
+V2Fly v4 文档的写法：
+
+```json
+{
+  "tag": "proxy",
+  "protocol": "vless",
+  "settings": {
+    "vnext": [
+      {
+        "address": "example.com",
+        "port": 443,
+        "users": [
+          {
+            "id": "00000000-0000-4000-8000-000000000000",
+            "encryption": "none"
+          }
+        ]
+      }
+    ]
+  },
+  "streamSettings": {
+    "security": "tls",
+    "tlsSettings": {
+      "serverName": "example.com"
+    }
+  }
+}
+```
+
+Xray 文档（2026-12-24 查阅）的扁平写法，没有 `vnext`：
+
+```json
+{
+  "tag": "proxy",
+  "protocol": "vless",
+  "settings": {
+    "address": "example.com",
+    "port": 443,
+    "id": "00000000-0000-4000-8000-000000000000",
+    "encryption": "none"
+  },
+  "streamSettings": {
+    "security": "tls",
+    "tlsSettings": {
+      "serverName": "example.com"
+    }
+  }
+}
+```
+
+示例没有写 `flow`，对应 Xray 文档所说的“普通 TLS 代理”。服务器要求某个 `flow` 值时，把它加在与 `encryption` 同一层。Xray 文档没有说明 `vnext` 旧写法是否仍被接受，写完请用 [内核测试命令](/config/json/) 校验；`encryption` 留空或拼错，正是测试命令能直接指出的那类问题。
+
+## 分享链接
+
+VLESS 的配置通常以 `vless://` 开头的链接流转。v2rayN 上游 Wiki 的《VLESS 分享链接说明》一页只给出了一条指向外部标准提案的链接，没有在 Wiki 内列出参数；本站没有读提案正文，因此不在这里列参数表。链接与完整配置的关系见 [配置总览](/config/)。
+
+和 UUID 一样，整条链接都属于凭据，不要公开张贴。
+
+## 连不上时的检查顺序
+
+| 顺序 | 检查项 | 说明 |
+| --- | --- | --- |
+| 1 | 客户端调用的内核 | 配置里有 `flow` 或 REALITY 时，先确认所用内核的文档列出了它们 |
+| 2 | UUID | 与服务器登记的值逐字符一致 |
+| 3 | 传输安全 | TLS 或 REALITY 的各项参数与服务器一致，`serverName` 与证书匹配 |
+| 4 | `flow` | 与服务器要求的值一致；服务器没有要求就不要填 |
+| 5 | 系统时间 | 影响的是外层证书校验，而不是 VLESS 自身 |
+
+拿不准配置结构时，先用 [本地检查工具](/lab/) 看语法与证书验证相关的提示，再进入 [故障排查](/troubleshooting/)。

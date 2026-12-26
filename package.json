@@ -1,0 +1,37 @@
+{
+  "name": "v2rayng2027-blog",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "V2Ray 2027 中文指南：独立的 V2Ray 客户端资源与教学站（非上游官方站点）",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "typecheck": "astro check",
+    "lint": "node scripts/lint-content.mjs",
+    "test": "node --test tests/",
+    "check:seo": "node scripts/check-seo.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "check:links:external": "node scripts/check-links.mjs --external",
+    "check": "npm run lint && npm run typecheck && npm run test && npm run build && npm run check:seo && npm run check:links",
+    "update:releases": "node scripts/update-releases.mjs",
+    "brand": "node scripts/build-brand.mjs",
+    "indexnow:init": "node scripts/indexnow.mjs --init",
+    "indexnow:submit": "node scripts/indexnow.mjs --submit"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^8.2.1",
+    "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^26.6.12",
+    "sharp": "^0.35.6",
+    "typescript": "^6.0.3",
+    "yaml": "^2.9.1"
+  }
+}

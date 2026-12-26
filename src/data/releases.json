@@ -1,0 +1,2238 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-24T09:25:20.750Z",
+  "projects": {
+    "v2rayn": {
+      "slug": "v2rayn",
+      "repo": "2dust/v2rayN",
+      "sourceId": "v2rayn-releases",
+      "fetchStatus": "ok",
+      "verifiedAt": "2026-12-24",
+      "stable": {
+        "version": "7.25.6",
+        "tag": "7.25.6",
+        "releaseChannel": "stable",
+        "publishedAt": "2026-10-11T05:59:58Z",
+        "releaseUrl": "https://github.com/2dust/v2rayN/releases/tag/7.25.6",
+        "publicKeyUrl": "https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-public-key.asc",
+        "assetCount": 41,
+        "assets": [
+          {
+            "assetName": "v2rayN-linux-64.deb",
+            "platform": "linux",
+            "architecture": "x64",
+            "packageType": "deb",
+            "variant": "standard",
+            "url": "https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-linux-64.deb",
+            "size": 86619748,
+            "sha256": "b7220c636d17b925814804d4171cba9b3aa1f771baae8b570403f2c8850406e8",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-linux-64.deb.sig"
+          },
+          {
+            "assetName": "v2rayN-linux-64.zip",
+            "platform": "linux",
+            "architecture": "x64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-linux-64.zip",
+            "size": 142814357,
+            "sha256": "7f1b35e01ea59fd418fedb11b81ca1346bdcb3aa8121b628561f9d59c6f3a205",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-linux-64.zip.sig"
+          },
+          {
+            "assetName": "v2rayN-linux-arm64.deb",
+            "platform": "linux",
+            "architecture": "arm64",
+            "packageType": "deb",
+            "variant": "standard",
+            "url": "https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-linux-arm64.deb",
+            "size": 78251484,
+            "sha256": "153daec572fb91a1e59521c569c5c442997046df02abaf8f44b75d0247548f95",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-linux-arm64.deb.sig"
+          },
+          {
+            "assetName": "v2rayN-linux-arm64.zip",
+            "platform": "linux",
+            "architecture": "arm64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-linux-arm64.zip",
+            "size": 134147380,
+            "sha256": "2a53be434b0c5a0d3852247a69b9e710c1fc2bfef7cb3a8566a41a6f2d4fc502",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-linux-arm64.zip.sig"
+          },
+          {
+            "assetName": "v2rayN-linux-loong64.deb",
+            "platform": "linux",
+            "architecture": "loong64",
+            "packageType": "deb",
+            "variant": "standard",
+            "url": "https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-linux-loong64.deb",
+            "size": 74266148,
+            "sha256": "8878e1485cdec994c12895f76624b8fa9f3d8b94aecfa8004d376302ebb8e0b9",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-linux-loong64.deb.sig"
+          },
+          {
+            "assetName": "v2rayN-linux-rhel-64.rpm",
+            "platform": "linux",
+            "architecture": "x64",
+            "packageType": "rpm",
+            "variant": "standard",
+            "url": "https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-linux-rhel-64.rpm",
+            "size": 95991224,
+            "sha256": "9468c63e7c5064ac4eefa6e6fecfb5d9320d18af94920566ea8b0aaaf3ac0ae1",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-linux-rhel-64.rpm.sig"
+          },
+          {
+            "assetName": "v2rayN-linux-rhel-arm64.rpm",
+            "platform": "linux",
+            "architecture": "arm64",
+            "packageType": "rpm",
+            "variant": "standard",
+            "url": "https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-linux-rhel-arm64.rpm",
+            "size": 89654209,
+            "sha256": "6eedf910357817cb850d6e19891fd1261006ad30b69bf0e5a9f3a92736d6f3c9",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-linux-rhel-arm64.rpm.sig"
+          },
+          {
+            "assetName": "v2rayN-linux-rhel-loong64.rpm",
+            "platform": "linux",
+            "architecture": "loong64",
+            "packageType": "rpm",
+            "variant": "standard",
+            "url": "https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-linux-rhel-loong64.rpm",
+            "size": 85261781,
+            "sha256": "2c5af76a0d1377684877e25d429a471729c54801eaf84d487af61e70b2d83506",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-linux-rhel-loong64.rpm.sig"
+          },
+          {
+            "assetName": "v2rayN-linux-rhel-riscv64.rpm",
+            "platform": "linux",
+            "architecture": "riscv64",
+            "packageType": "rpm",
+            "variant": "standard",
+            "url": "https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-linux-rhel-riscv64.rpm",
+            "size": 88744588,
+            "sha256": "85acb67caa5bf76831aa478b81e3c2b7f6a3a854d22917553d79bc714fea2292",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-linux-rhel-riscv64.rpm.sig"
+          },
+          {
+            "assetName": "v2rayN-linux-riscv64.deb",
+            "platform": "linux",
+            "architecture": "riscv64",
+            "packageType": "deb",
+            "variant": "standard",
+            "url": "https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-linux-riscv64.deb",
+            "size": 147686188,
+            "sha256": "220463c6189ccacc8d9abdd40773bca5fbae098fbcc13f37cd879a81ea571bda",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-linux-riscv64.deb.sig"
+          },
+          {
+            "assetName": "v2rayN-macos-64.dmg",
+            "platform": "macos",
+            "architecture": "x64",
+            "packageType": "dmg",
+            "variant": "standard",
+            "url": "https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-macos-64.dmg",
+            "size": 142743437,
+            "sha256": "92b15c6bf634b7fe94d4a82b25ff1a1738cf80f6c6886f66d2dff52efd84f13f",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-macos-64.dmg.sig"
+          },
+          {
+            "assetName": "v2rayN-macos-64.zip",
+            "platform": "macos",
+            "architecture": "x64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-macos-64.zip",
+            "size": 144964687,
+            "sha256": "8103d995b726fabdb5066ba6b86785b34935c6b7215314b6fdf995910712ed83",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-macos-64.zip.sig"
+          },
+          {
+            "assetName": "v2rayN-macos-arm64.dmg",
+            "platform": "macos",
+            "architecture": "arm64",
+            "packageType": "dmg",
+            "variant": "standard",
+            "url": "https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-macos-arm64.dmg",
+            "size": 135534635,
+            "sha256": "81c979a7fa480a24a7e9f9629992c2641f78d7b75a8ca8ce588ba36bfcbbbf91",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-macos-arm64.dmg.sig"
+          },
+          {
+            "assetName": "v2rayN-macos-arm64.zip",
+            "platform": "macos",
+            "architecture": "arm64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-macos-arm64.zip",
+            "size": 137451000,
+            "sha256": "b68f35ad7897eef2c5feaf076feca81fc375083745dabd2312793d8e4f9c8862",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-macos-arm64.zip.sig"
+          },
+          {
+            "assetName": "v2rayN-windows-64-desktop.zip",
+            "platform": "windows",
+            "architecture": "x64",
+            "packageType": "zip",
+            "variant": "avalonia",
+            "url": "https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-64-desktop.zip",
+            "size": 144735873,
+            "sha256": "defb18a16dac1d44659c30d0b8934f8b085cf540133574b892919ea29b083b00",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-64-desktop.zip.sig"
+          },
+          {
+            "assetName": "v2rayN-windows-64.zip",
+            "platform": "windows",
+            "architecture": "x64",
+            "packageType": "zip",
+            "variant": "wpf",
+            "url": "https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-64.zip",
+            "size": 168730000,
+            "sha256": "9b94718c2a214a246b04dec84b9a27f1f0ced8489c2dd25eb80a0fbb806bd13f",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-64.zip.sig"
+          },
+          {
+            "assetName": "v2rayN-windows-86-desktop.zip",
+            "platform": "windows",
+            "architecture": "x86",
+            "packageType": "zip",
+            "variant": "avalonia",
+            "url": "https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-86-desktop.zip",
+            "size": 145408272,
+            "sha256": "7a4d09030c6dbf918e4f73ab270c96d44ad2b2820024893aaf02dbf557353f9e",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-86-desktop.zip.sig"
+          },
+          {
+            "assetName": "v2rayN-windows-86.zip",
+            "platform": "windows",
+            "architecture": "x86",
+            "packageType": "zip",
+            "variant": "wpf",
+            "url": "https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-86.zip",
+            "size": 141128830,
+            "sha256": "3efce98448f61d9ec46c0f7a8d34222b1a5be6a2aed43f6d1165cbc516db7405",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-86.zip.sig"
+          },
+          {
+            "assetName": "v2rayN-windows-arm64-desktop.zip",
+            "platform": "windows",
+            "architecture": "arm64",
+            "packageType": "zip",
+            "variant": "avalonia",
+            "url": "https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-arm64-desktop.zip",
+            "size": 134940538,
+            "sha256": "acc25498500fb2a1f44d93e266d42850dc2f8a86b84dd09f03da49086cb5a6c1",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-arm64-desktop.zip.sig"
+          },
+          {
+            "assetName": "v2rayN-windows-arm64.zip",
+            "platform": "windows",
+            "architecture": "arm64",
+            "packageType": "zip",
+            "variant": "wpf",
+            "url": "https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-arm64.zip",
+            "size": 155862162,
+            "sha256": "4f01badc9bb3a1fd805104192d54f06d69b0d122ffbff884f521242619ad42f3",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-arm64.zip.sig"
+          }
+        ]
+      },
+      "prerelease": {
+        "version": "8.0.6",
+        "tag": "8.0.6",
+        "releaseChannel": "prerelease",
+        "publishedAt": "2026-12-17T11:08:24Z",
+        "releaseUrl": "https://github.com/2dust/v2rayN/releases/tag/8.0.6",
+        "publicKeyUrl": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-public-key.asc",
+        "assetCount": 63,
+        "assets": [
+          {
+            "assetName": "v2rayN-linux-64-aot.zip",
+            "platform": "linux",
+            "architecture": "x64",
+            "packageType": "zip",
+            "variant": "aot",
+            "url": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-linux-64-aot.zip",
+            "size": 120205980,
+            "sha256": "d977b03849fbebfcb819ee246d7147453c9400cd3d2d128b84f0facb3a03c24f",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-linux-64-aot.zip.sig"
+          },
+          {
+            "assetName": "v2rayN-linux-64-WebAPI-update.zip",
+            "platform": "linux",
+            "architecture": "x64",
+            "packageType": "zip",
+            "variant": "webapi-update",
+            "url": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-linux-64-WebAPI-update.zip",
+            "size": 50102286,
+            "sha256": "87df2a7fcac3cd712f5ae8347a40602198162385215720c38236a45a9cc9ac0c",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-linux-64-WebAPI-update.zip.sig"
+          },
+          {
+            "assetName": "v2rayN-linux-64-WebAPI.zip",
+            "platform": "linux",
+            "architecture": "x64",
+            "packageType": "zip",
+            "variant": "webapi",
+            "url": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-linux-64-WebAPI.zip",
+            "size": 131659115,
+            "sha256": "9e594895af499cb0416da21471db010ee1c3fd02c3adc373e32996dc46b4a5e8",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-linux-64-WebAPI.zip.sig"
+          },
+          {
+            "assetName": "v2rayN-linux-64.deb",
+            "platform": "linux",
+            "architecture": "x64",
+            "packageType": "deb",
+            "variant": "standard",
+            "url": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-linux-64.deb",
+            "size": 89232308,
+            "sha256": "ad7f73fc619ff9a52e07db991888bbce8e1ceb94e3573c3352bc51ff227ece11",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-linux-64.deb.sig"
+          },
+          {
+            "assetName": "v2rayN-linux-64.zip",
+            "platform": "linux",
+            "architecture": "x64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-linux-64.zip",
+            "size": 145539045,
+            "sha256": "f3832d591c32a19dc8cebc041319edd34a1aef2817d38c3ab9ebd1b3ea7600d5",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-linux-64.zip.sig"
+          },
+          {
+            "assetName": "v2rayN-linux-arm64-aot.zip",
+            "platform": "linux",
+            "architecture": "arm64",
+            "packageType": "zip",
+            "variant": "aot",
+            "url": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-linux-arm64-aot.zip",
+            "size": 112359988,
+            "sha256": "7e825cd8ddfd892e1f8a1ff24aae35629f32e9dbb552ba7a11c1f085830f584d",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-linux-arm64-aot.zip.sig"
+          },
+          {
+            "assetName": "v2rayN-linux-arm64-WebAPI-update.zip",
+            "platform": "linux",
+            "architecture": "arm64",
+            "packageType": "zip",
+            "variant": "webapi-update",
+            "url": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-linux-arm64-WebAPI-update.zip",
+            "size": 47925134,
+            "sha256": "59e7fb88e6baf310e840e13c166107d55e31cc7271438cd44afab4fb109bb644",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-linux-arm64-WebAPI-update.zip.sig"
+          },
+          {
+            "assetName": "v2rayN-linux-arm64-WebAPI.zip",
+            "platform": "linux",
+            "architecture": "arm64",
+            "packageType": "zip",
+            "variant": "webapi",
+            "url": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-linux-arm64-WebAPI.zip",
+            "size": 123608562,
+            "sha256": "c52b07f6790e7a92d4d6110c458d514490435044ae985ab97be7f50510764e67",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-linux-arm64-WebAPI.zip.sig"
+          },
+          {
+            "assetName": "v2rayN-linux-arm64.deb",
+            "platform": "linux",
+            "architecture": "arm64",
+            "packageType": "deb",
+            "variant": "standard",
+            "url": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-linux-arm64.deb",
+            "size": 80201828,
+            "sha256": "4065c4c43a61401288ddd5385f78fb395962a4586f2b1cb440786c95792c937e",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-linux-arm64.deb.sig"
+          },
+          {
+            "assetName": "v2rayN-linux-arm64.zip",
+            "platform": "linux",
+            "architecture": "arm64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-linux-arm64.zip",
+            "size": 137059204,
+            "sha256": "5e88553aa35f0faa8dbe1cc2de9b77f94fdffba1ab52b7a083a459f39986867c",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-linux-arm64.zip.sig"
+          },
+          {
+            "assetName": "v2rayN-linux-rhel-64.rpm",
+            "platform": "linux",
+            "architecture": "x64",
+            "packageType": "rpm",
+            "variant": "standard",
+            "url": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-linux-rhel-64.rpm",
+            "size": 98565392,
+            "sha256": "10130c5b71dc49cbe76f059f12cb62fe363bfddd002bc33ecffd6595b5e02fa5",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-linux-rhel-64.rpm.sig"
+          },
+          {
+            "assetName": "v2rayN-linux-rhel-arm64.rpm",
+            "platform": "linux",
+            "architecture": "arm64",
+            "packageType": "rpm",
+            "variant": "standard",
+            "url": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-linux-rhel-arm64.rpm",
+            "size": 92456143,
+            "sha256": "6a637e6d460be3f846f1f4a49ca54107223b947f57f1711c9b5cefb5af6c69f6",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-linux-rhel-arm64.rpm.sig"
+          },
+          {
+            "assetName": "v2rayN-macos-64-aot.zip",
+            "platform": "macos",
+            "architecture": "x64",
+            "packageType": "zip",
+            "variant": "aot",
+            "url": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-macos-64-aot.zip",
+            "size": 120773343,
+            "sha256": "266ff524b43585d33f3a14fe6157dbd7b4091a46dc564bbeba02936fcf61d7a0",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-macos-64-aot.zip.sig"
+          },
+          {
+            "assetName": "v2rayN-macos-64.dmg",
+            "platform": "macos",
+            "architecture": "x64",
+            "packageType": "dmg",
+            "variant": "standard",
+            "url": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-macos-64.dmg",
+            "size": 146058216,
+            "sha256": "f83ee1bb5423d686840ffc8cdee28d8757868ac245f99b52269b8056e5524889",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-macos-64.dmg.sig"
+          },
+          {
+            "assetName": "v2rayN-macos-64.zip",
+            "platform": "macos",
+            "architecture": "x64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-macos-64.zip",
+            "size": 148384381,
+            "sha256": "d763e766ab068b1f43acfa29aaf035f40cdfeb26be185398a8d8df4a6595889f",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-macos-64.zip.sig"
+          },
+          {
+            "assetName": "v2rayN-macos-arm64-aot.zip",
+            "platform": "macos",
+            "architecture": "arm64",
+            "packageType": "zip",
+            "variant": "aot",
+            "url": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-macos-arm64-aot.zip",
+            "size": 113873685,
+            "sha256": "8471b16ad227fe99ebb50efac3d6e79c164510c3c027bbd222436087d82cb1e3",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-macos-arm64-aot.zip.sig"
+          },
+          {
+            "assetName": "v2rayN-macos-arm64.dmg",
+            "platform": "macos",
+            "architecture": "arm64",
+            "packageType": "dmg",
+            "variant": "standard",
+            "url": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-macos-arm64.dmg",
+            "size": 138864801,
+            "sha256": "d26ea5b689d879bdc313901e62be197bd30689fc4769f8006f71df960aaa44fb",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-macos-arm64.dmg.sig"
+          },
+          {
+            "assetName": "v2rayN-macos-arm64.zip",
+            "platform": "macos",
+            "architecture": "arm64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-macos-arm64.zip",
+            "size": 140898607,
+            "sha256": "0a51a224158510c3cef98ae1ab2a2b226d375da3dbd13a5d2418dab73b595b77",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-macos-arm64.zip.sig"
+          },
+          {
+            "assetName": "v2rayN-windows-64-desktop-aot.zip",
+            "platform": "windows",
+            "architecture": "x64",
+            "packageType": "zip",
+            "variant": "avalonia-aot",
+            "url": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-windows-64-desktop-aot.zip",
+            "size": 120493657,
+            "sha256": "dcf684313e7a6e03db54ee34089eb24d209b7b48e3f899afac9bf4de0b6a75da",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-windows-64-desktop-aot.zip.sig"
+          },
+          {
+            "assetName": "v2rayN-windows-64-desktop.zip",
+            "platform": "windows",
+            "architecture": "x64",
+            "packageType": "zip",
+            "variant": "avalonia",
+            "url": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-windows-64-desktop.zip",
+            "size": 148062689,
+            "sha256": "62b151ac9d79de0e135cc3fa9adf2a3dfb6bfbaed849b3e2fe8b92f185b0a39c",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-windows-64-desktop.zip.sig"
+          },
+          {
+            "assetName": "v2rayN-windows-64-WebAPI-update.zip",
+            "platform": "windows",
+            "architecture": "x64",
+            "packageType": "zip",
+            "variant": "webapi-update",
+            "url": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-windows-64-WebAPI-update.zip",
+            "size": 58252799,
+            "sha256": "aef528482f936cc302694e3e502143d2c39ec50778123f5926d5409196837cd6",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-windows-64-WebAPI-update.zip.sig"
+          },
+          {
+            "assetName": "v2rayN-windows-64-WebAPI.zip",
+            "platform": "windows",
+            "architecture": "x64",
+            "packageType": "zip",
+            "variant": "webapi",
+            "url": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-windows-64-WebAPI.zip",
+            "size": 166707064,
+            "sha256": "897add5114d9b9f6e3cbfc888cfcf4ec613748fc85a59f62079d18d0d2975bad",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-windows-64-WebAPI.zip.sig"
+          },
+          {
+            "assetName": "v2rayN-windows-64.zip",
+            "platform": "windows",
+            "architecture": "x64",
+            "packageType": "zip",
+            "variant": "wpf",
+            "url": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-windows-64.zip",
+            "size": 170939950,
+            "sha256": "0af9626faf7501341bb3c9e66ef5c02971d2ef781ce721b8c5e8319f97325f89",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-windows-64.zip.sig"
+          },
+          {
+            "assetName": "v2rayN-windows-86-desktop.zip",
+            "platform": "windows",
+            "architecture": "x86",
+            "packageType": "zip",
+            "variant": "avalonia",
+            "url": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-windows-86-desktop.zip",
+            "size": 155366630,
+            "sha256": "b226645bcf675aca726cb56dc5bb13c84f562586218061444632b1a6fe7ac7b6",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-windows-86-desktop.zip.sig"
+          },
+          {
+            "assetName": "v2rayN-windows-86.zip",
+            "platform": "windows",
+            "architecture": "x86",
+            "packageType": "zip",
+            "variant": "wpf",
+            "url": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-windows-86.zip",
+            "size": 168787258,
+            "sha256": "ed2f301b2e6d0784efbdd9470b9008bd1bb2b4cf8914c2c7299d717998afeb50",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-windows-86.zip.sig"
+          },
+          {
+            "assetName": "v2rayN-windows-arm64-desktop-aot.zip",
+            "platform": "windows",
+            "architecture": "arm64",
+            "packageType": "zip",
+            "variant": "avalonia-aot",
+            "url": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-windows-arm64-desktop-aot.zip",
+            "size": 111147525,
+            "sha256": "c308b488a274474b30d4f20cc425efef84ab51d6a91d3fed973d26998ae5dc78",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-windows-arm64-desktop-aot.zip.sig"
+          },
+          {
+            "assetName": "v2rayN-windows-arm64-desktop.zip",
+            "platform": "windows",
+            "architecture": "arm64",
+            "packageType": "zip",
+            "variant": "avalonia",
+            "url": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-windows-arm64-desktop.zip",
+            "size": 138192456,
+            "sha256": "a498d2112c237ef79f1e2bcaf4e89807ee75af1f16f8a1cee0a078bb8609ecbc",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-windows-arm64-desktop.zip.sig"
+          },
+          {
+            "assetName": "v2rayN-windows-arm64-WebAPI-update.zip",
+            "platform": "windows",
+            "architecture": "arm64",
+            "packageType": "zip",
+            "variant": "webapi-update",
+            "url": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-windows-arm64-WebAPI-update.zip",
+            "size": 55547533,
+            "sha256": "71ab0da36efacb2b942494e8ab6946759381e975cf57afab0e4740eafce7319e",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-windows-arm64-WebAPI-update.zip.sig"
+          },
+          {
+            "assetName": "v2rayN-windows-arm64-WebAPI.zip",
+            "platform": "windows",
+            "architecture": "arm64",
+            "packageType": "zip",
+            "variant": "webapi",
+            "url": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-windows-arm64-WebAPI.zip",
+            "size": 155499981,
+            "sha256": "d172f2805edf023f28713469bd136432bbeb3f115149fd507c682bb93bb77d17",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-windows-arm64-WebAPI.zip.sig"
+          },
+          {
+            "assetName": "v2rayN-windows-arm64.zip",
+            "platform": "windows",
+            "architecture": "arm64",
+            "packageType": "zip",
+            "variant": "wpf",
+            "url": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-windows-arm64.zip",
+            "size": 157952105,
+            "sha256": "8fccff0b55658b4b5a00c07994ceabd59b699018ece1a64070d7741cbff7c6b0",
+            "signatureUrl": "https://github.com/2dust/v2rayN/releases/download/8.0.6/v2rayN-windows-arm64.zip.sig"
+          }
+        ]
+      },
+      "history": [
+        {
+          "tag": "8.0.6",
+          "publishedAt": "2026-12-17T11:08:24Z",
+          "releaseChannel": "prerelease",
+          "releaseUrl": "https://github.com/2dust/v2rayN/releases/tag/8.0.6"
+        },
+        {
+          "tag": "8.0.5",
+          "publishedAt": "2026-12-13T06:33:16Z",
+          "releaseChannel": "prerelease",
+          "releaseUrl": "https://github.com/2dust/v2rayN/releases/tag/8.0.5"
+        },
+        {
+          "tag": "8.0.4",
+          "publishedAt": "2026-12-11T07:41:37Z",
+          "releaseChannel": "prerelease",
+          "releaseUrl": "https://github.com/2dust/v2rayN/releases/tag/8.0.4"
+        },
+        {
+          "tag": "8.0.3",
+          "publishedAt": "2026-12-04T09:50:24Z",
+          "releaseChannel": "prerelease",
+          "releaseUrl": "https://github.com/2dust/v2rayN/releases/tag/8.0.3"
+        },
+        {
+          "tag": "8.0.2",
+          "publishedAt": "2026-11-27T02:12:24Z",
+          "releaseChannel": "prerelease",
+          "releaseUrl": "https://github.com/2dust/v2rayN/releases/tag/8.0.2"
+        },
+        {
+          "tag": "8.0.1",
+          "publishedAt": "2026-11-22T10:48:58Z",
+          "releaseChannel": "prerelease",
+          "releaseUrl": "https://github.com/2dust/v2rayN/releases/tag/8.0.1"
+        },
+        {
+          "tag": "8.0.0",
+          "publishedAt": "2026-11-21T03:11:48Z",
+          "releaseChannel": "prerelease",
+          "releaseUrl": "https://github.com/2dust/v2rayN/releases/tag/8.0.0"
+        },
+        {
+          "tag": "7.25.6",
+          "publishedAt": "2026-10-11T05:59:58Z",
+          "releaseChannel": "stable",
+          "releaseUrl": "https://github.com/2dust/v2rayN/releases/tag/7.25.6"
+        }
+      ],
+      "dataChangedAt": "2026-12-24"
+    },
+    "v2rayng": {
+      "slug": "v2rayng",
+      "repo": "2dust/v2rayNG",
+      "sourceId": "v2rayng-releases",
+      "fetchStatus": "ok",
+      "verifiedAt": "2026-12-24",
+      "stable": {
+        "version": "2.3.15",
+        "tag": "2.3.15",
+        "releaseChannel": "stable",
+        "publishedAt": "2026-11-01T06:59:32Z",
+        "releaseUrl": "https://github.com/2dust/v2rayNG/releases/tag/2.3.15",
+        "publicKeyUrl": "https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayN-public-key.asc",
+        "assetCount": 21,
+        "assets": [
+          {
+            "assetName": "v2rayNG_2.3.15-fdroid_arm64-v8a.apk",
+            "platform": "android",
+            "architecture": "arm64-v8a",
+            "packageType": "apk",
+            "variant": "fdroid",
+            "url": "https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15-fdroid_arm64-v8a.apk",
+            "size": 32462388,
+            "sha256": "00062932a45dfa609c40f02bc7af4753dc9b4811da7ebf675804d66948a6ebd9",
+            "signatureUrl": "https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15-fdroid_arm64-v8a.apk.sig"
+          },
+          {
+            "assetName": "v2rayNG_2.3.15-fdroid_armeabi-v7a.apk",
+            "platform": "android",
+            "architecture": "armeabi-v7a",
+            "packageType": "apk",
+            "variant": "fdroid",
+            "url": "https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15-fdroid_armeabi-v7a.apk",
+            "size": 33004234,
+            "sha256": "62cadd789104b170630d610d738ea9b351defc4c76cb6d2224b6da06a23790ed",
+            "signatureUrl": "https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15-fdroid_armeabi-v7a.apk.sig"
+          },
+          {
+            "assetName": "v2rayNG_2.3.15-fdroid_universal.apk",
+            "platform": "android",
+            "architecture": "universal",
+            "packageType": "apk",
+            "variant": "fdroid",
+            "url": "https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15-fdroid_universal.apk",
+            "size": 71869421,
+            "sha256": "db42c51aa83f2bb31011adc6118fe9826ab3f395e502c928f00f553a993bbd80",
+            "signatureUrl": "https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15-fdroid_universal.apk.sig"
+          },
+          {
+            "assetName": "v2rayNG_2.3.15-fdroid_x86.apk",
+            "platform": "android",
+            "architecture": "x86",
+            "packageType": "apk",
+            "variant": "fdroid",
+            "url": "https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15-fdroid_x86.apk",
+            "size": 34031118,
+            "sha256": "57673d48cd4aa8f0c7b96f107fa72e0fdbe11ba779cf8577b4a226c1bf94b1fa",
+            "signatureUrl": "https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15-fdroid_x86.apk.sig"
+          },
+          {
+            "assetName": "v2rayNG_2.3.15-fdroid_x86_64.apk",
+            "platform": "android",
+            "architecture": "x86_64",
+            "packageType": "apk",
+            "variant": "fdroid",
+            "url": "https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15-fdroid_x86_64.apk",
+            "size": 33514211,
+            "sha256": "e520ef6bb548bd1a11c0ec5b6aaff9e0f91c9e59131c9d71a7fc41f441062881",
+            "signatureUrl": "https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15-fdroid_x86_64.apk.sig"
+          },
+          {
+            "assetName": "v2rayNG_2.3.15_arm64-v8a.apk",
+            "platform": "android",
+            "architecture": "arm64-v8a",
+            "packageType": "apk",
+            "variant": "standard",
+            "url": "https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15_arm64-v8a.apk",
+            "size": 32462468,
+            "sha256": "ec53590f042ebb3998169506164ca72eeb84de938d6ed8e888d3b10031f548e3",
+            "signatureUrl": "https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15_arm64-v8a.apk.sig"
+          },
+          {
+            "assetName": "v2rayNG_2.3.15_armeabi-v7a.apk",
+            "platform": "android",
+            "architecture": "armeabi-v7a",
+            "packageType": "apk",
+            "variant": "standard",
+            "url": "https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15_armeabi-v7a.apk",
+            "size": 33004314,
+            "sha256": "6380a1d5c8b604b10390d4b59591da6df7345ea981b73500a5a2773e1aab156a",
+            "signatureUrl": "https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15_armeabi-v7a.apk.sig"
+          },
+          {
+            "assetName": "v2rayNG_2.3.15_universal.apk",
+            "platform": "android",
+            "architecture": "universal",
+            "packageType": "apk",
+            "variant": "standard",
+            "url": "https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15_universal.apk",
+            "size": 71869497,
+            "sha256": "561df11add49967981e4393db30344fea6ee76b72fca052db9a8114fb0ba9d7d",
+            "signatureUrl": "https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15_universal.apk.sig"
+          },
+          {
+            "assetName": "v2rayNG_2.3.15_x86.apk",
+            "platform": "android",
+            "architecture": "x86",
+            "packageType": "apk",
+            "variant": "standard",
+            "url": "https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15_x86.apk",
+            "size": 34031194,
+            "sha256": "78447f3ecef0cc6c1431df8f49b55702f8d2906e93d2df9b4316f12c0dbb712a",
+            "signatureUrl": "https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15_x86.apk.sig"
+          },
+          {
+            "assetName": "v2rayNG_2.3.15_x86_64.apk",
+            "platform": "android",
+            "architecture": "x86_64",
+            "packageType": "apk",
+            "variant": "standard",
+            "url": "https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15_x86_64.apk",
+            "size": 33514283,
+            "sha256": "6c5276597d913c1330334b99d03b273201834cf475ab6aa709f7413097613bd5",
+            "signatureUrl": "https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15_x86_64.apk.sig"
+          }
+        ]
+      },
+      "prerelease": {
+        "version": "2.4.8",
+        "tag": "2.4.8",
+        "releaseChannel": "prerelease",
+        "publishedAt": "2026-12-23T03:30:48Z",
+        "releaseUrl": "https://github.com/2dust/v2rayNG/releases/tag/2.4.8",
+        "publicKeyUrl": "https://github.com/2dust/v2rayNG/releases/download/2.4.8/v2rayN-public-key.asc",
+        "assetCount": 21,
+        "assets": [
+          {
+            "assetName": "v2rayNG_2.4.8-fdroid_arm64-v8a.apk",
+            "platform": "android",
+            "architecture": "arm64-v8a",
+            "packageType": "apk",
+            "variant": "fdroid",
+            "url": "https://github.com/2dust/v2rayNG/releases/download/2.4.8/v2rayNG_2.4.8-fdroid_arm64-v8a.apk",
+            "size": 35368033,
+            "sha256": "563a2cc44024f3a79582440f4bdc96f29f724f486ffbfbe6e6d59544cfac7e13",
+            "signatureUrl": "https://github.com/2dust/v2rayNG/releases/download/2.4.8/v2rayNG_2.4.8-fdroid_arm64-v8a.apk.sig"
+          },
+          {
+            "assetName": "v2rayNG_2.4.8-fdroid_armeabi-v7a.apk",
+            "platform": "android",
+            "architecture": "armeabi-v7a",
+            "packageType": "apk",
+            "variant": "fdroid",
+            "url": "https://github.com/2dust/v2rayNG/releases/download/2.4.8/v2rayNG_2.4.8-fdroid_armeabi-v7a.apk",
+            "size": 35943591,
+            "sha256": "654a17446b2ce3af6163d91115f37ad2ee7346d239537f60d3adfb7ab16bc340",
+            "signatureUrl": "https://github.com/2dust/v2rayNG/releases/download/2.4.8/v2rayNG_2.4.8-fdroid_armeabi-v7a.apk.sig"
+          },
+          {
+            "assetName": "v2rayNG_2.4.8-fdroid_universal.apk",
+            "platform": "android",
+            "architecture": "universal",
+            "packageType": "apk",
+            "variant": "fdroid",
+            "url": "https://github.com/2dust/v2rayNG/releases/download/2.4.8/v2rayNG_2.4.8-fdroid_universal.apk",
+            "size": 77012238,
+            "sha256": "2b8cd2ac3f155d40ce9a94786a00e312d263357e1d9d4d6e805a9cbc4bb27e4b",
+            "signatureUrl": "https://github.com/2dust/v2rayNG/releases/download/2.4.8/v2rayNG_2.4.8-fdroid_universal.apk.sig"
+          },
+          {
+            "assetName": "v2rayNG_2.4.8-fdroid_x86.apk",
+            "platform": "android",
+            "architecture": "x86",
+            "packageType": "apk",
+            "variant": "fdroid",
+            "url": "https://github.com/2dust/v2rayNG/releases/download/2.4.8/v2rayNG_2.4.8-fdroid_x86.apk",
+            "size": 37017167,
+            "sha256": "2d6d1c60e4d5220262c59944b354defb318a706ea5fa629ff1f3efefbeca010d",
+            "signatureUrl": "https://github.com/2dust/v2rayNG/releases/download/2.4.8/v2rayNG_2.4.8-fdroid_x86.apk.sig"
+          },
+          {
+            "assetName": "v2rayNG_2.4.8-fdroid_x86_64.apk",
+            "platform": "android",
+            "architecture": "x86_64",
+            "packageType": "apk",
+            "variant": "fdroid",
+            "url": "https://github.com/2dust/v2rayNG/releases/download/2.4.8/v2rayNG_2.4.8-fdroid_x86_64.apk",
+            "size": 36470160,
+            "sha256": "453ab67306ccac9533f01135ccd1f1432ef0036ffceb05dadafc9a788dd5e27c",
+            "signatureUrl": "https://github.com/2dust/v2rayNG/releases/download/2.4.8/v2rayNG_2.4.8-fdroid_x86_64.apk.sig"
+          },
+          {
+            "assetName": "v2rayNG_2.4.8_arm64-v8a.apk",
+            "platform": "android",
+            "architecture": "arm64-v8a",
+            "packageType": "apk",
+            "variant": "standard",
+            "url": "https://github.com/2dust/v2rayNG/releases/download/2.4.8/v2rayNG_2.4.8_arm64-v8a.apk",
+            "size": 35368005,
+            "sha256": "42db034947630eb3dd9035d415de906e859449037d079757cc8b21839ca18c6a",
+            "signatureUrl": "https://github.com/2dust/v2rayNG/releases/download/2.4.8/v2rayNG_2.4.8_arm64-v8a.apk.sig"
+          },
+          {
+            "assetName": "v2rayNG_2.4.8_armeabi-v7a.apk",
+            "platform": "android",
+            "architecture": "armeabi-v7a",
+            "packageType": "apk",
+            "variant": "standard",
+            "url": "https://github.com/2dust/v2rayNG/releases/download/2.4.8/v2rayNG_2.4.8_armeabi-v7a.apk",
+            "size": 35943559,
+            "sha256": "05662a9a9e92cd9621834d4fb27db261bd2f7025e3c24fa4d295e2dc6bcdf028",
+            "signatureUrl": "https://github.com/2dust/v2rayNG/releases/download/2.4.8/v2rayNG_2.4.8_armeabi-v7a.apk.sig"
+          },
+          {
+            "assetName": "v2rayNG_2.4.8_universal.apk",
+            "platform": "android",
+            "architecture": "universal",
+            "packageType": "apk",
+            "variant": "standard",
+            "url": "https://github.com/2dust/v2rayNG/releases/download/2.4.8/v2rayNG_2.4.8_universal.apk",
+            "size": 77012206,
+            "sha256": "7214273c1dfcc26ba06b45a85875b088fd60528d946eda72ff30a0c900be6b48",
+            "signatureUrl": "https://github.com/2dust/v2rayNG/releases/download/2.4.8/v2rayNG_2.4.8_universal.apk.sig"
+          },
+          {
+            "assetName": "v2rayNG_2.4.8_x86.apk",
+            "platform": "android",
+            "architecture": "x86",
+            "packageType": "apk",
+            "variant": "standard",
+            "url": "https://github.com/2dust/v2rayNG/releases/download/2.4.8/v2rayNG_2.4.8_x86.apk",
+            "size": 37017139,
+            "sha256": "495220f04ac5727dd0e08edda157be38391980a2c70d84458c53eb59516c34a8",
+            "signatureUrl": "https://github.com/2dust/v2rayNG/releases/download/2.4.8/v2rayNG_2.4.8_x86.apk.sig"
+          },
+          {
+            "assetName": "v2rayNG_2.4.8_x86_64.apk",
+            "platform": "android",
+            "architecture": "x86_64",
+            "packageType": "apk",
+            "variant": "standard",
+            "url": "https://github.com/2dust/v2rayNG/releases/download/2.4.8/v2rayNG_2.4.8_x86_64.apk",
+            "size": 36470128,
+            "sha256": "99e0295b1502c9e0e26d58f3b798d1714e8cf45350c466708b2420f1a44fdd2f",
+            "signatureUrl": "https://github.com/2dust/v2rayNG/releases/download/2.4.8/v2rayNG_2.4.8_x86_64.apk.sig"
+          }
+        ]
+      },
+      "history": [
+        {
+          "tag": "2.4.8",
+          "publishedAt": "2026-12-23T03:30:48Z",
+          "releaseChannel": "prerelease",
+          "releaseUrl": "https://github.com/2dust/v2rayNG/releases/tag/2.4.8"
+        },
+        {
+          "tag": "2.4.7",
+          "publishedAt": "2026-12-18T09:19:20Z",
+          "releaseChannel": "prerelease",
+          "releaseUrl": "https://github.com/2dust/v2rayNG/releases/tag/2.4.7"
+        },
+        {
+          "tag": "2.4.6",
+          "publishedAt": "2026-12-13T07:33:26Z",
+          "releaseChannel": "prerelease",
+          "releaseUrl": "https://github.com/2dust/v2rayNG/releases/tag/2.4.6"
+        },
+        {
+          "tag": "2.4.5",
+          "publishedAt": "2026-12-05T10:32:15Z",
+          "releaseChannel": "prerelease",
+          "releaseUrl": "https://github.com/2dust/v2rayNG/releases/tag/2.4.5"
+        },
+        {
+          "tag": "2.4.4",
+          "publishedAt": "2026-12-02T06:43:34Z",
+          "releaseChannel": "prerelease",
+          "releaseUrl": "https://github.com/2dust/v2rayNG/releases/tag/2.4.4"
+        },
+        {
+          "tag": "2.4.3",
+          "publishedAt": "2026-11-27T06:56:19Z",
+          "releaseChannel": "prerelease",
+          "releaseUrl": "https://github.com/2dust/v2rayNG/releases/tag/2.4.3"
+        },
+        {
+          "tag": "2.4.2",
+          "publishedAt": "2026-11-26T07:59:07Z",
+          "releaseChannel": "prerelease",
+          "releaseUrl": "https://github.com/2dust/v2rayNG/releases/tag/2.4.2"
+        },
+        {
+          "tag": "2.4.1",
+          "publishedAt": "2026-11-24T08:12:34Z",
+          "releaseChannel": "prerelease",
+          "releaseUrl": "https://github.com/2dust/v2rayNG/releases/tag/2.4.1"
+        },
+        {
+          "tag": "2.3.15",
+          "publishedAt": "2026-11-01T06:59:32Z",
+          "releaseChannel": "stable",
+          "releaseUrl": "https://github.com/2dust/v2rayNG/releases/tag/2.3.15"
+        }
+      ],
+      "dataChangedAt": "2026-12-24"
+    },
+    "v2flyng": {
+      "slug": "v2flyng",
+      "repo": "2dust/v2flyNG",
+      "sourceId": "v2flyng-releases",
+      "fetchStatus": "ok",
+      "verifiedAt": "2026-12-24",
+      "stable": {
+        "version": "1.10.31",
+        "tag": "1.10.31",
+        "releaseChannel": "stable",
+        "publishedAt": "2025-12-12T07:46:27Z",
+        "releaseUrl": "https://github.com/2dust/v2flyNG/releases/tag/1.10.31",
+        "assetCount": 4,
+        "assets": [
+          {
+            "assetName": "v2flyNG_1.10.31_arm64-v8a.apk",
+            "platform": "android",
+            "architecture": "arm64-v8a",
+            "packageType": "apk",
+            "variant": "standard",
+            "url": "https://github.com/2dust/v2flyNG/releases/download/1.10.31/v2flyNG_1.10.31_arm64-v8a.apk",
+            "size": 36758902,
+            "sha256": "1eb51e7fb97d9d0769c9b9c6a867a412dc511267dc805dd40e8436a45b77c7f0"
+          },
+          {
+            "assetName": "v2flyNG_1.10.31_armeabi-v7a.apk",
+            "platform": "android",
+            "architecture": "armeabi-v7a",
+            "packageType": "apk",
+            "variant": "standard",
+            "url": "https://github.com/2dust/v2flyNG/releases/download/1.10.31/v2flyNG_1.10.31_armeabi-v7a.apk",
+            "size": 37296381,
+            "sha256": "280d3ab6fbbd1700bcc6b3b3b2be7c54040a7994ab72d4e11e456a53e188f749"
+          },
+          {
+            "assetName": "v2flyNG_1.10.31_x86.apk",
+            "platform": "android",
+            "architecture": "x86",
+            "packageType": "apk",
+            "variant": "standard",
+            "url": "https://github.com/2dust/v2flyNG/releases/download/1.10.31/v2flyNG_1.10.31_x86.apk",
+            "size": 39056022,
+            "sha256": "c0497ea002549079e952eae761bf144a2bb85291185c4068c4b9abf6699dd93c"
+          },
+          {
+            "assetName": "v2flyNG_1.10.31_x86_64.apk",
+            "platform": "android",
+            "architecture": "x86_64",
+            "packageType": "apk",
+            "variant": "standard",
+            "url": "https://github.com/2dust/v2flyNG/releases/download/1.10.31/v2flyNG_1.10.31_x86_64.apk",
+            "size": 38471593,
+            "sha256": "340ea9ed48fcdf593701c6c45a014d64a806189b66b369eebded5d0e3bcffb08"
+          }
+        ]
+      },
+      "prerelease": null,
+      "history": [
+        {
+          "tag": "1.10.31",
+          "publishedAt": "2025-12-12T07:46:27Z",
+          "releaseChannel": "stable",
+          "releaseUrl": "https://github.com/2dust/v2flyNG/releases/tag/1.10.31"
+        },
+        {
+          "tag": "1.10.9",
+          "publishedAt": "2025-10-18T12:02:02Z",
+          "releaseChannel": "stable",
+          "releaseUrl": "https://github.com/2dust/v2flyNG/releases/tag/1.10.9"
+        },
+        {
+          "tag": "1.10.8",
+          "publishedAt": "2025-07-06T03:32:37Z",
+          "releaseChannel": "stable",
+          "releaseUrl": "https://github.com/2dust/v2flyNG/releases/tag/1.10.8"
+        },
+        {
+          "tag": "1.10.4",
+          "publishedAt": "2025-05-25T07:03:43Z",
+          "releaseChannel": "stable",
+          "releaseUrl": "https://github.com/2dust/v2flyNG/releases/tag/1.10.4"
+        },
+        {
+          "tag": "1.10.0",
+          "publishedAt": "2025-04-29T10:17:20Z",
+          "releaseChannel": "stable",
+          "releaseUrl": "https://github.com/2dust/v2flyNG/releases/tag/1.10.0"
+        },
+        {
+          "tag": "1.9.47",
+          "publishedAt": "2025-04-11T02:18:14Z",
+          "releaseChannel": "stable",
+          "releaseUrl": "https://github.com/2dust/v2flyNG/releases/tag/1.9.47"
+        },
+        {
+          "tag": "1.9.46",
+          "publishedAt": "2025-04-10T03:09:19Z",
+          "releaseChannel": "stable",
+          "releaseUrl": "https://github.com/2dust/v2flyNG/releases/tag/1.9.46"
+        },
+        {
+          "tag": "1.9.6",
+          "publishedAt": "2024-10-02T06:07:17Z",
+          "releaseChannel": "stable",
+          "releaseUrl": "https://github.com/2dust/v2flyNG/releases/tag/1.9.6"
+        }
+      ],
+      "dataChangedAt": "2026-12-24"
+    },
+    "v2ray-core": {
+      "slug": "v2ray-core",
+      "repo": "v2fly/v2ray-core",
+      "sourceId": "v2fly-releases",
+      "fetchStatus": "ok",
+      "verifiedAt": "2026-12-24",
+      "stable": {
+        "version": "5.53.0",
+        "tag": "v5.53.0",
+        "releaseChannel": "stable",
+        "publishedAt": "2026-08-02T22:46:29Z",
+        "releaseUrl": "https://github.com/v2fly/v2ray-core/releases/tag/v5.53.0",
+        "assetCount": 67,
+        "assets": [
+          {
+            "assetName": "v2ray-android-arm64-v8a.zip",
+            "platform": "android",
+            "architecture": "arm64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-android-arm64-v8a.zip",
+            "size": 18773863,
+            "sha256": "28517513a1f3f93a5c1ac0ef0d14514b765948c6bbdc04f4309cb23061e1c71b",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-android-arm64-v8a.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-dragonfly-64.zip",
+            "platform": "dragonfly",
+            "architecture": "x64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-dragonfly-64.zip",
+            "size": 18870257,
+            "sha256": "702f52f06469e5ba2d79a0e71415bb3fc87f4d53cb0ca439c07088011944bd03",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-dragonfly-64.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-freebsd-32.zip",
+            "platform": "freebsd",
+            "architecture": "x86",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-freebsd-32.zip",
+            "size": 18238120,
+            "sha256": "8c0487ef7a814d411fd62ea389136a380ebcb18d9423ce1cf5ecde88fcc7a904",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-freebsd-32.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-freebsd-64.zip",
+            "platform": "freebsd",
+            "architecture": "x64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-freebsd-64.zip",
+            "size": 19135274,
+            "sha256": "c28cd4e3330a0e5a513eb4352fd2f0c7b8a5ee8e4b0dee67a779869d69e95de4",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-freebsd-64.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-freebsd-arm32-v6.zip",
+            "platform": "freebsd",
+            "architecture": "arm32-v6",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-freebsd-arm32-v6.zip",
+            "size": 18175017,
+            "sha256": "ce8f31bfd6af5675596b89a559eaac14c67e49cccb58707717fa8dc5e431dc53",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-freebsd-arm32-v6.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-freebsd-arm32-v7a.zip",
+            "platform": "freebsd",
+            "architecture": "arm32-v7a",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-freebsd-arm32-v7a.zip",
+            "size": 18157378,
+            "sha256": "d41c4adf17e89d0f248127792dcd80194e9d69fab9fde8060d8b9ff5b2218a82",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-freebsd-arm32-v7a.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-freebsd-arm64-v8a.zip",
+            "platform": "freebsd",
+            "architecture": "arm64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-freebsd-arm64-v8a.zip",
+            "size": 17694060,
+            "sha256": "edb76d752a00d16d8eb3b07a1bad8e084078373ae6ab14e2d40e0e304eb66b88",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-freebsd-arm64-v8a.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-linux-32.zip",
+            "platform": "linux",
+            "architecture": "x86",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-linux-32.zip",
+            "size": 18392999,
+            "sha256": "b8dd6a677668989bffa989bd0471ced9c8669b18ed0f176f6cddfeac60fd9cf9",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-linux-32.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-linux-64-pie.zip",
+            "platform": "linux",
+            "architecture": "x64",
+            "packageType": "zip",
+            "variant": "pie",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-linux-64-pie.zip",
+            "size": 20310018,
+            "sha256": "98303637f2c2edc838c4612f72ca2896090db5d134ddc283d1532b6c142f3f99",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-linux-64-pie.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-linux-64.zip",
+            "platform": "linux",
+            "architecture": "x64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-linux-64.zip",
+            "size": 19386738,
+            "sha256": "6bbb8aee65a57d0b12599b4b7c842b3ad0daca4436e661d94015c447cb31b4fa",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-linux-64.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-linux-arm32-v5.zip",
+            "platform": "linux",
+            "architecture": "arm32-v5",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-linux-arm32-v5.zip",
+            "size": 18312696,
+            "sha256": "9420efceab9f4a46a66924aa9ca97e01d8d7d973fae5bec4357722ebe55fc703",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-linux-arm32-v5.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-linux-arm32-v6.zip",
+            "platform": "linux",
+            "architecture": "arm32-v6",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-linux-arm32-v6.zip",
+            "size": 18306031,
+            "sha256": "f1008002580d68bd2f2829846b9121b236a52f30da4e684237a93b060340f712",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-linux-arm32-v6.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-linux-arm32-v7a.zip",
+            "platform": "linux",
+            "architecture": "arm32-v7a",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-linux-arm32-v7a.zip",
+            "size": 18287507,
+            "sha256": "bb90345678ea44de72599314a5aa619686b0a5f9f4a0a481de902cd45f072d72",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-linux-arm32-v7a.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-linux-arm64-v8a-pie.zip",
+            "platform": "linux",
+            "architecture": "arm64",
+            "packageType": "zip",
+            "variant": "pie",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-linux-arm64-v8a-pie.zip",
+            "size": 18842615,
+            "sha256": "443fd1fa49798a240e0b989c5f6c4989f619e4b26d37b1b76c0edcc036324836",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-linux-arm64-v8a-pie.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-linux-arm64-v8a.zip",
+            "platform": "linux",
+            "architecture": "arm64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-linux-arm64-v8a.zip",
+            "size": 17930791,
+            "sha256": "2bda03a3d6b93122cb418504dc1c9ada10f99ae6be58a1fcc4a5ca1a01e12a30",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-linux-arm64-v8a.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-linux-loong64.zip",
+            "platform": "linux",
+            "architecture": "loong64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-linux-loong64.zip",
+            "size": 18412796,
+            "sha256": "3cef9aa5ea9aebdc50a0ecda27a4d41e7999039fbde888477e6aa6d2a76366fe",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-linux-loong64.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-linux-mips32.zip",
+            "platform": "linux",
+            "architecture": "mips32",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-linux-mips32.zip",
+            "size": 17644701,
+            "sha256": "7197731cd3b00c3ffc054e9eee8f4d6a76e036a4a38508f479ad995b6cd1ba38",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-linux-mips32.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-linux-mips32le.zip",
+            "platform": "linux",
+            "architecture": "mips32le",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-linux-mips32le.zip",
+            "size": 17535667,
+            "sha256": "c8407327934afd28f191b18cc1c37c098cb5f98f81041d5e8bcb30a44ffe55c0",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-linux-mips32le.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-linux-mips64.zip",
+            "platform": "linux",
+            "architecture": "mips64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-linux-mips64.zip",
+            "size": 17353614,
+            "sha256": "e8509fbaedd4180b0a1f56f77ddec1566173356b4016bcc4855c1697f1db54c2",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-linux-mips64.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-linux-mips64le.zip",
+            "platform": "linux",
+            "architecture": "mips64le",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-linux-mips64le.zip",
+            "size": 17237623,
+            "sha256": "dfbf8fbb1c685db95963c3736282f2d0d946284423ac93d387923c327ec08b36",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-linux-mips64le.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-linux-riscv64.zip",
+            "platform": "linux",
+            "architecture": "riscv64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-linux-riscv64.zip",
+            "size": 18272406,
+            "sha256": "b06c88430bd99016d699d7f8ad3d9c584f45e1dde205255a3abcbca7c174e43d",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-linux-riscv64.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-macos-64.zip",
+            "platform": "macos",
+            "architecture": "x64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-macos-64.zip",
+            "size": 19509781,
+            "sha256": "73e907f20355a6be16e4090c5c3693404f0c56b48a00111160cfafc874e1f317",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-macos-64.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-macos-arm64-v8a.zip",
+            "platform": "macos",
+            "architecture": "arm64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-macos-arm64-v8a.zip",
+            "size": 18358846,
+            "sha256": "75d0b4bf571b33aff8fb3eacb4a7ff16061a2d227503d75c5247852ef0958b15",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-macos-arm64-v8a.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-openbsd-32.zip",
+            "platform": "openbsd",
+            "architecture": "x86",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-openbsd-32.zip",
+            "size": 18161308,
+            "sha256": "76b85aa7870a01e4164a2af8af52ace4cdc24a496f7dde668a76e44ac3123e45",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-openbsd-32.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-openbsd-64.zip",
+            "platform": "openbsd",
+            "architecture": "x64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-openbsd-64.zip",
+            "size": 19052938,
+            "sha256": "41c366876b939bd7403f71d41b9f62e44bc4ae313978135cce15aa1eb7589675",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-openbsd-64.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-openbsd-arm32-v6.zip",
+            "platform": "openbsd",
+            "architecture": "arm32-v6",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-openbsd-arm32-v6.zip",
+            "size": 18098852,
+            "sha256": "b2dfabee0c9de077365c6a23207b1c572710f62b4a6b320d035396753bb4f6c8",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-openbsd-arm32-v6.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-openbsd-arm32-v7a.zip",
+            "platform": "openbsd",
+            "architecture": "arm32-v7a",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-openbsd-arm32-v7a.zip",
+            "size": 18079598,
+            "sha256": "d13c3ec0d71c24469e538cf1aacbf88c8de9b20911d3949800a2c4f66a5c5566",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-openbsd-arm32-v7a.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-openbsd-arm64-v8a.zip",
+            "platform": "openbsd",
+            "architecture": "arm64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-openbsd-arm64-v8a.zip",
+            "size": 17625570,
+            "sha256": "a59e58e240e405a59319ecbb3e57765d6495f01962ff428150d2e8afb7f58a3a",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-openbsd-arm64-v8a.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-windows-32.zip",
+            "platform": "windows",
+            "architecture": "x86",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-windows-32.zip",
+            "size": 18739706,
+            "sha256": "570dcb473d33fa8b7acf33cc91587c0bf83c41e9b2ce13769ce44ffdccdf77db",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-windows-32.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-windows-64.zip",
+            "platform": "windows",
+            "architecture": "x64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-windows-64.zip",
+            "size": 19363950,
+            "sha256": "46ee170d031ea3be79cc583e61e6335a612e4c87925deed2a7179b0a5fb79f60",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-windows-64.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-windows-arm64-v8a.zip",
+            "platform": "windows",
+            "architecture": "arm64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-windows-arm64-v8a.zip",
+            "size": 17736372,
+            "sha256": "163da0c80166f313fd73a36bc4faf16f43f4c25efe4625ce2bb55388d99fd36e",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.53.0/v2ray-windows-arm64-v8a.zip.dgst"
+          }
+        ]
+      },
+      "prerelease": {
+        "version": "5.57.2",
+        "tag": "v5.57.2",
+        "releaseChannel": "prerelease",
+        "publishedAt": "2026-11-30T19:50:37Z",
+        "releaseUrl": "https://github.com/v2fly/v2ray-core/releases/tag/v5.57.2",
+        "assetCount": 65,
+        "assets": [
+          {
+            "assetName": "v2ray-android-arm64-v8a.zip",
+            "platform": "android",
+            "architecture": "arm64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-android-arm64-v8a.zip",
+            "size": 19504777,
+            "sha256": "923fe3403ab24b448a734b57d6b76a7f9700fe9692b17871f2e9159aae96a1ac",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-android-arm64-v8a.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-dragonfly-64.zip",
+            "platform": "dragonfly",
+            "architecture": "x64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-dragonfly-64.zip",
+            "size": 19692991,
+            "sha256": "7706e843de39f59f1485de55e606033219e91ba88f95da6e2c035e66c11a1c6a",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-dragonfly-64.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-freebsd-32.zip",
+            "platform": "freebsd",
+            "architecture": "x86",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-freebsd-32.zip",
+            "size": 18993984,
+            "sha256": "784336a356f765a1b16862fd3f897073b15c35cd840d9105c37c8970dc15c8ec",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-freebsd-32.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-freebsd-64.zip",
+            "platform": "freebsd",
+            "architecture": "x64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-freebsd-64.zip",
+            "size": 19987533,
+            "sha256": "149755ae48fe571c0c41ceaff6a232bb964ce796b28d031467258d0e06966bd7",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-freebsd-64.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-freebsd-arm32-v6.zip",
+            "platform": "freebsd",
+            "architecture": "arm32-v6",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-freebsd-arm32-v6.zip",
+            "size": 18931526,
+            "sha256": "73d5f3c22933a1cd320886e5efe568ec615feb3b5340fcdbea9bdffc459a5632",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-freebsd-arm32-v6.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-freebsd-arm32-v7a.zip",
+            "platform": "freebsd",
+            "architecture": "arm32-v7a",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-freebsd-arm32-v7a.zip",
+            "size": 18911147,
+            "sha256": "dd306747e6139862ae0c7eb039a500ca11590aaf9ea58297219d6ed365e00a74",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-freebsd-arm32-v7a.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-freebsd-arm64-v8a.zip",
+            "platform": "freebsd",
+            "architecture": "arm64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-freebsd-arm64-v8a.zip",
+            "size": 18414849,
+            "sha256": "78869219afb4c0856d3392946ab61743c86ef4dceebc330e0a8c52d293842c91",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-freebsd-arm64-v8a.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-linux-32.zip",
+            "platform": "linux",
+            "architecture": "x86",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-linux-32.zip",
+            "size": 19142609,
+            "sha256": "2cac92440dd66ea0615153fa33631072a46962e96c04a42b88c8ebab8591ffdf",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-linux-32.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-linux-64-pie.zip",
+            "platform": "linux",
+            "architecture": "x64",
+            "packageType": "zip",
+            "variant": "pie",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-linux-64-pie.zip",
+            "size": 21161580,
+            "sha256": "f2d96b2163b9d4d5eb4900caf08dbe6a016a9a667cc966b2545ce2e5a78b198f",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-linux-64-pie.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-linux-64.zip",
+            "platform": "linux",
+            "architecture": "x64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-linux-64.zip",
+            "size": 20214060,
+            "sha256": "b53cf6eb5d8f8876a66e5ffd3d42f156ff75ccd896dcf9d8040194e425dccbe6",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-linux-64.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-linux-arm32-v5.zip",
+            "platform": "linux",
+            "architecture": "arm32-v5",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-linux-arm32-v5.zip",
+            "size": 19067115,
+            "sha256": "90d2c58c416d7880911d530452b94907844e40c8f6462c41c644305bef491c94",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-linux-arm32-v5.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-linux-arm32-v6.zip",
+            "platform": "linux",
+            "architecture": "arm32-v6",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-linux-arm32-v6.zip",
+            "size": 19057755,
+            "sha256": "e6e83e2989425a3d8630d5934f65f9c3c02e7e2d2e7802f65271a583720cc781",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-linux-arm32-v6.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-linux-arm32-v7a.zip",
+            "platform": "linux",
+            "architecture": "arm32-v7a",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-linux-arm32-v7a.zip",
+            "size": 19037819,
+            "sha256": "f952df57ff47d1a0a359b864ef9e35d8923d4d7602748d76b054e7cf690baadb",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-linux-arm32-v7a.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-linux-arm64-v8a-pie.zip",
+            "platform": "linux",
+            "architecture": "arm64",
+            "packageType": "zip",
+            "variant": "pie",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-linux-arm64-v8a-pie.zip",
+            "size": 19573128,
+            "sha256": "dcdee06780d1b63ff69a907cc1dbdbabed4b7aa445094c493e8dfaf855a7e9e8",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-linux-arm64-v8a-pie.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-linux-arm64-v8a.zip",
+            "platform": "linux",
+            "architecture": "arm64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-linux-arm64-v8a.zip",
+            "size": 18632559,
+            "sha256": "4f92a8ad120a6154301d38fed11a20cff514c7cc8703d3d44d295d6806ce27d7",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-linux-arm64-v8a.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-linux-loong64.zip",
+            "platform": "linux",
+            "architecture": "loong64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-linux-loong64.zip",
+            "size": 19120510,
+            "sha256": "318c1ceb198eb5e50bec73ab7fbe4a465c5c6c2077a64c033950fb831eff8689",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-linux-loong64.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-linux-mips32.zip",
+            "platform": "linux",
+            "architecture": "mips32",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-linux-mips32.zip",
+            "size": 18410262,
+            "sha256": "fd4c6814c4584b57b69bbd197a07fd8fcddc56d96cdac002c72131be859c5a76",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-linux-mips32.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-linux-mips32le.zip",
+            "platform": "linux",
+            "architecture": "mips32le",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-linux-mips32le.zip",
+            "size": 18312996,
+            "sha256": "ee70cd9da9209ee3bcd0218429769b643c082d13355da621651b4c183d506389",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-linux-mips32le.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-linux-mips64.zip",
+            "platform": "linux",
+            "architecture": "mips64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-linux-mips64.zip",
+            "size": 18080424,
+            "sha256": "5cd037dbe0c74c560e55b0468caaf0aa3f66f9aac2c523aa00018e90afd7f8c0",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-linux-mips64.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-linux-mips64le.zip",
+            "platform": "linux",
+            "architecture": "mips64le",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-linux-mips64le.zip",
+            "size": 17961223,
+            "sha256": "0ac89dffebf8fd80f638f22fd16b1b30420cce20faf661f1e2771797e4c31b82",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-linux-mips64le.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-linux-riscv64.zip",
+            "platform": "linux",
+            "architecture": "riscv64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-linux-riscv64.zip",
+            "size": 19106010,
+            "sha256": "da587a7c4eaf3b60a034a2bc370b02f6d4f5499bfb65d3adad87966e58795864",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-linux-riscv64.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-macos-64.zip",
+            "platform": "macos",
+            "architecture": "x64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-macos-64.zip",
+            "size": 20373853,
+            "sha256": "38f9d2c8af7adce35c61fe2ebde87a52586f9f8a3aeba90ad1b12376f395999b",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-macos-64.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-macos-arm64-v8a.zip",
+            "platform": "macos",
+            "architecture": "arm64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-macos-arm64-v8a.zip",
+            "size": 19106913,
+            "sha256": "046e98954e5209713d37d1f93fa612bfc0808bdb027c55da6fd5f3d1bb914b62",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-macos-arm64-v8a.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-openbsd-32.zip",
+            "platform": "openbsd",
+            "architecture": "x86",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-openbsd-32.zip",
+            "size": 18921928,
+            "sha256": "29bf6fd2910781dcc58021fa03f3ab9ef77eb329593a6cd291837ee04f29388f",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-openbsd-32.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-openbsd-64.zip",
+            "platform": "openbsd",
+            "architecture": "x64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-openbsd-64.zip",
+            "size": 19909229,
+            "sha256": "19b601f03cb67cc494364adacc42e216b0c199fcc79cc7c091b56086ec4a1f09",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-openbsd-64.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-openbsd-arm32-v6.zip",
+            "platform": "openbsd",
+            "architecture": "arm32-v6",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-openbsd-arm32-v6.zip",
+            "size": 18856793,
+            "sha256": "4a76ea6d294153a7da76bf4239541eec600480bbaa90f63e5051b085aab87574",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-openbsd-arm32-v6.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-openbsd-arm32-v7a.zip",
+            "platform": "openbsd",
+            "architecture": "arm32-v7a",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-openbsd-arm32-v7a.zip",
+            "size": 18838913,
+            "sha256": "e490091f7d567b1b846a2c58c55ef28ba5aa3d2ec409cd6918235d3bb5ac9929",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-openbsd-arm32-v7a.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-openbsd-arm64-v8a.zip",
+            "platform": "openbsd",
+            "architecture": "arm64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-openbsd-arm64-v8a.zip",
+            "size": 18344469,
+            "sha256": "47681025d968fe19b150b2beff3a6af53250c84c5d2696e863318b50af761705",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-openbsd-arm64-v8a.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-windows-32.zip",
+            "platform": "windows",
+            "architecture": "x86",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-windows-32.zip",
+            "size": 19545236,
+            "sha256": "b72ab384070cbac3276725489aab21b7c3709bddfa7e4963cac757fedd9a2f50",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-windows-32.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-windows-64.zip",
+            "platform": "windows",
+            "architecture": "x64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-windows-64.zip",
+            "size": 20229994,
+            "sha256": "cd5f1bc5930726ed5d81de4883b9b9f6a16e45858238dc2ce846df4566dbd80a",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-windows-64.zip.dgst"
+          },
+          {
+            "assetName": "v2ray-windows-arm64-v8a.zip",
+            "platform": "windows",
+            "architecture": "arm64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-windows-arm64-v8a.zip",
+            "size": 18473026,
+            "sha256": "db1ce411573abf0fcb9fecc94177ff35a5889e7402b4b8880fc92e0bbc0f4d4e",
+            "checksumUrl": "https://github.com/v2fly/v2ray-core/releases/download/v5.57.2/v2ray-windows-arm64-v8a.zip.dgst"
+          }
+        ]
+      },
+      "history": [
+        {
+          "tag": "v5.57.2",
+          "publishedAt": "2026-11-30T19:50:37Z",
+          "releaseChannel": "prerelease",
+          "releaseUrl": "https://github.com/v2fly/v2ray-core/releases/tag/v5.57.2"
+        },
+        {
+          "tag": "v5.57.1",
+          "publishedAt": "2026-11-30T15:59:29Z",
+          "releaseChannel": "prerelease",
+          "releaseUrl": "https://github.com/v2fly/v2ray-core/releases/tag/v5.57.1"
+        },
+        {
+          "tag": "v5.57.0",
+          "publishedAt": "2026-11-25T21:06:58Z",
+          "releaseChannel": "prerelease",
+          "releaseUrl": "https://github.com/v2fly/v2ray-core/releases/tag/v5.57.0"
+        },
+        {
+          "tag": "v5.56.0",
+          "publishedAt": "2026-11-01T13:38:48Z",
+          "releaseChannel": "prerelease",
+          "releaseUrl": "https://github.com/v2fly/v2ray-core/releases/tag/v5.56.0"
+        },
+        {
+          "tag": "v5.55.0",
+          "publishedAt": "2026-10-20T19:00:45Z",
+          "releaseChannel": "prerelease",
+          "releaseUrl": "https://github.com/v2fly/v2ray-core/releases/tag/v5.55.0"
+        },
+        {
+          "tag": "v5.54.2",
+          "publishedAt": "2026-09-22T09:37:49Z",
+          "releaseChannel": "prerelease",
+          "releaseUrl": "https://github.com/v2fly/v2ray-core/releases/tag/v5.54.2"
+        },
+        {
+          "tag": "v5.54.1",
+          "publishedAt": "2026-09-21T21:26:12Z",
+          "releaseChannel": "prerelease",
+          "releaseUrl": "https://github.com/v2fly/v2ray-core/releases/tag/v5.54.1"
+        },
+        {
+          "tag": "v5.54.0",
+          "publishedAt": "2026-09-20T20:09:32Z",
+          "releaseChannel": "prerelease",
+          "releaseUrl": "https://github.com/v2fly/v2ray-core/releases/tag/v5.54.0"
+        },
+        {
+          "tag": "v5.53.0",
+          "publishedAt": "2026-08-02T22:46:29Z",
+          "releaseChannel": "stable",
+          "releaseUrl": "https://github.com/v2fly/v2ray-core/releases/tag/v5.53.0"
+        }
+      ],
+      "dataChangedAt": "2026-12-24"
+    },
+    "xray-core": {
+      "slug": "xray-core",
+      "repo": "XTLS/Xray-core",
+      "sourceId": "xray-releases",
+      "fetchStatus": "ok",
+      "verifiedAt": "2026-12-24",
+      "stable": {
+        "version": "26.12.22",
+        "tag": "v26.12.22",
+        "releaseChannel": "stable",
+        "publishedAt": "2026-12-22T15:39:31Z",
+        "releaseUrl": "https://github.com/XTLS/Xray-core/releases/tag/v26.12.22",
+        "assetCount": 64,
+        "assets": [
+          {
+            "assetName": "Xray-android-amd64.zip",
+            "platform": "android",
+            "architecture": "x64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-android-amd64.zip",
+            "size": 17253440,
+            "sha256": "f64de50be70dbb916ffc1f780e1e69f633026be41939856c6e06039c8bc1d9c3",
+            "checksumUrl": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-android-amd64.zip.dgst"
+          },
+          {
+            "assetName": "Xray-android-arm64-v8a.zip",
+            "platform": "android",
+            "architecture": "arm64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-android-arm64-v8a.zip",
+            "size": 15937142,
+            "sha256": "ba5dd0993cb79f43f061cdc786d1b01bd7476782696d787b4e43388daf129373",
+            "checksumUrl": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-android-arm64-v8a.zip.dgst"
+          },
+          {
+            "assetName": "Xray-freebsd-32.zip",
+            "platform": "freebsd",
+            "architecture": "x86",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-freebsd-32.zip",
+            "size": 15832821,
+            "sha256": "c21f9d2f2f23f0c76645e8d1728766809d622cf8030a6921d672abde13593ccd",
+            "checksumUrl": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-freebsd-32.zip.dgst"
+          },
+          {
+            "assetName": "Xray-freebsd-64.zip",
+            "platform": "freebsd",
+            "architecture": "x64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-freebsd-64.zip",
+            "size": 16555840,
+            "sha256": "356e98cf9f920fe8ce4f07a1284e1501de059dd241b6259b36e755409644969c",
+            "checksumUrl": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-freebsd-64.zip.dgst"
+          },
+          {
+            "assetName": "Xray-freebsd-arm32-v7a.zip",
+            "platform": "freebsd",
+            "architecture": "arm32-v7a",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-freebsd-arm32-v7a.zip",
+            "size": 15789809,
+            "sha256": "4285479b4cc99b3a974dbdb574c008b768cf2c13b6ed895ac47f311701849d3c",
+            "checksumUrl": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-freebsd-arm32-v7a.zip.dgst"
+          },
+          {
+            "assetName": "Xray-freebsd-arm64-v8a.zip",
+            "platform": "freebsd",
+            "architecture": "arm64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-freebsd-arm64-v8a.zip",
+            "size": 15065347,
+            "sha256": "81e1ff6ebba3e6ef2333655860b3fcc2954b965fbfdae7201622e0d426a8230f",
+            "checksumUrl": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-freebsd-arm64-v8a.zip.dgst"
+          },
+          {
+            "assetName": "Xray-linux-32.zip",
+            "platform": "linux",
+            "architecture": "x86",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-linux-32.zip",
+            "size": 16331005,
+            "sha256": "7278989980b02dabd7935bfa43de8a970b5f3cd5695df80b69dbf20953bdb774",
+            "checksumUrl": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-linux-32.zip.dgst"
+          },
+          {
+            "assetName": "Xray-linux-64.zip",
+            "platform": "linux",
+            "architecture": "x64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-linux-64.zip",
+            "size": 17103934,
+            "sha256": "70d9c5eaee8950b117c1a00ee118ae1e65d3bfd4217c7447a4b37b0cb9d7d34e",
+            "checksumUrl": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-linux-64.zip.dgst"
+          },
+          {
+            "assetName": "Xray-linux-arm32-v5.zip",
+            "platform": "linux",
+            "architecture": "arm32-v5",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-linux-arm32-v5.zip",
+            "size": 16331589,
+            "sha256": "eaf3c03d664476b072e902e36c351dab5ffeb59a93fe480fceb852c92704c6db",
+            "checksumUrl": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-linux-arm32-v5.zip.dgst"
+          },
+          {
+            "assetName": "Xray-linux-arm32-v6.zip",
+            "platform": "linux",
+            "architecture": "arm32-v6",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-linux-arm32-v6.zip",
+            "size": 16319577,
+            "sha256": "9fcaa38616a6fa695bccca2d915039ff7e9d900c9c9be6cb26fa9bed990e55ef",
+            "checksumUrl": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-linux-arm32-v6.zip.dgst"
+          },
+          {
+            "assetName": "Xray-linux-arm32-v7a.zip",
+            "platform": "linux",
+            "architecture": "arm32-v7a",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-linux-arm32-v7a.zip",
+            "size": 16301330,
+            "sha256": "e3cc6a228c80c19083cb5a4499d84c060bfa27f8273af22ef88a74ca0aa3cfe6",
+            "checksumUrl": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-linux-arm32-v7a.zip.dgst"
+          },
+          {
+            "assetName": "Xray-linux-arm64-v8a.zip",
+            "platform": "linux",
+            "architecture": "arm64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-linux-arm64-v8a.zip",
+            "size": 15538431,
+            "sha256": "8285bb6947cd549abdee391ec022860bdf1230a410b4fc57bd2ecbedbe9c4bd6",
+            "checksumUrl": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-linux-arm64-v8a.zip.dgst"
+          },
+          {
+            "assetName": "Xray-linux-loong64.zip",
+            "platform": "linux",
+            "architecture": "loong64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-linux-loong64.zip",
+            "size": 16182487,
+            "sha256": "980a965a3eb00ed753d055443e33b8092d0a8afb4dd30ca6c5ca4fc9e19852ef",
+            "checksumUrl": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-linux-loong64.zip.dgst"
+          },
+          {
+            "assetName": "Xray-linux-mips32.zip",
+            "platform": "linux",
+            "architecture": "mips32",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-linux-mips32.zip",
+            "size": 25524783,
+            "sha256": "1f2791ba2e9be511a4f753f18c5ddaf38cf699954e419ed7a28c3c923e63f82c",
+            "checksumUrl": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-linux-mips32.zip.dgst"
+          },
+          {
+            "assetName": "Xray-linux-mips32le.zip",
+            "platform": "linux",
+            "architecture": "mips32le",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-linux-mips32le.zip",
+            "size": 25373665,
+            "sha256": "006762e64a6d99670d2d60b2fd5533d0fb9db5ba8044ba4e738873c42ce64429",
+            "checksumUrl": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-linux-mips32le.zip.dgst"
+          },
+          {
+            "assetName": "Xray-linux-mips64.zip",
+            "platform": "linux",
+            "architecture": "mips64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-linux-mips64.zip",
+            "size": 15130300,
+            "sha256": "625c222805812d2f4d070753d4a782c5c8baaf032c7fe2b260fc7b2980fdec58",
+            "checksumUrl": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-linux-mips64.zip.dgst"
+          },
+          {
+            "assetName": "Xray-linux-mips64le.zip",
+            "platform": "linux",
+            "architecture": "mips64le",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-linux-mips64le.zip",
+            "size": 15047143,
+            "sha256": "bb210da04793d886967dc0bdfdfb762fe5b54d8068bd4a7467ef19157d7a9666",
+            "checksumUrl": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-linux-mips64le.zip.dgst"
+          },
+          {
+            "assetName": "Xray-linux-ppc64.zip",
+            "platform": "linux",
+            "architecture": "ppc64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-linux-ppc64.zip",
+            "size": 15673861,
+            "sha256": "b618fbe36f0922dce991c15344960bf2aab6da9cf95e475d46114acec7ffdad6",
+            "checksumUrl": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-linux-ppc64.zip.dgst"
+          },
+          {
+            "assetName": "Xray-linux-ppc64le.zip",
+            "platform": "linux",
+            "architecture": "ppc64le",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-linux-ppc64le.zip",
+            "size": 15652886,
+            "sha256": "344cca38f185aea6435da114e874fd81a121f020f0decdce40a8dcd1ca40ac7a",
+            "checksumUrl": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-linux-ppc64le.zip.dgst"
+          },
+          {
+            "assetName": "Xray-linux-riscv64.zip",
+            "platform": "linux",
+            "architecture": "riscv64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-linux-riscv64.zip",
+            "size": 16265324,
+            "sha256": "76ad57b5226476d5fd03f93fdd0dc48d7cf789e8bbb856f7030074e601b845ff",
+            "checksumUrl": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-linux-riscv64.zip.dgst"
+          },
+          {
+            "assetName": "Xray-linux-s390x.zip",
+            "platform": "linux",
+            "architecture": "s390x",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-linux-s390x.zip",
+            "size": 16643398,
+            "sha256": "8f9bcce0c3a49109c66043328b7658ddbd9c82db8f7efde489145e7601f2b7a8",
+            "checksumUrl": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-linux-s390x.zip.dgst"
+          },
+          {
+            "assetName": "Xray-macos-64.zip",
+            "platform": "macos",
+            "architecture": "x64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-macos-64.zip",
+            "size": 16869951,
+            "sha256": "feb840618e02b5df981a920f19b00222c5ff939dfde8e56ac2f7b2cf5a91e6da",
+            "checksumUrl": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-macos-64.zip.dgst"
+          },
+          {
+            "assetName": "Xray-macos-arm64-v8a.zip",
+            "platform": "macos",
+            "architecture": "arm64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-macos-arm64-v8a.zip",
+            "size": 15644435,
+            "sha256": "c3557df4142391c5d10e9f05ef35bd7ed5ea0bb6e6d847eeb03ec350db2f130d",
+            "checksumUrl": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-macos-arm64-v8a.zip.dgst"
+          },
+          {
+            "assetName": "Xray-openbsd-32.zip",
+            "platform": "openbsd",
+            "architecture": "x86",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-openbsd-32.zip",
+            "size": 15725248,
+            "sha256": "f9f5178d9661f4baf0cce1e6146b82eb640a0c4834118287d17433e4a5bdb87e",
+            "checksumUrl": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-openbsd-32.zip.dgst"
+          },
+          {
+            "assetName": "Xray-openbsd-64.zip",
+            "platform": "openbsd",
+            "architecture": "x64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-openbsd-64.zip",
+            "size": 16434266,
+            "sha256": "f362d837f54d506bbd9101004f8c40045e0d25bbb34aa6efbd8b51b04d059d6b",
+            "checksumUrl": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-openbsd-64.zip.dgst"
+          },
+          {
+            "assetName": "Xray-openbsd-arm32-v7a.zip",
+            "platform": "openbsd",
+            "architecture": "arm32-v7a",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-openbsd-arm32-v7a.zip",
+            "size": 15679114,
+            "sha256": "3e944ca931193fee424bb13265f6613f24f937fbd761f44ff2a4fc67876b10ed",
+            "checksumUrl": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-openbsd-arm32-v7a.zip.dgst"
+          },
+          {
+            "assetName": "Xray-openbsd-arm64-v8a.zip",
+            "platform": "openbsd",
+            "architecture": "arm64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-openbsd-arm64-v8a.zip",
+            "size": 14961821,
+            "sha256": "8245d6831d072b1b77eb8be7d5c90a1c9d7a1214aa53f289775b3efea59b84f9",
+            "checksumUrl": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-openbsd-arm64-v8a.zip.dgst"
+          },
+          {
+            "assetName": "Xray-win7-32.zip",
+            "platform": "windows",
+            "architecture": "x86",
+            "packageType": "zip",
+            "variant": "win7",
+            "url": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-win7-32.zip",
+            "size": 16745013,
+            "sha256": "5c17b33cebec665acf2615c3a4084b2899a67b2e0aa25156ab746c5f709f47f7",
+            "checksumUrl": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-win7-32.zip.dgst"
+          },
+          {
+            "assetName": "Xray-win7-64.zip",
+            "platform": "windows",
+            "architecture": "x64",
+            "packageType": "zip",
+            "variant": "win7",
+            "url": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-win7-64.zip",
+            "size": 17063278,
+            "sha256": "9a27beb0bed3513a8384b2cf9377a9260d957a64e4c9ea2212bef07839db2cc8",
+            "checksumUrl": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-win7-64.zip.dgst"
+          },
+          {
+            "assetName": "Xray-windows-32.zip",
+            "platform": "windows",
+            "architecture": "x86",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-windows-32.zip",
+            "size": 16745079,
+            "sha256": "032816b84bd5405bbab7035c40ad21f2e8668b83faf0d1a7adc35e5482c22adc",
+            "checksumUrl": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-windows-32.zip.dgst"
+          },
+          {
+            "assetName": "Xray-windows-64.zip",
+            "platform": "windows",
+            "architecture": "x64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-windows-64.zip",
+            "size": 17059899,
+            "sha256": "911102b2e68f91e38c44a54081657c25c586a1f4119a809b68e24c2e382a369d",
+            "checksumUrl": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-windows-64.zip.dgst"
+          },
+          {
+            "assetName": "Xray-windows-arm64-v8a.zip",
+            "platform": "windows",
+            "architecture": "arm64",
+            "packageType": "zip",
+            "variant": "standard",
+            "url": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-windows-arm64-v8a.zip",
+            "size": 15319012,
+            "sha256": "7617ed02a0cbe8c1257d042b3adc0ce480df148fbd60dce72259341e606811db",
+            "checksumUrl": "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-windows-arm64-v8a.zip.dgst"
+          }
+        ]
+      },
+      "prerelease": null,
+      "history": [
+        {
+          "tag": "v26.12.22",
+          "publishedAt": "2026-12-22T15:39:31Z",
+          "releaseChannel": "stable",
+          "releaseUrl": "https://github.com/XTLS/Xray-core/releases/tag/v26.12.22"
+        },
+        {
+          "tag": "v26.11.9",
+          "publishedAt": "2026-11-09T05:31:16Z",
+          "releaseChannel": "stable",
+          "releaseUrl": "https://github.com/XTLS/Xray-core/releases/tag/v26.11.9"
+        },
+        {
+          "tag": "v26.10.31",
+          "publishedAt": "2026-10-31T13:37:42Z",
+          "releaseChannel": "stable",
+          "releaseUrl": "https://github.com/XTLS/Xray-core/releases/tag/v26.10.31"
+        },
+        {
+          "tag": "v26.10.21",
+          "publishedAt": "2026-10-21T12:07:11Z",
+          "releaseChannel": "stable",
+          "releaseUrl": "https://github.com/XTLS/Xray-core/releases/tag/v26.10.21"
+        },
+        {
+          "tag": "v26.9.30",
+          "publishedAt": "2026-09-30T07:41:08Z",
+          "releaseChannel": "prerelease",
+          "releaseUrl": "https://github.com/XTLS/Xray-core/releases/tag/v26.9.30"
+        },
+        {
+          "tag": "v26.9.9",
+          "publishedAt": "2026-09-08T22:28:10Z",
+          "releaseChannel": "prerelease",
+          "releaseUrl": "https://github.com/XTLS/Xray-core/releases/tag/v26.9.9"
+        },
+        {
+          "tag": "v26.7.28",
+          "publishedAt": "2026-07-28T08:00:45Z",
+          "releaseChannel": "prerelease",
+          "releaseUrl": "https://github.com/XTLS/Xray-core/releases/tag/v26.7.28"
+        },
+        {
+          "tag": "v26.7.11",
+          "publishedAt": "2026-07-11T15:56:30Z",
+          "releaseChannel": "prerelease",
+          "releaseUrl": "https://github.com/XTLS/Xray-core/releases/tag/v26.7.11"
+        }
+      ],
+      "dataChangedAt": "2026-12-24"
+    }
+  }
+}

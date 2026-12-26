@@ -1,0 +1,32 @@
+---
+import { SITE } from '../data/site';
+// 联系方式来自 src/data/site.ts。站长尚未填写时如实说明，不展示虚构的邮箱或账号。
+const hasAny = Boolean(SITE.feedbackEmail || SITE.feedbackRepo);
+---
+
+{
+  hasAny ? (
+    <ul>
+      {SITE.feedbackEmail && (
+        <li>
+          邮件：<a href={`mailto:${SITE.feedbackEmail}`}>{SITE.feedbackEmail}</a>
+        </li>
+      )}
+      {SITE.feedbackRepo && (
+        <li>
+          公开问题单：
+          <a href={SITE.feedbackRepo} rel="noopener noreferrer">
+            {SITE.feedbackRepo}
+          </a>
+        </li>
+      )}
+    </ul>
+  ) : (
+    <aside class="callout callout--warn" role="note">
+      <p class="callout__title">反馈渠道尚未开通</p>
+      <p>
+        本站目前还没有公布接收反馈的邮箱或问题单地址。渠道开通后会显示在这里；在此之前，软件本身的问题请直接到下方的上游仓库反馈。
+      </p>
+    </aside>
+  )
+}

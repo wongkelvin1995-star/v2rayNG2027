@@ -1,0 +1,101 @@
+---
+title: "V2Ray 协议百科：VMess、VLESS、Trojan、Shadowsocks 总览"
+description: "“V2Ray 协议”其实是一组各自独立的协议。本页用分层表区分协议、传输、TLS、内核与客户端，再依据 V2Fly 与 Xray 官方文档对照 VMess、VLESS、Trojan、Shadowsocks 的定位、认证凭据、是否自带加密与内核支持情况。"
+h1: "V2Ray 协议总览：四种协议，以及它们所在的那一层"
+navLabel: "协议总览"
+keyword: "V2Ray 协议"
+section: protocols
+priority: P0
+template: hub
+lead: "V2Ray 不是一种协议，而是能说好几种协议的内核。VMess、VLESS、Trojan、Shadowsocks 的认证凭据不同、是否自带加密不同、在两个内核文档里的地位也不同。先把“协议”从传输、TLS、内核、客户端里单独拎出来，再逐个比较，才不会把问题归错地方。"
+published: 2026-12-24
+updated: 2026-12-24
+appliesTo: "V2Ray Core v5.x（V2Fly）与 Xray-core v26.x 的在线文档，2026-12-24 查阅；“文档列出”不等于你安装的版本一定可用"
+tested: false
+testNote: "对照表依据 V2Fly 与 Xray 官方文档的协议页面整理，没有做任何连接测试。VMess 与 VLESS 的设计者信息，本站在所读页面中没有见到，未写入。各图形客户端在具体版本上实际能添加哪些协议类型，本站未实机核对；v2flyNG 的协议支持范围只能由其面向的 v2fly 内核推断，未实测。"
+sources: [cfg-v2fly-v4-overview, cfg-v2fly-v5-overview, cfg-xray-config-index, cfg-xray-outbound, cfg-xray-transport, cfg-v2fly-v4-vmess, cfg-v2fly-v5-vmess, cfg-xray-out-vmess, cfg-v2fly-v4-vless, cfg-v2fly-v5-vless, cfg-xray-out-vless, cfg-v2fly-v4-trojan, cfg-v2fly-v5-trojan, cfg-xray-out-trojan, cfg-trojan-protocol, cfg-v2fly-v4-shadowsocks, cfg-v2fly-v5-shadowsocks, cfg-v2fly-v5-ss2022, cfg-xray-out-shadowsocks, cfg-v2rayn-wiki-subscription, v2rayn-readme, v2rayn-wiki-cores, v2rayng-readme, v2flyng-readme]
+faq:
+  - q: "VMess 和 VLESS 名字这么像，是同一个协议的新旧两版吗？"
+    a: "不是新旧关系，而是两个独立的协议，不能互相连接。它们的共同点是都用 UUID 认证。区别在文档里写得很清楚：VMess 是加密传输协议并且依赖系统时间；VLESS 是无状态的轻量协议，不依赖系统时间，V2Fly 文档写明它没有自带加密，要用于 TLS 这类可靠信道。"
+  - q: "这四种协议到底该选哪一个？"
+    a: "对多数读者来说这不是选择题：服务器配置的是什么协议，客户端就填什么。只有在你自己部署服务器时才需要选，这时要看的是两端内核是否都支持、你能否提供有效的 TLS 证书、以及文档对该协议的状态标注（例如 V2Fly 文档把 VLESS 标为已弃用）。本站不对协议作优劣排名。"
+  - q: "协议和加密方式是一回事吗？"
+    a: "不是。协议是整套规则，加密方式只是其中一个可选项或者干脆不在协议里。VMess 用 `security` 字段选加密方式，Shadowsocks 用 `method`，而 VLESS 与 Trojan 把加密交给外层的 TLS。TLS 属于传输安全，是独立于协议的另一层，见 [传输方式](/config/transports/)。"
+  - q: "v2flyNG 支持的协议和 v2rayNG 一样吗？"
+    a: "不能假定一样。v2flyNG 面向 v2fly 内核，而 V2Fly 文档把 VLESS 标注为已弃用、Shadowsocks 2022 只实现了出站，页面里也没有出现 flow、REALITY 这些 Xray 文档中的项目。某个协议或选项在 v2flyNG 上是否可用，本站未实测，请以你安装的版本为准，对比见 [v2rayNG 与 v2flyNG](/compare/v2rayng-v2flyng/)。"
+next:
+  href: /protocols/vmess/
+  label: "下一课：VMess 的认证、时间与加密方式"
+---
+
+## 先把“协议”单独拎出来
+
+求助时最常见的一句话是“我的 V2Ray 连不上”。这句话里其实叠着五层东西，每一层出问题的样子都不一样。
+
+| 层 | 它决定什么 | 两端要一致吗 | 在配置里的位置 | 这一层出错时的典型表现 |
+| --- | --- | --- | --- | --- |
+| 协议 | 怎样证明身份、怎样封装数据 | 必须一致 | 出站的 `protocol` 与 `settings` | 认证被拒，连接建立后马上断开 |
+| 传输 | 协议数据装在什么载体里 | 必须一致 | `streamSettings` 里的传输方式及其设置块 | 握手阶段就失败 |
+| TLS | 载体是否加密、对方身份是否可信 | 服务器出示证书，客户端负责校验 | `streamSettings` 里的 `security` | 证书或域名不匹配的报错 |
+| 内核 | 由哪个程序来实现上面三层 | 不必是同一个内核，但两端都要支持所用的协议与传输 | 不写在配置里，由你或客户端选定 | 字段不被识别，配置被拒绝 |
+| 客户端 | 谁来生成配置、启停内核、把系统流量引进来 | 与服务器无关 | 客户端界面的设置 | 配置没问题，但流量根本没进内核 |
+
+本页和四个子页只讲最上面一层。传输与 TLS 见 [传输方式](/config/transports/)，内核的差别见 [V2Ray 与 Xray 对照](/compare/v2ray-xray/)，客户端见 [V2Ray 客户端总览](/clients/)。
+
+## 四种协议的定位
+
+下表的每一格都来自官方文档页面上的原话或字段说明，括号里注明出处。
+
+| 协议 | 文档给它的定位 | 认证凭据 | 协议自身是否加密 | 是否依赖系统时间 |
+| --- | --- | --- | --- | --- |
+| VMess | 加密传输协议，作为客户端与服务器之间的桥梁（V2Fly、Xray） | UUID | 是；加密方式可选，V2Fly 文档的选项里也包含不加密 | 是；两份文档给出的容差不同，见 [VMess](/protocols/vmess/) |
+| VLESS | 无状态的轻量传输协议（V2Fly、Xray） | UUID | V2Fly 文档：没有自带加密，请用于 TLS 等可靠信道；Xray 文档：必须配合传输安全层，另有可选的 VLESS Encryption | 否，文档明确说不依赖 |
+| Trojan | 被设计工作在正确配置的加密 TLS 隧道中（V2Fly） | 密码 | 否，交给 TLS | 所读页面未提及 |
+| Shadowsocks | 兼容大部分其它版本实现的 Shadowsocks 协议（V2Fly、Xray） | 密码，或 2022 系列的预共享密钥 | 是；V2Fly 文档另列有不加密的 `none` | 所读页面未提及 |
+
+关于“谁设计的”，本站只写读到的部分：Trojan 有独立项目 trojan-gfw 发布的协议说明；Shadowsocks 是一个独立协议，V2Fly 文档直接链接到它自己的站点，两个内核只是提供了兼容实现；VMess 与 VLESS 在两份内核文档里都被当作自家的协议来介绍，但所读页面没有写明设计者，本站不作补充。
+
+## 哪些内核的文档列出了它们
+
+“文档列出”是本站能核验的范围。它不等于你安装的那个版本一定可用，更不等于图形客户端的界面上一定有对应选项。
+
+| 协议 | V2Fly v4 文档 | V2Fly v5 文档 | Xray 文档 | 需要留意的标注 |
+| --- | --- | --- | --- | --- |
+| VMess | 有，入站与出站 | 有，入站与出站 | 有，入站与出站 | Xray 的页面里没有出现 `alterId` |
+| VLESS | 有，入站与出站 | 有，入站与出站 | 有，入站与出站 | V2Fly 两页都写明“已被弃用并且可能被移除”，建议以 Trojan 替代；`flow`、REALITY 只出现在 Xray 文档 |
+| Trojan | 有，入站与出站 | 有，入站与出站 | 有，入站与出站 | Xray 文档限定：不启用传输安全时只允许连接私网地址 |
+| Shadowsocks | 有，入站与出站 | 有，入站与出站 | 有，入站与出站 | 两家列出的加密方式不完全相同 |
+| Shadowsocks 2022 | 未列出 | 有，仅出站（v5.12.0+），页面自述未完全符合协议标准 | 有，作为推荐的加密方式并入 Shadowsocks 页 | 见 [Shadowsocks](/protocols/shadowsocks/) |
+
+除了这四种，两个内核的协议目录里还有别的名字：V2Fly 文档列有 Hysteria2、VLite 等，Xray 文档列有 WireGuard、Hysteria、MASQUE 等。本站没有读这些页面，不在本课范围内。
+
+### 图形客户端这一侧
+
+三款客户端能用哪些协议，取决于它们调用的内核：
+
+- [v2rayN](/v2rayn/) 可以配合 Xray、v2fly、sing-box 等多种内核（来源：v2rayN Wiki《支持的核心列表》）。它的订阅文档列出的可导入协议有 VMess、Shadowsocks、SOCKS、VLESS、Trojan、Hysteria2、TUIC、WireGuard、AnyTLS（来源：v2rayN Wiki《订阅功能说明》）；其中每一种由哪个内核负责运行，请以上游文档为准。
+- [v2rayNG](/v2rayng/) 的 README 写明支持 Xray core 与 v2fly core。
+- [v2flyNG](/v2flyng/) 面向 v2fly core，支持范围应当对照 V2Fly 这一列来看，本站未实测。
+
+界面上具体有哪些“添加配置”的类型，以你安装的版本为准。
+
+## 三个需要纠正的说法
+
+**“V2Ray 是一种协议。”** 不是。V2Ray 是内核项目的名字，协议是它支持的能力之一。一个出站用哪种协议，看的是配置里 `protocol` 这个字段，或者分享链接开头的 `vmess://`、`vless://` 这类前缀。概念梳理见 [V2Ray 是什么](/guide/what-is-v2ray/)。
+
+**“这些协议都自带加密。”** 不是。VLESS 在常规用法下不加密载荷，Trojan 完全依赖 TLS，Shadowsocks 在 V2Fly 文档里还有一个不加密的 `none` 选项，连 VMess 也可以把加密方式设成不加密。Xray 文档因此加了一道限制：传输安全为 `none` 时，未启用 Encryption 的 VLESS 与 Trojan 只允许连接私网地址。是否加密，要把“协议自身”和“外层 TLS”两处合起来看。
+
+**“客户端都一样，支持的协议也一样。”** 不是。同一个协议名，在两个内核文档里的状态可以完全不同：VLESS 在 Xray 文档里带有 `flow`、Encryption 等一系列扩展字段，在 V2Fly 文档里却被标为已弃用；Shadowsocks 2022 在 Xray 文档里是推荐选项，在 V2Fly 文档里只有出站。客户端调用哪个内核，就继承哪一边的范围。
+
+## 按协议继续读
+
+<LinkCards items={[
+  { href: '/protocols/vmess/', title: 'VMess', desc: 'UUID 与时间认证、alterId 的历史、加密方式选项' },
+  { href: '/protocols/vless/', title: 'VLESS', desc: '为什么必须配合 TLS，encryption 与 flow 字段的含义' },
+  { href: '/protocols/trojan/', title: 'Trojan', desc: '建立在 TLS 之上的密码认证，证书校验为什么不能省' },
+  { href: '/protocols/shadowsocks/', title: 'Shadowsocks', desc: 'AEAD 加密方式、2022 系列，以及与专用客户端的关系' },
+  { href: '/config/transports/', title: '传输方式', desc: '协议之下的那一层：TCP、WebSocket、gRPC 与 TLS' },
+  { href: '/config/json/', title: 'JSON 配置结构', desc: '协议字段写在配置文件的什么位置' },
+]} />
+
+拿到一份配置想先看看结构有没有问题，可以用 [本地检查工具](/lab/)。请先把真实的地址、UUID、密码换成占位值再粘贴。

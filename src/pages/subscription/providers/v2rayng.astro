@@ -1,0 +1,79 @@
+---
+import ProviderLayout from '../../../layouts/ProviderLayout.astro';
+import ProviderRankTable from '../../../components/ProviderRankTable.astro';
+import { PRICE_V2RAYNG, RANK_V2RAYNG, PROVIDERS, isFeatured, money, pageMeta } from '../../../lib/providers';
+
+const meta = pageMeta('subscription/providers/v2rayng');
+const featured = RANK_V2RAYNG.filter((r) => isFeatured(r.provider));
+const others = RANK_V2RAYNG.filter((r) => !isFeatured(r.provider));
+const under20 = PRICE_V2RAYNG.filter((r) => r.plan.monthly <= 20);
+const roomy = [...RANK_V2RAYNG].filter((r) => r.plan.monthly <= 25).sort((a, b) => b.plan.gb - a.plan.gb)[0];
+const packs = PROVIDERS.filter((p) => p.dataPacks.length > 0);
+const faq = [
+  {
+    q: 'v2rayNG 用哪家机场最合适？',
+    a: '没有适合所有人的答案。只想低价试用，看本页开头列出的最低价；担心买错，先看各家资料页里的退款说明；需要特定地区，再看节点分布。',
+  },
+  {
+    q: '安卓上装官方客户端还是用 v2rayNG？',
+    a: '两种都行。官方客户端登录账号就能用；v2rayNG 能把多家订阅放在一起管理。使用 v2rayNG 要先找客服索取订阅链接。',
+  },
+  {
+    q: 'v2rayNG 里显示有延迟，为什么还是打不开网页？',
+    a: '延迟测试通过不代表整条链路可用。先换一个节点，再按 [v2rayNG 无法连接](/troubleshooting/v2rayng-no-connection/) 的顺序检查权限、DNS 与应用设置。',
+  },
+];
+---
+
+<ProviderLayout
+  path="/subscription/providers/v2rayng/"
+  title={meta.title}
+  h1={meta.h1}
+  description={meta.description}
+  lead={meta.lead}
+  crumbs={[
+    { name: '机场推荐', path: '/subscription/providers/' },
+    { name: meta.navLabel, path: '/subscription/providers/v2rayng/' },
+  ]}
+  faq={faq}
+  itemList={RANK_V2RAYNG.map((r) => ({ name: r.provider.name, path: r.provider.url }))}
+>
+  <h2 id="short">三种常见选法</h2>
+  <ul>
+    <li><strong>预算 ¥20 以内：</strong>有 {under20.length} 家的常设月付档不超过 ¥20，价格最低的是 <a href={under20[0].provider.url}>{under20[0].provider.name}</a>（{money(under20[0].plan.monthly)}）。</li>
+    <li><strong>预算 ¥25、想要流量多：</strong><a href={roomy.provider.url}>{roomy.provider.name}</a> 的入门档有 {roomy.plan.gbText}，在各家入门档不超过 ¥25 的范围里最多。</li>
+    <li><strong>一个月只用几次：</strong>有 {packs.length} 家提供不过期的流量包，按总量买更合适。</li>
+  </ul>
+
+  <h2 id="ranking">重点推荐（{featured.length} 家）</h2>
+  <p>由站长指定并排定顺序，属于推广排序。只列长期开放的最便宜月付档，价格是未使用优惠码的原价。</p>
+  <ProviderRankTable rows={featured} caption="v2rayNG 用户的重点推荐，最便宜的月付档" />
+
+  <h2 id="others">其它可选（{others.length} 家）</h2>
+  <p>按月付价从低到高，价格相同时流量多的在前，限时活动档不参与。</p>
+  <ProviderRankTable rows={others} start={featured.length + 1} caption="其它机场，按最便宜一档的月付价排序" />
+
+  <h2 id="mobile">手机上要额外考虑什么</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="手机使用时的注意点">
+    <table>
+      <thead>
+        <tr><th scope="col">问题</th><th scope="col">为什么重要</th><th scope="col">怎么处理</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">后台耗流量</th><td>VPN 开启后，应用的后台同步也可能走代理</td><td>不用时断开，或按应用设置代理范围</td></tr>
+        <tr><th scope="row">后台被系统清理</th><td>看起来像机场掉线，其实可能是省电策略</td><td>见 <a href="/guide/android-vpn/">VPN 模式与权限</a></td></tr>
+        <tr><th scope="row">流量用量</th><td>多台设备共用一份流量，手机上不容易察觉</td><td>定期到机场面板查看剩余流量</td></tr>
+        <tr><th scope="row">旧教程对不上</th><td>v2rayNG 2.3.15 的界面已经改版</td><td>以你安装的版本为准，见 <a href="/versions/v2rayng/">版本记录</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="trial">怎样低成本试一家</h2>
+  <ol>
+    <li>选最低月付档，付款前确认退款条件。</li>
+    <li>向客服要能导入 v2rayNG 的订阅，再按 <a href="/v2rayng/subscription/">v2rayNG 订阅导入</a> 添加。</li>
+    <li>在你平时最常用的时段连续用几天，换几个地区的节点对比。</li>
+    <li>不满意就在到期前停用，不要急着买长周期换折扣。</li>
+  </ol>
+  <p>还没装客户端？先看 <a href="/v2rayng/">v2rayNG 专题</a> 选对 APK 并校验签名。</p>
+</ProviderLayout>

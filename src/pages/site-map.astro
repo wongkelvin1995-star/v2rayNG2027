@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import { getAllPages, staticPage, isoDate } from '../lib/pages';
+import { graph, websiteSchema, publisherSchema, webPageSchema, breadcrumbSchema } from '../lib/schema';
+
+const page = staticPage('site-map');
+const pages = await getAllPages();
+
+const GROUPS: { title: string; sections: string[] }[] = [
+  { title: '入口', sections: ['home'] },
+  { title: '客户端', sections: ['clients', 'v2rayn', 'v2rayng', 'v2flyng', 'compare'] },
+  { title: '下载', sections: ['download'] },
+  { title: '使用教程', sections: ['tutorial', 'guide'] },
+  { title: '协议与配置', sections: ['config', 'protocols'] },
+  { title: '版本更新', sections: ['versions'] },
+  { title: '故障排查', sections: ['troubleshooting'] },
+  { title: '机场推荐（推广）', sections: ['providers'] },
+  { title: '本地工具', sections: ['lab'] },
+  { title: '关于与来源', sections: ['about', 'blog'] },
+];
+
+const grouped = GROUPS.map((g) => ({
+  title: g.title,
+  items: pages.filter((p) => g.sections.includes(p.section)).sort((a, b) => a.url.localeCompare(b.url)),
+})).filter((g) => g.items.length > 0);
+
+const jsonLd = graph([
+  websiteSchema(),
+  publisherSchema(),
+  webPageSchema({ path: page.url, title: page.title, description: page.description, updated: page.updated }),
+  breadcrumbSchema([
+    { name: '首页', path: '/' },
+    { name: '站点地图', path: page.url },
+  ]),
+]);
+---
+
+<Base title={page.title} description={page.description} path={page.url} section="about" jsonLd={jsonLd}>
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="面包屑">
+      <ol>
+        <li><a href="/">首页</a></li>
+        <li><span aria-current="page">站点地图</span></li>
+      </ol>
+    </nav>
+    <header class="doc-hero">
+      <h1>{page.h1}</h1>
+      <p class="doc-hero__lead">
+        全站共 {pages.length} 个页面，按栏目列出。给搜索引擎的机器可读版本在 <a href="/sitemap.xml">sitemap.xml</a>，更新订阅在 <a href="/rss.xml">rss.xml</a>。
+      </p>
+    </header>
+    <div class="prose prose--wide" style="padding-bottom:64px">
+      {
+        grouped.map((g) => (
+          <section>
+            <h2>{g.title}</h2>
+            <ul>
+              {g.items.map((p) => (
+                <li>
+                  <a href={p.url}>{p.h1}</a>
+                  <span class="card__meta"> — 更新于 {isoDate(p.updated)}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</Base>

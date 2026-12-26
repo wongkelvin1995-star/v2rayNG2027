@@ -1,0 +1,118 @@
+---
+title: "V2Ray 使用教程总览：按设备与进度挑选学习路线"
+description: "V2Ray 使用教程的总入口：先按电脑或安卓设备确定客户端，再按“还没装、装好了不会导入、能连但想弄懂配置、出了故障”四种进度找到该从哪一课开始。"
+h1: "V2Ray 使用教程：从哪一课开始学"
+navLabel: "教程总览"
+keyword: "V2Ray 使用教程"
+section: tutorial
+priority: P0
+template: hub
+lead: "这里不重复讲任何一课的内容，只做一件事：帮你用两个问题——手里是什么设备、现在卡在哪一步——定位到该读的那一页，并告诉你哪些内容可以先跳过。"
+published: 2026-12-24
+updated: 2026-12-24
+appliesTo: "课程对应 v2rayN 7.25.6、v2rayNG 2.3.15、v2flyNG 1.10.31（均为 2026-12-24 核验的上游稳定版）；预发布版本的差异在各课内单独标注"
+tested: false
+testNote: "本页是课程目录，客户端与平台的对应关系来自各项目 README；各课的操作步骤依据上游 Wiki 与发行说明整理，均未做实机测试。"
+sources: [v2rayn-readme, v2rayng-readme, v2flyng-readme, v2rayn-wiki]
+faq:
+  - q: "完全没接触过，按什么顺序读最省时间？"
+    a: "先读[V2Ray 是什么](/guide/what-is-v2ray/)弄清内核、协议、客户端三者的关系，再读[首次连接总课](/guide/first-connection/)，然后只进你那台设备对应的一门客户端课。配置原理和协议百科可以等用起来以后再回头看。"
+  - q: "这些教程会提供节点或订阅地址吗？"
+    a: "课程里不会。本站自己不提供节点或订阅，推广性质的服务商信息只放在单独的 [机场推荐](/subscription/providers/) 专区。所有课程都假设你已经有一份自有或已获授权的服务器配置，教的是怎样把它安全地导入、启用和排错。"
+  - q: "教程里的菜单名称和我看到的不一样怎么办？"
+    a: "以你安装的版本为准。课程里凡是写成确定名称的界面文字都出自上游 Wiki，并标注了“可能随版本变化”；其余位置只做功能性描述。每课页首的“适用版本”会告诉你它对应哪个发行。"
+  - q: "电脑和手机都要用，需要学两门课吗？"
+    a: "需要，但重叠很多。电脑学[v2rayN 课程](/v2rayn/tutorial/)，安卓手机学[v2rayNG 课程](/v2rayng/tutorial/)；导入、启用、核对生效的思路相同，差别主要在系统代理与安卓 VPN 权限这两处。"
+next:
+  href: /guide/first-connection/
+  label: "入门总课：完成首次连接"
+---
+
+## 这页解决什么问题
+
+教程多了以后，真正费时间的往往不是某一课太难，而是从错误的地方开始读：电脑用户读了安卓的包选择，已经装好的人又从“V2Ray 是什么”重读一遍。这页是一张路线图，按下面两个问题把你送到正确的起点。
+
+- **你手里是什么设备？** 决定用哪一个客户端、读哪一门客户端课。
+- **你现在到哪一步了？** 决定从这门课的哪一页开始，以及哪些内容可以暂时不看。
+
+在开始之前请确认一个前提：客户端本身不带可用的服务器。你需要一份**自有或已获授权**的配置（分享链接、订阅地址或 JSON 文件）。本站不提供这些，也不替你判断某个来源是否可信。
+
+## 按设备确定客户端课程
+
+三款图形客户端各管各的平台，没有哪一款能跨到另一边去（来源：v2rayN、v2rayNG、v2flyNG 各自的 README）。
+
+| 你的设备 | 对应客户端 | 课程起点 | 补充说明 |
+| --- | --- | --- | --- |
+| Windows 电脑 | [v2rayN](/v2rayn/) | [v2rayN Windows 课](/v2rayn/tutorial/windows/) | 先读[三系统共通流程](/v2rayn/tutorial/)再进分平台页也可以 |
+| Mac（Intel 或 Apple 芯片） | [v2rayN](/v2rayn/) | [v2rayN macOS 课](/v2rayn/tutorial/macos/) | 安装包未签名的处理要格外留意 |
+| Linux 桌面 | [v2rayN](/v2rayn/) | [v2rayN Linux 课](/v2rayn/tutorial/linux/) | deb、rpm、zip 三种包的取舍在课内 |
+| 安卓手机、平板、电视盒子 | [v2rayNG](/v2rayng/) | [v2rayNG 课程](/v2rayng/tutorial/) | 选 APK 架构见[安卓 APK 指南](/guide/android-apk/) |
+| 安卓设备，想用只面向 v2fly 内核的那一款 | [v2flyNG](/v2flyng/) | [v2flyNG 课程](/v2flyng/tutorial/) | 它已一年多没有新发行，先看[两者差异](/compare/v2rayng-v2flyng/)再决定 |
+| iPhone、iPad | 三款都没有 iOS 版 | [iOS 说明](/guide/ios/) | 不要把第三方应用当成它们的 iOS 版 |
+
+还拿不准选哪一款，可以到[V2Ray 客户端总览](/clients/)看横向对比。
+
+## 按水平选路线
+
+找到与你现状最接近的一行，从“建议起点”读起；“可以先跳过”那一列是为了让你少读无关内容，不代表那些内容不重要。
+
+| 你现在的状态 | 建议起点 | 接着读 | 可以先跳过 |
+| --- | --- | --- | --- |
+| 只听说过名字，分不清内核、协议、客户端 | [V2Ray 是什么](/guide/what-is-v2ray/) | [首次连接总课](/guide/first-connection/) | 配置原理、协议百科 |
+| 知道要用哪个客户端，还没下载 | [下载中心](/download/) 与 [下载校验](/guide/verify-download/) | 你那台设备的客户端课 | 版本历史、内核下载 |
+| 已安装，不知道怎么把配置放进去 | 桌面读 [v2rayN 共通流程](/v2rayn/tutorial/)；安卓读 [v2rayNG 课程](/v2rayng/tutorial/) | 对应的订阅管理课 | 概念入门 |
+| 已导入并启用，但浏览器没变化 | [系统代理](/guide/system-proxy/)（桌面）或 [安卓 VPN 权限](/guide/android-vpn/) | 对应客户端的“连不上”排查页 | 协议百科 |
+| 浏览器正常，个别程序不走代理 | [系统代理](/guide/system-proxy/) 里“哪些程序不读系统代理”一节 | [TUN 模式](/guide/tun/) | 包选择、安装 |
+| 能用，想看懂客户端替你生成了什么 | [配置原理总览](/config/) | [路由](/config/routing/)、[DNS](/config/dns/)、[入站与出站](/config/inbounds-outbounds/) | 安装与导入 |
+| 自己维护服务器，想理解协议取舍 | [协议百科](/protocols/) | [传输方式](/config/transports/) | 客户端入门课 |
+| 之前能用，突然不行了 | [排错中心](/troubleshooting/) | 按现象进入对应专页 | 其它全部 |
+| 要换电脑或重装系统 | [备份与迁移](/guide/backup-migration/) | 新设备的分平台课 | 概念与原理 |
+
+## 课程目录
+
+下面按“学的顺序”排列，而不是按网站栏目排列。每一门只写它回答的问题，细节都在各自页面里。
+
+### 入门
+
+- [V2Ray 是什么](/guide/what-is-v2ray/)：项目、内核、协议、客户端分别指什么。
+- [首次连接总课](/guide/first-connection/)：不分客户端的通用步骤与检查点。
+- [下载校验](/guide/verify-download/)：拿到安装包后怎样确认它来自上游。
+
+### v2rayN 桌面课
+
+- [三系统共通流程](/v2rayn/tutorial/)：启动、界面定位、导入、启用、核对、退出恢复。
+- 分平台：[Windows](/v2rayn/tutorial/windows/)、[macOS](/v2rayn/tutorial/macos/)、[Linux](/v2rayn/tutorial/linux/)。
+- [订阅管理](/v2rayn/subscription/)：分组、更新、把订阅地址当凭据保管。
+- 模式：[系统代理](/guide/system-proxy/) 与 [TUN 模式](/guide/tun/)。
+
+### 安卓课
+
+- [v2rayNG 课程](/v2rayng/tutorial/) 与 [v2rayNG 订阅](/v2rayng/subscription/)。
+- [v2flyNG 课程](/v2flyng/tutorial/) 与 [v2flyNG 订阅](/v2flyng/subscription/)。
+- [安卓 VPN 权限与分应用](/guide/android-vpn/)。
+
+### 原理与百科
+
+- [配置原理](/config/)：[JSON 结构](/config/json/)、[路由](/config/routing/)、[DNS](/config/dns/)、[入站与出站](/config/inbounds-outbounds/)、[传输方式](/config/transports/)。
+- [协议百科](/protocols/)：[VMess](/protocols/vmess/)、[VLESS](/protocols/vless/)、[Trojan](/protocols/trojan/)、[Shadowsocks](/protocols/shadowsocks/)。
+- 想在浏览器里先检查一份 JSON 的语法，可以用[本地配置检查工具](/lab/)。
+
+### 排错
+
+- [排错中心](/troubleshooting/)：按现象分流。
+- 桌面常用：[v2rayN 连不上](/troubleshooting/v2rayn-no-connection/)、[端口被占用](/troubleshooting/port-conflict/)、[订阅更新失败](/troubleshooting/subscription-update/)。
+- 安卓常用：[v2rayNG 连不上](/troubleshooting/v2rayng-no-connection/)、[v2flyNG 连不上](/troubleshooting/v2flyng-no-connection/)。
+- 通用：[安装失败](/troubleshooting/install-failed/)、[DNS 问题](/troubleshooting/dns/)、[速度慢](/troubleshooting/slow-speed/)。
+
+## 读教程时请留意的三件事
+
+1. **看页首的“适用版本”。** 上游的稳定版与预发布差别不小，例如 v2rayN 8.0.x 目前全部是预发布，资产构成与 7.25.6 不同。课程以稳定版为主线，预发布的差异会单独标出。
+2. **看“未做实机测试”的声明。** 本站的步骤依据上游 README、Wiki 与发行说明整理，没有逐一在真机上走过。界面文字只有出自上游 Wiki 的才写成确定名称，其余请以你安装的版本为准。
+3. **保护好你的配置。** 订阅地址、UUID、密码、二维码都等同于凭据。课程里的示例只用 `example.com`、`203.0.113.10` 这类占位值；求助时贴日志前先按[连不上排查页](/troubleshooting/v2rayn-no-connection/)里的方法脱敏。
+
+<LinkCards items={[
+  { href: '/guide/first-connection/', title: '首次连接总课', desc: '不分客户端的通用步骤，适合从零开始' },
+  { href: '/v2rayn/tutorial/', title: 'v2rayN 桌面课', desc: 'Windows、macOS、Linux 共通的上手流程' },
+  { href: '/v2rayng/tutorial/', title: 'v2rayNG 安卓课', desc: '安卓设备的安装、导入与启用' },
+  { href: '/troubleshooting/', title: '排错中心', desc: '已经在用、突然不行时从这里进' },
+]} />

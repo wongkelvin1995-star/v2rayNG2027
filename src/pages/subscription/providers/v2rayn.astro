@@ -1,0 +1,83 @@
+---
+import ProviderLayout from '../../../layouts/ProviderLayout.astro';
+import ProviderRankTable from '../../../components/ProviderRankTable.astro';
+import { PRICE_V2RAYN, RANK_V2RAYN, isFeatured, money, pageMeta } from '../../../lib/providers';
+
+const meta = pageMeta('subscription/providers/v2rayn');
+const [first, second, third] = PRICE_V2RAYN;
+const featured = RANK_V2RAYN.filter((r) => isFeatured(r.provider));
+const others = RANK_V2RAYN.filter((r) => !isFeatured(r.provider));
+const byGb = [...RANK_V2RAYN].sort((a, b) => a.plan.monthly / a.plan.gb - b.plan.monthly / b.plan.gb)[0];
+const faq = [
+  {
+    q: 'v2rayN 自带机场或节点吗？',
+    a: '不带。v2rayN 是客户端软件，安装后列表是空的，需要导入你自己的服务器配置或购买的订阅。软件说明见 [v2rayN 专题](/v2rayn/)。',
+  },
+  {
+    q: '机场只给 Clash 订阅，v2rayN 能用吗？',
+    a: '不一定方便。按上游文档，v2rayN 识别到 Clash 配置时会把整份内容当作一条自定义配置，而不是拆成多个节点。所以最好直接向客服要分享链接形式的订阅。',
+  },
+  {
+    q: '为什么用 300 GB 作为比较线？',
+    a: '这是本站为电脑场景选的门槛，不是行业标准。用量不到 300 GB 的话，可以改看 [v2rayNG 名单](/subscription/providers/v2rayng/) 的入门价，那些套餐在电脑上同样能用。',
+  },
+];
+---
+
+<ProviderLayout
+  path="/subscription/providers/v2rayn/"
+  title={meta.title}
+  h1={meta.h1}
+  description={meta.description}
+  lead={meta.lead}
+  crumbs={[
+    { name: '机场推荐', path: '/subscription/providers/' },
+    { name: meta.navLabel, path: '/subscription/providers/v2rayn/' },
+  ]}
+  faq={faq}
+  itemList={RANK_V2RAYN.map((r) => ({ name: r.provider.name, path: r.provider.url }))}
+>
+  <h2 id="short">只看价格的话</h2>
+  <ul>
+    <li>
+      <strong>300 GB 以上月付最低：</strong><a href={first.provider.url}>{first.provider.name}</a>，{first.plan.gbText} 月付 {money(first.plan.monthly)}；其次是 <a href={second.provider.url}>{second.provider.name}</a> 和 <a href={third.provider.url}>{third.provider.name}</a>。
+    </li>
+    <li>
+      <strong>参与比较的档位里每 GB 最低：</strong><a href={byGb.provider.url}>{byGb.provider.name}</a>，{byGb.plan.gbText} 月付 {money(byGb.plan.monthly)}。
+    </li>
+    <li><strong>协议不用太担心：</strong>v2rayN 可以调用多个内核，名单里出现的协议都在它支持的核心范围内。</li>
+  </ul>
+
+  <h2 id="ranking">重点推荐（{featured.length} 家）</h2>
+  <p>
+    由站长指定并排定顺序，属于推广排序。每家只取不少于 300 GB 的最便宜一档参与比较；优惠码多数限新用户或指定套餐，所以列的是原价。
+  </p>
+  <ProviderRankTable rows={featured} caption="v2rayN 用户的重点推荐，不少于 300 GB 的最低月付档" />
+
+  <h2 id="others">其它可选（{others.length} 家）</h2>
+  <p>按月付原价从低到高，价格相同时流量多的在前。</p>
+  <ProviderRankTable rows={others} start={featured.length + 1} caption="其它机场，按不少于 300 GB 的最低月付价排序" />
+
+  <h2 id="choose">电脑用户怎么估算用量</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="电脑用量与档位对照">
+    <table>
+      <thead>
+        <tr><th scope="col">你的情况</th><th scope="col">建议从哪一档看起</th><th scope="col">留意</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">查资料、写代码、聊天</th><td>100 到 200 GB</td><td>用不满 300 GB，不必为单价买大档</td></tr>
+        <tr><th scope="row">每天看高清视频</th><td>300 到 400 GB</td><td>也就是上表比较的区间</td></tr>
+        <tr><th scope="row">经常下载大文件，或多台电脑共用</th><td>800 GB 以上</td><td>所有设备通常共用同一份流量</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>表中的区间是本站给出的起步参考，不是测量结果。拿不准时先买小一档，看实际用了多少再调整。</p>
+
+  <h2 id="setup">导入 v2rayN 后先做三件事</h2>
+  <ol>
+    <li><strong>确认导入的是多条节点。</strong>如果只多出一条，拿到的可能是 Clash 格式，请回头找客服换。</li>
+    <li><strong>用路由规则省流量。</strong>让不需要代理的网站直连，月流量会更耐用，方法见 <a href="/config/routing/">路由规则</a>。</li>
+    <li><strong>记住退出步骤。</strong>先恢复 <a href="/guide/system-proxy/">系统代理</a> 再关闭程序，避免误以为是机场断线。</li>
+  </ol>
+  <p>完整步骤见 <a href="/v2rayn/subscription/">v2rayN 订阅导入</a>。连不上时按 <a href="/troubleshooting/v2rayn-no-connection/">v2rayN 连不上</a> 逐层排查。</p>
+</ProviderLayout>

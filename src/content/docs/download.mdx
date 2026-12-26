@@ -1,0 +1,94 @@
+---
+title: "V2Ray 下载中心｜按系统选择客户端与内核安装包"
+description: "V2Ray 下载入口：按 Windows、macOS、Linux、Android 选择 v2rayN、v2rayNG、v2flyNG 或独立内核，所有链接指向上游 GitHub 发行页，并标注版本、发布日期与校验方式。"
+h1: "V2Ray 下载：先选系统，再选客户端或内核"
+navLabel: "下载中心"
+keyword: "V2Ray 下载"
+section: download
+priority: P0
+template: download
+lead: "V2Ray 没有一个统一的安装包。你要下载的是某一款客户端（v2rayN、v2rayNG、v2flyNG）或某一个内核（V2Ray Core、Xray-core），它们各自在 GitHub 独立发布。先选系统，本页带你找到对应的上游文件。"
+published: 2026-12-24
+updated: 2026-12-24
+appliesTo: "2026-12-24 核验的五个上游项目发行数据"
+sources: [v2rayn-releases, v2rayng-releases, v2flyng-releases, v2fly-releases, xray-releases, v2rayn-wiki-files, v2rayng-wiki-files]
+releaseProjects: [v2rayn, v2rayng, v2flyng, v2ray-core, xray-core]
+faq:
+  - q: "V2Ray 官方下载地址是哪个？"
+    a: "没有单一的官方下载站。各项目的正式发行都在各自的 GitHub Releases 页面：v2rayN、v2rayNG、v2flyNG 在 2dust 名下，V2Ray Core 在 v2fly/v2ray-core，Xray 在 XTLS/Xray-core。完整列表见 [上游官方入口](/official-links/)。"
+  - q: "为什么本站不直接提供下载文件？"
+    a: "本站不是上游项目，自行托管安装包会让你无法确认文件是否与上游一致。因此所有下载按钮都直接指向 GitHub 上的原始文件，你可以用上游的签名或哈希自行校验。"
+  - q: "GitHub 打不开或下载很慢怎么办？"
+    a: "本站不提供、也不推荐第三方镜像或网盘，因为无法替你核验那些文件。如果你通过其它途径拿到了文件，务必用上游发行页上的签名或 SHA-256 比对后再使用，见 [安装包校验](/guide/verify-download/)。"
+  - q: "下载内核还是下载客户端？"
+    a: "绝大多数人下载客户端即可，客户端的发布包已经带了内核。只有想自己写 JSON 配置、或在没有图形界面的环境里运行时，才需要单独下载内核。"
+next:
+  href: /guide/verify-download/
+  label: "下载之后：安装包校验"
+---
+
+## 第一步：选系统
+
+<LinkCards items={[
+  { href: '/download/windows/', title: 'Windows', desc: 'v2rayN：x64、x86、ARM64 的 zip 便携包' },
+  { href: '/download/macos/', title: 'macOS', desc: 'v2rayN：Intel 与 Apple 芯片的 dmg、zip' },
+  { href: '/download/linux/', title: 'Linux', desc: 'v2rayN：deb、rpm 与 zip' },
+  { href: '/download/android/', title: 'Android', desc: 'v2rayNG 与 v2flyNG 的 APK 对比' },
+  { href: '/download/core/', title: '独立内核', desc: 'V2Ray Core 与 Xray-core 的命令行程序' },
+  { href: '/lab/package-selector/', title: '安装包选择器', desc: '按系统、架构、包类型逐步匹配' },
+]} />
+
+iPhone 与 iPad：这几款客户端都没有 iOS 版本，见 [iOS 说明](/guide/ios/)。
+
+## 该下载哪一个
+
+| 你想做的事 | 下载什么 | 去哪页 |
+| --- | --- | --- |
+| 在 Windows、Mac、Linux 上用图形界面 | v2rayN | 对应系统的下载页 |
+| 在安卓上用 | v2rayNG（多数人）或 v2flyNG（需要 V2Fly 内核） | [Android 下载](/download/android/) |
+| 自己写配置、在服务器或无界面环境运行 | V2Ray Core 或 Xray-core | [内核下载](/download/core/) |
+| 还没想好用哪款客户端 | 先不下载 | [客户端选择指南](/clients/) |
+
+## 当前可下载的版本
+
+数据来自 GitHub 公开的 Releases 接口。"稳定版"指上游没有标记为 Pre-release 的最近一次发行。
+
+### 客户端
+
+<ReleaseSnapshot projects={['v2rayn', 'v2rayng', 'v2flyng']} />
+
+### 内核
+
+<ReleaseSnapshot projects={['v2ray-core', 'xray-core']} />
+
+## 下载前后要做的三件事
+
+1. **确认系统与架构。** 文件名里的 `64`、`arm64`、`arm64-v8a` 指的是 CPU 架构。选错的典型表现是"无法运行"或"解析包出错"。不确定时用 [安装包选择器](/lab/package-selector/) 里的方法核对。
+2. **校验文件。** v2rayN 与 v2rayNG 的每个文件都带 GPG 签名；v2flyNG 没有签名文件，只能比对 SHA-256；两个内核的每个 zip 配有 `.dgst` 摘要文件。步骤见 [安装包校验](/guide/verify-download/)。
+3. **看清稳定版与预发布。** 发行页最上面的不一定是稳定版。截至核验日，v2rayN 的 8.0.x 与 v2rayNG 的 2.4.x 都是预发布。
+
+<Callout type="note" title="关于本站的下载链接">
+
+每个"下载"链接都是 `https://github.com/<项目>/releases/download/...` 形式的上游原始地址，由脚本从发行元数据生成，不经过本站服务器。如果上游删除或移动了某个文件，链接会失效，此时请直接打开上游发行页。
+
+</Callout>
+
+## 全部客户端文件（可筛选）
+
+下面把三款客户端稳定版的文件放在一张表里。可以用筛选条件缩小范围；没有运行脚本时，表格会完整显示。
+
+<AssetFilter projects={['v2rayn', 'v2rayng', 'v2flyng']} keys={['client', 'platform', 'arch', 'type']} />
+
+<ReleaseTable project="v2rayn" showHash={false} />
+
+<ReleaseTable project="v2rayng" showHash={false} />
+
+<ReleaseTable project="v2flyng" showHash={false} />
+
+预发布版本的文件在各平台下载页单独列出。
+
+## 相关页面
+
+- [上游官方入口](/official-links/)：五个项目的仓库、发行页与文档地址
+- [版本更新](/versions/)：各版本的变更摘要
+- [安装失败排查](/troubleshooting/install-failed/)：装不上时先看这里

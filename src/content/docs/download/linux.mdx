@@ -1,0 +1,111 @@
+---
+title: "V2Ray Linux 下载｜v2rayN 的 deb、rpm 与 zip 包"
+description: "Linux 桌面使用 V2Ray 的图形客户端是 v2rayN。本页按发行版与 CPU 架构列出 deb、rpm、zip 的真实文件名，说明上游支持的发行版版本以及 7.25.6 与 8.0.6 的架构差异。"
+h1: "V2Ray Linux 下载：按发行版与架构选 v2rayN"
+navLabel: "Linux 下载"
+keyword: "V2Ray Linux 下载"
+section: download
+priority: P0
+template: download
+lead: "Linux 桌面上的 V2Ray 图形客户端是 v2rayN：Debian、Ubuntu 用 deb，Fedora、Redhat 用 rpm，其它发行版用 zip 便携包。服务器或没有桌面环境的机器应直接使用内核。"
+published: 2026-12-24
+updated: 2026-12-24
+appliesTo: "v2rayN 7.25.6（稳定版）与 8.0.6（预发布）的 Linux 文件"
+sources: [v2rayn-releases, v2rayn-wiki-files, v2rayn-readme, v2fly-releases, xray-releases]
+releaseProjects: [v2rayn]
+faq:
+  - q: "Arch、openSUSE 等其它发行版用哪个包？"
+    a: "上游只提供 deb 与 rpm 两种安装包，并且只列出了 Debian、Ubuntu、Fedora、Redhat。其它发行版可以用 zip 便携包：解压后加执行权限直接运行。社区自行维护的软件源不在本站核验范围内。"
+  - q: "龙芯（loong64）和 RISC-V 设备还能用吗？"
+    a: "稳定版 7.25.6 提供 loong64 与 riscv64 的 deb 和 rhel rpm。预发布 8.0.6 的发行说明提到精简了 Linux 发布架构，只剩 x64 与 arm64。使用这两种架构的设备请留在 7.25.6，并关注上游后续安排。"
+  - q: "Linux 服务器上应该装 v2rayN 吗？"
+    a: "v2rayN 是图形界面程序，需要桌面环境。在服务器或无界面的机器上，应直接使用内核，见 [内核下载](/download/core/)。8.0.6 预发布提供了无界面的 WebAPI 包，但它尚不是稳定版。"
+next:
+  href: /v2rayn/tutorial/linux/
+  label: "下一步：v2rayN Linux 教程"
+---
+
+## 先确认架构与发行版
+
+```bash
+uname -m
+cat /etc/os-release
+```
+
+| `uname -m` 输出 | 选文件名包含 |
+| --- | --- |
+| `x86_64` | `linux-64` 或 `linux-rhel-64` |
+| `aarch64` | `linux-arm64` 或 `linux-rhel-arm64` |
+| `loongarch64` | `linux-loong64` 或 `linux-rhel-loong64`（仅 7.25.6） |
+| `riscv64` | `linux-riscv64` 或 `linux-rhel-riscv64`（仅 7.25.6） |
+
+## 包类型怎么选
+
+| 你的发行版 | 包类型 | 上游给出的安装方式 |
+| --- | --- | --- |
+| Debian 12 及以上、Ubuntu 24.04 及以上 | `.deb` | `sudo apt install -y ./v2rayN-linux-64.deb` |
+| Fedora 36 及以上、Redhat 9 及以上 | `.rpm` | `sudo dnf install -y ./v2rayN-linux-rhel-64.rpm` |
+| 其它发行版，或不想安装到系统 | `.zip` | 解压后 `chmod +x v2rayN`，以普通用户运行 `./v2rayN` |
+
+支持的发行版版本与安装命令来自上游 Wiki《发布文件介绍 (v8.x)》。上游说明：非 zip 的包是安装版，数据存放在系统规定的用户目录；zip 是便携版，数据存放在解压出来的文件夹里。
+
+<Callout type="note" title="Wiki 里的文件名与实际不一致">
+
+上游 Wiki 把 rpm 写作 `v2rayN-linux-rhel-x64.rpm`，而发行页上的实际文件名是 `v2rayN-linux-rhel-64.rpm`。执行安装命令时，请使用你实际下载到的文件名。
+
+</Callout>
+
+## 稳定版 7.25.6
+
+<AssetFilter projects={['v2rayn']} platform="linux" keys={['channel', 'arch', 'type']} />
+
+<ReleaseTable project="v2rayn" platform="linux" />
+
+注意：7.25.6 里 loong64 与 riscv64 只有 deb 和 rhel rpm，没有 zip。
+
+## 预发布 8.0.6
+
+<Callout type="warn" title="这是预发布版本">
+
+8.0.x 在上游标记为 Pre-release。它精简了 Linux 架构（只有 x64 与 arm64），并新增了 AOT 与 WebAPI 包。
+
+</Callout>
+
+<ReleaseTable project="v2rayn" channel="prerelease" platform="linux" />
+
+## 两个版本的 Linux 文件对照
+
+按旧文章里的文件名找不到文件时，多半是版本对不上。下表依据两个发行页的实际文件整理：
+
+| 架构 | 7.25.6（稳定版）提供 | 8.0.6（预发布）提供 |
+| --- | --- | --- |
+| x64 | deb、rpm、zip | deb、rpm、zip，另有 AOT 与 WebAPI 的 zip |
+| ARM64 | deb、rpm、zip | deb、rpm、zip，另有 AOT 与 WebAPI 的 zip |
+| loong64 | deb、rpm | 不提供 |
+| riscv64 | deb、rpm | 不提供 |
+
+几点说明：
+
+- 文件名里带 `rhel` 的是 rpm 包，例如 `v2rayN-linux-rhel-arm64.rpm`；不带的是 deb 或 zip。
+- 带 `aot` 的是提前编译的版本，带 `WebAPI` 的没有图形界面，带 `WebAPI-update` 的只是升级包而不是完整程序。这三类目前只出现在预发布里。
+- 上游在 8.0.6 的发行说明中把架构的减少称为"精简 Linux 发布架构"，并附了讨论链接；后续是否恢复 loong64 与 riscv64，以上游为准。
+
+## 下载之后
+
+1. **校验**：每个文件都有同名的 `.sig`。用发行页的公钥做 GPG 校验，或用 `sha256sum` 比对发行页的摘要，见 [安装包校验](/guide/verify-download/)。
+2. **安装或解压**：按上表的方式。用 `apt install ./文件名` 而不是 `dpkg -i`，可以让包管理器一并处理依赖。
+3. **以普通用户运行**：上游的说明是以普通用户运行图形界面。只有在使用需要更高权限的功能（例如 [TUN 模式](/guide/tun/)）时才按提示授权。
+
+后续的首次启动与桌面环境注意事项见 [v2rayN Linux 教程](/v2rayn/tutorial/linux/)。
+
+## 没有桌面环境的机器
+
+在服务器、路由器或容器里，直接使用内核并自己编写配置：
+
+- [内核下载](/download/core/)：V2Ray Core 与 Xray-core 的 Linux 各架构 zip
+- [JSON 配置结构](/config/json/)：配置文件怎么写
+
+## 遇到问题
+
+- 依赖缺失、架构不符、无法执行：见 [安装失败排查](/troubleshooting/install-failed/)。
+- 能启动但连不上：见 [v2rayN 连不上](/troubleshooting/v2rayn-no-connection/)。

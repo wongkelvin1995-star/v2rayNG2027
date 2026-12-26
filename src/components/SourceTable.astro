@@ -1,0 +1,49 @@
+---
+import { SOURCES } from '../lib/releases';
+
+const groups = new Map<string, typeof SOURCES>();
+for (const s of SOURCES) {
+  const list = groups.get(s.project) ?? [];
+  list.push(s);
+  groups.set(s.project, list);
+}
+const STATUS: Record<string, string> = { verified: '已读取核对', reference: '延伸阅读', pending: '待核验' };
+---
+
+{
+  [...groups.entries()].map(([project, list]) => (
+    <section>
+      <h3>{project}</h3>
+      <div class="table-wrap" tabindex="0" role="region" aria-label={`${project} 的资料来源`}>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">来源</th>
+              <th scope="col">版本 / 分支</th>
+              <th scope="col">核验日期</th>
+              <th scope="col">状态</th>
+              <th scope="col">支撑的结论</th>
+            </tr>
+          </thead>
+          <tbody>
+            {list.map((s) => (
+              <tr id={`src-${s.id}`}>
+                <th scope="row">
+                  <a href={s.url} rel="noopener noreferrer">
+                    {s.title}
+                  </a>
+                </th>
+                <td>{s.version}</td>
+                <td>{s.checkedAt}</td>
+                <td>
+                  <span class={`chip ${s.status === 'verified' ? 'chip--stable' : 'chip--muted'}`}>{STATUS[s.status] ?? s.status}</span>
+                </td>
+                <td>{s.supports}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  ))
+}

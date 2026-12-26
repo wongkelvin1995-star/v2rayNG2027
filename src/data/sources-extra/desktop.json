@@ -1,0 +1,114 @@
+{
+  "sources": [
+    {
+      "id": "v2rayn-wiki-ui",
+      "project": "v2rayN",
+      "title": "v2rayN Wiki：重要界面功能介绍",
+      "url": "https://github.com/2dust/v2rayN/wiki/Description-of-some-ui",
+      "version": "Wiki 当前页（未标注适用版本）",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "引用事实并链接",
+      "supports": "剪贴板导入（Ctrl+V）的识别顺序；订阅分组各字段与更新订阅的处理流程；本地混合监听端口及其派生端口（+1 至 +5、+21）；routeOnly、日志存文件；代理配置里的“例外”；Tun 模式设置（协议栈、MTU、ICMP 路由策略、路由排除地址）；备份和还原、打开存储位置、检查更新的注意事项；关闭窗口在 Windows 与非 Windows 上的不同行为；主界面配置文件列表与信息栏的排序、过滤。"
+    },
+    {
+      "id": "v2rayn-wiki-system-proxy",
+      "project": "v2rayN",
+      "title": "v2rayN Wiki：系统代理和路由说明",
+      "url": "https://github.com/2dust/v2rayN/wiki/Description-of-system-proxy-routing",
+      "version": "Wiki 当前页",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "引用事实并链接",
+      "supports": "四种系统代理状态（清除系统代理、自动配置系统代理、不改变系统代理、PAC 模式）在启动或重启服务时各自的行为；路由功能把入站流量按规则交给不同出站；上游给出的常规用法组合。该页没有说明退出时的行为，也没有提到 TUN。"
+    },
+    {
+      "id": "v2rayn-wiki-subscription",
+      "project": "v2rayN",
+      "title": "v2rayN Wiki：订阅功能说明",
+      "url": "https://github.com/2dust/v2rayN/wiki/Description-of-subscription",
+      "version": "Wiki 当前页（未标注适用版本）",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "引用事实并链接",
+      "supports": "订阅地址是普通可访问的 URL；订阅内容支持的协议范围；可用协议标准分享格式或以 v2rayn:// 开头的内部格式；订阅内容不支持自定义配置。该页没有讲分组、更新、HTTP 标头等界面操作。"
+    },
+    {
+      "id": "v2rayn-wiki-faq",
+      "project": "v2rayN",
+      "title": "v2rayN Wiki：常见问题",
+      "url": "https://github.com/2dust/v2rayN/wiki/Faq",
+      "version": "Wiki 当前页",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "引用事实并链接",
+      "supports": "日志位置（guiLogs 文件夹与主界面信息栏）；便携版多开需各自修改本地监听端口；Windows 系统代理只设置 HTTP 代理；macOS 通过脚本设置系统代理、失败时看 guiLogs；“运行 core 失败”的常见原因与 Debug 日志等级；关机时系统代理通常但不保证被清除；路径建议用纯英文并避开权限受限目录；32 位、Windows 7、Windows arm64 的上游态度；局域网共享需开启的选项。"
+    },
+    {
+      "id": "v2rayn-wiki-routing-rules",
+      "project": "v2rayN",
+      "title": "v2rayN Wiki：自定义路由规则说明",
+      "url": "https://github.com/2dust/v2rayN/wiki/Description-of-custom-routing-rules",
+      "version": "Wiki 当前页",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "引用事实并链接",
+      "supports": "路由规则以 JSON 数组表示、每项一条规则；上游示例包含阻断、代理、直连三类去向（例如局域网地址直连、指定域名集合走代理）；可在路由规则界面导出规则作参考。"
+    },
+    {
+      "id": "v2rayn-issue-4539",
+      "project": "v2rayN",
+      "title": "v2rayN Issue #4539：关于 6.31+ 版本 Tun 模式问题的统一回复",
+      "url": "https://github.com/2dust/v2rayN/issues/4539",
+      "version": "2023-12-24 发布，针对 6.31 及之后的 6.x 版本",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "引用事实并链接",
+      "supports": "维护者说明：自 6.50 起使用 sing-box 内核时只运行一个内核，使用其它内核时由 sing-box 额外提供 Tun 入口；看不到虚拟网卡通常是内核未正常运行或系统问题，应先看日志；热点与 Tun 模式冲突。属于历史版本说明，不能直接当作 7.x / 8.x 的现状。"
+    },
+    {
+      "id": "v2rayn-discussion-3888",
+      "project": "v2rayN",
+      "title": "v2rayN Discussions #3888：启用 TUN 模式就断网",
+      "url": "https://github.com/2dust/v2rayN/discussions/3888",
+      "version": "讨论帖（2023-05）",
+      "checkedAt": "2026-12-24",
+      "status": "reference",
+      "license": "仅链接",
+      "supports": "上游常见问题页在 TUN 条目下指向的讨论帖之一；本站只作延伸阅读，未转述回复里的个人经验。"
+    },
+    {
+      "id": "v2rayn-discussion-5828",
+      "project": "v2rayN",
+      "title": "v2rayN Discussions #5828：Does TUN mode in v2rayN work correctly?",
+      "url": "https://github.com/2dust/v2rayN/discussions/5828",
+      "version": "讨论帖（2024-10）",
+      "checkedAt": "2026-12-24",
+      "status": "reference",
+      "license": "仅链接",
+      "supports": "上游常见问题页在 TUN 条目下指向的讨论帖之一；本站只作延伸阅读。"
+    },
+    {
+      "id": "xray-docs-tun",
+      "project": "Xray-core",
+      "title": "Project X 文档：TUN 入站",
+      "url": "https://xtls.github.io/config/inbounds/tun.html",
+      "version": "在线文档（未标注起始版本，可能对应最新分支）",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "引用事实并链接",
+      "supports": "Xray 的 TUN 入站创建虚拟网络接口并处理发往该接口的流量；文档列出的平台为 Windows、Linux、macOS、FreeBSD，Android / iOS 需由外部应用传入文件描述符；未配置自动路由时接口只是空接口；回环与 DNS 泄漏的注意事项；ICMP 回复由 Xray 自己生成、不代表目标可达。该页没有写所需系统权限。"
+    },
+    {
+      "id": "singbox-docs-tun",
+      "project": "sing-box",
+      "title": "sing-box 文档：TUN 入站（英文页）",
+      "url": "https://sing-box.sagernet.org/en/docs/configuration/inbound/tun/",
+      "version": "在线文档（可能对应最新分支）",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "引用事实并链接",
+      "supports": "sing-box 的 TUN 入站仅支持 Linux、Windows、macOS；auto_route 把默认路由指向 TUN 并需配合出站接口检测避免回环；strict_route 的作用与副作用；stack 的 system / gvisor / mixed 含义，以及该字段自 1.15.0 起弃用的说明；非特权模式下不会自动配置地址与 MTU。"
+    }
+  ]
+}

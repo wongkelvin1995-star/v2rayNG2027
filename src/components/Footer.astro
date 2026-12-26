@@ -1,0 +1,64 @@
+---
+import BrandMark from './BrandMark.astro';
+import { SITE } from '../data/site';
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div class="site-footer__about">
+        <a class="brand" href="/">
+          <BrandMark size={32} />
+          <span class="brand__text">
+            <span class="brand__name">{SITE.name}</span>
+            <span class="brand__sub">{SITE.subName}</span>
+          </span>
+        </a>
+        <p>{SITE.independence}</p>
+        <p>
+          所有下载链接都指向上游项目在 GitHub 的发行页，版本信息附核验日期；发现错误请到
+          <a href="/contact/">反馈页</a>说明。
+        </p>
+      </div>
+      <nav aria-label="客户端">
+        <h2>客户端</h2>
+        <ul>
+          <li><a href="/clients/">V2Ray 客户端选择</a></li>
+          <li><a href="/v2rayn/">v2rayN（电脑）</a></li>
+          <li><a href="/v2rayng/">v2rayNG（安卓）</a></li>
+          <li><a href="/v2flyng/">v2flyNG（安卓）</a></li>
+          <li><a href="/compare/">三款客户端对比</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="下载与教程">
+        <h2>下载与教程</h2>
+        <ul>
+          <li><a href="/download/">下载中心</a></li>
+          <li><a href="/tutorial/">使用教程</a></li>
+          <li><a href="/config/">配置原理</a></li>
+          <li><a href="/protocols/">协议百科</a></li>
+          <li><a href="/troubleshooting/">故障排查</a></li>
+          <li><a href="/lab/">本地配置检查工具</a></li>
+          <li><a href="/subscription/providers/">机场推荐（推广）</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="关于">
+        <h2>关于</h2>
+        <ul>
+          <li><a href="/about/">关于本站</a></li>
+          <li><a href="/sources/">资料来源</a></li>
+          <li><a href="/official-links/">上游官方入口</a></li>
+          <li><a href="/versions/">版本更新</a></li>
+          <li><a href="/privacy/">隐私说明</a></li>
+          <li><a href="/contact/">反馈与纠错</a></li>
+          <li><a href="/site-map/">站点地图</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="site-footer__legal">
+      <span>v2rayN、v2rayNG、v2flyNG、V2Ray、Xray 等名称与商标归各自项目所有。</span>
+      <span>本站不提供节点、订阅或代理服务，示例仅适用于你自有或已获授权的环境。</span>
+    </p>
+  </div>
+</footer>

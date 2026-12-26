@@ -1,0 +1,128 @@
+---
+title: "v2rayN 下载与使用指南｜Windows、Mac、Linux"
+description: "v2rayN 是支持 Windows、macOS、Linux 的桌面图形客户端。本页整理稳定版 7.25.6 的上游下载文件、各平台包类型、内置内核、安装步骤与常见故障入口。"
+h1: "v2rayN 客户端：桌面版安装、配置与更新"
+navLabel: "v2rayN 专题"
+keyword: "v2rayN"
+section: v2rayn
+priority: P0
+template: hub
+lead: "v2rayN 是 2dust 维护的桌面图形客户端，支持 Windows、macOS 和 Linux，发布包自带 Xray、sing-box、mihomo 内核。当前稳定版是 7.25.6，8.0.x 仍为预发布。"
+published: 2026-12-24
+updated: 2026-12-26
+appliesTo: "v2rayN 7.25.6（稳定版，2026-10-11）；8.0.6（预发布，2026-12-17）单独标注"
+sources: [v2rayn-readme, v2rayn-releases, v2rayn-wiki-files, v2rayn-wiki-cores, v2rayn-wiki, v2rayn-allowinsecure]
+releaseProjects: [v2rayn]
+software: v2rayn
+faq:
+  - q: "v2rayN 有手机版吗？"
+    a: "没有。上游 README 写明 v2rayN 是电脑版，手机版请使用 [v2rayNG](/v2rayng/)（仅安卓）。"
+  - q: "文件名带 desktop 和不带 desktop 的 Windows 包有什么区别？"
+    a: "界面框架不同。不带 desktop 的是 WPF 实现的界面，带 `-desktop` 的是 Avalonia 实现的界面，两者功能定位相同（来源：上游 Wiki《发布文件介绍》）。详见 [Windows 下载](/download/windows/)。"
+  - q: "v2rayN 7.25.6 和 8.0.6 该选哪个？"
+    a: "7.25.6 是上游标记的稳定版；8.0.0 到 8.0.6 全部标记为预发布。8.x 增加了 WebAPI、AOT 包等新内容，同时调整了发行文件，追求稳定就用 7.25.6。变化摘要见 [v2rayN 版本记录](/versions/v2rayn/)。"
+  - q: "v2rayN 可以用 V2Fly 内核吗？"
+    a: "可以配合使用，但发布包没有自带。上游 Wiki 的支持核心列表里包含 v2fly core，需要自行从 V2Fly 的发行页下载并放入程序的 `bin` 文件夹，见 [V2Ray Core 下载](/download/core/)。"
+next:
+  href: /v2rayn/tutorial/
+  label: "下一步：v2rayN 使用教程"
+---
+
+## v2rayN 是什么
+
+v2rayN 是一个图形界面程序，本身不处理网络流量。它做三件事：保存和管理你导入的服务器配置、把选中的配置翻译成内核能读的文件、启动并监控内核进程。
+
+上游 README 对它的定位是"Windows、Linux、macOS 的 GUI 客户端，支持 Xray、sing-box 及其它内核"。发布包里已经带上了 Xray、sing-box 和 mihomo；Wiki 的支持核心列表还包括 v2fly、hysteria2、naiveproxy、tuic、juicity、brook、overtls、shadowquic，这些需要自行下载。
+
+它不提供服务器。第一次打开时列表是空的，需要导入你自有或已获授权的配置。
+
+## 适用系统
+
+| 系统 | 支持的架构 | 上游标注的最低版本 | 包类型 |
+| --- | --- | --- | --- |
+| Windows | x64、x86、ARM64 | Windows 10 | zip 便携包（WPF 或 Avalonia 界面） |
+| macOS | x64（Intel）、ARM64（Apple 芯片） | macOS 13.6 | dmg 安装版、zip 便携包 |
+| Linux | x64、ARM64；7.25.6 另有 loong64、riscv64 | Debian 12、Ubuntu 24.04、Fedora 36、Redhat 9 | deb、rpm、zip 便携包 |
+
+架构来自 README 的平台表与 7.25.6 的实际发行文件；最低系统版本来自上游 Wiki《发布文件介绍 (v8.x)》。那份 Wiki 是按 8.x 写的，7.25.6 的要求未单独说明，使用较旧系统时请留意。
+
+## 下载：稳定版 7.25.6
+
+所有链接都指向上游 GitHub 发行页，本站不托管文件。下面只列每个系统最常用的包，完整列表与选型说明在各平台下载页。
+
+### Windows
+
+<ReleaseTable project="v2rayn" platform="windows" architectures={['x64']} showHash={false} />
+
+x86 与 ARM64 的包、以及 WPF 与 Avalonia 怎么选，见 [Windows 下载](/download/windows/)。
+
+### macOS
+
+<ReleaseTable project="v2rayn" platform="macos" variants={['standard']} showHash={false} />
+
+芯片判断与 dmg 的注意事项见 [macOS 下载](/download/macos/)。
+
+### Linux
+
+Linux 的包较多（deb、rpm、zip 乘以多种架构），请直接看 [Linux 下载](/download/linux/)。
+
+<Callout type="warn" title="下载后先校验">
+
+v2rayN 的每个发行文件都配有一个 `.sig` 签名文件，发行页同时附带公钥 `v2rayN-public-key.asc`。运行之前请按 [安装包校验](/guide/verify-download/) 核对，尤其是 macOS 的 dmg——上游说明它没有经过苹果签名。
+
+</Callout>
+
+## 安装与首次使用
+
+各平台的细节不同，这里只给出共通的顺序：
+
+1. **选包并校验**：按系统和架构选对文件，核对签名或 SHA-256。
+2. **安装或解压**：zip 是便携版，解压到一个固定的文件夹即可运行，数据就保存在这个文件夹里；dmg、deb、rpm 是安装版。
+3. **首次启动**：确认界面语言、检查内核文件是否齐全。
+4. **导入配置**：导入你自有或已获授权的服务器配置，或添加订阅。
+5. **启用并核对**：选中一条配置，按需要打开系统代理，查看日志确认内核已正常启动。
+6. **退出前恢复**：先把系统代理恢复原状再退出，避免退出后浏览器无法联网。
+
+分平台的操作说明：
+
+<LinkCards items={[
+  { href: '/v2rayn/tutorial/', title: 'v2rayN 使用教程', desc: '首次使用的共通流程与界面定位' },
+  { href: '/v2rayn/tutorial/windows/', title: 'Windows 教程', desc: '便携版解压、首次启动与恢复' },
+  { href: '/v2rayn/tutorial/macos/', title: 'Mac 教程', desc: '芯片判断、dmg 与 zip' },
+  { href: '/v2rayn/tutorial/linux/', title: 'Linux 教程', desc: 'deb、rpm、zip 的安装方式' },
+  { href: '/v2rayn/subscription/', title: '订阅导入', desc: '管理自有或授权的订阅' },
+  { href: '/guide/system-proxy/', title: '系统代理', desc: '几种状态的含义与恢复' },
+]} />
+
+## 兼容性与版本提醒
+
+- **7.x 与 8.x 的发行文件不同。** 8.0.6 新增了文件名带 `aot` 和 `WebAPI` 的包，Linux 只保留 x64 与 ARM64，不再有 loong64、riscv64。按旧文章里的文件名找不到文件时，先确认自己看的是哪个版本的发行页。
+- **sing-box 版本。** 7.25.6 的发行说明提到支持 sing-box v1.14 并锁定了可用的最高版本，手动替换内核时不要超出这个范围。
+- **跳过证书验证的参数已移除。** 发行说明置顶链接了关于 allowInsecure 参数被移除的说明。依赖这个参数的旧配置需要改为使用有效证书，细节请阅读[上游讨论帖](https://github.com/2dust/v2rayN/discussions/9460)。
+- **Wiki 与实际文件名的出入。** Wiki 把 rpm 写作 `v2rayN-linux-rhel-x64.rpm`，发行页上的实际文件名是 `v2rayN-linux-rhel-64.rpm`，以发行页为准。
+
+## 常见故障入口
+
+| 现象 | 先看哪里 |
+| --- | --- |
+| 双击没反应、提示缺少组件、系统拦截 | [安装失败排查](/troubleshooting/install-failed/) |
+| 已启用但浏览器打不开网页 | [v2rayN 连不上](/troubleshooting/v2rayn-no-connection/) |
+| 提示端口被占用、内核启动失败 | [端口占用](/troubleshooting/port-conflict/) |
+| 订阅更新失败 | [订阅更新失败](/troubleshooting/subscription-update/) |
+| 退出后无法上网 | [系统代理](/guide/system-proxy/) 中的恢复步骤 |
+| 开了之后很慢 | [网速慢排查](/troubleshooting/slow-speed/) |
+
+## 上游出处
+
+- 仓库与 README：[github.com/2dust/v2rayN](https://github.com/2dust/v2rayN)
+- 发行页：[github.com/2dust/v2rayN/releases](https://github.com/2dust/v2rayN/releases)
+- 文档：[v2rayN Wiki](https://github.com/2dust/v2rayN/wiki)
+- 问题反馈：[v2rayN issues](https://github.com/2dust/v2rayN/issues)
+
+其它项目的入口汇总在 [上游官方入口](/official-links/)；与另外两款客户端的差别见 [三款客户端对比](/compare/)。
+
+## v2rayN 可以搭配哪些机场
+
+v2rayN 只是客户端，需要另外准备订阅。如果你还没有自己的服务器，可以看站内的推广专区，排序规则写在页面里。
+
+<ProviderPicks client="v2rayn" />

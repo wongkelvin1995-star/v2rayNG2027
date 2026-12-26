@@ -1,0 +1,105 @@
+---
+title: "V2Ray iOS 版在哪里：v2rayN、v2rayNG、v2flyNG 都没有苹果手机版"
+description: "直接回答：v2rayN、v2rayNG、v2flyNG 都没有 iOS 版，App Store 里名称相似的应用不是这三个项目发布的。本文教你用上游 README 与发行文件自行核实，给出甄别第三方 iOS 客户端的检查表，并说明 Mac 上可以使用 v2rayN。"
+h1: "iPhone 和 iPad 上有 v2rayNG 吗：三款客户端的 iOS 现状与自查方法"
+navLabel: "iOS 与苹果设备"
+keyword: "V2Ray iOS 苹果"
+section: guide
+priority: P1
+template: doc
+lead: "没有。v2rayN 面向 Windows、Linux 和 macOS，v2rayNG 与 v2flyNG 只面向 Android，三个项目都没有发布过 iOS 应用。本页告诉你怎样自己核实这一点，在 iPhone 上该如何审视第三方客户端，以及苹果电脑用户的可行选择。"
+published: 2026-12-24
+updated: 2026-12-24
+appliesTo: "截至 2026-12-24 的上游仓库说明与发行文件：v2rayN 7.25.6 / 8.0.6、v2rayNG 2.3.15 / 2.4.8、v2flyNG 1.10.31"
+tested: false
+testNote: "平台事实依据三个上游仓库的 README 与发行资产；隐私标签的性质依据 Apple 开发者文档。本站没有安装、测试或评估任何 iOS 应用，也不推荐任何具体应用；检查表是通用的甄别思路。"
+sources: [v2rayn-readme, v2rayng-readme, v2flyng-readme, v2rayn-releases, v2rayng-releases, v2flyng-releases, v2rayn-wiki-files, apple-app-privacy]
+faq:
+  - q: "在 App Store 里搜到名字带 v2rayNG 的应用，是上游发布的吗？"
+    a: "不是。v2rayNG 的上游 README 把它描述为 Android 客户端，全文没有提到 iOS 或 App Store，发行页里也只有 APK 文件。名称相似的 iOS 应用出自其他开发者，和 2dust 的这几个项目没有发布关系。"
+  - q: "能把 v2rayNG 的 APK 装到 iPhone 上吗？"
+    a: "不能。APK 是 Android 的安装包格式，iOS 无法安装。任何声称能让 iPhone 安装 APK 的工具或网页都不可信。"
+  - q: "我自己的服务器配置，能在 iOS 的第三方客户端里使用吗？"
+    a: "服务器并不区分客户端运行在什么平台上。只要那个客户端实现了你的配置所用的协议和传输方式，并允许导入自定义配置，原则上就可以连接。具体是否可行取决于该应用，本站没有测试过任何 iOS 应用。"
+  - q: "Apple Silicon 的 Mac 用哪一个？"
+    a: "用 v2rayN。它的 README 平台表列出了 macOS 的 x64 与 arm64 两种架构，Apple Silicon 对应 arm64。下载与安装说明见 [macOS 下载页](/download/macos/)。"
+next:
+  href: /download/macos/
+  label: "Mac 用户：查看 v2rayN 的 macOS 文件"
+---
+
+## 先说结论
+
+本站介绍的三款图形客户端里，没有任何一款提供 iOS 版本：
+
+- [v2rayN](/v2rayn/)：Windows、Linux、macOS 的桌面客户端。
+- [v2rayNG](/v2rayng/)：Android 客户端。
+- [v2flyNG](/v2flyng/)：Android 客户端。
+
+所以不存在"v2rayNG 苹果版""v2flyNG iOS 版"这样的上游发行。在 iPhone 或 iPad 上，你能用到的只有其他开发者制作的第三方应用。
+
+## 三款客户端各自面向的平台
+
+| 客户端 | 上游对平台的说明 | 发行页里的文件类型 | 有没有 iOS |
+| --- | --- | --- | --- |
+| v2rayN | README：Windows、Linux、macOS 的图形客户端；并写明它是桌面版，移动版请看 v2rayNG | Windows 与 Linux 的 zip、deb、rpm，macOS 的 dmg 与 zip | 没有 |
+| v2rayNG | README：Android 的 V2Ray 客户端；并写明它是移动版，桌面版请看 v2rayN | 只有 APK | 没有 |
+| v2flyNG | README：v2fly core 的 Android 客户端 | 只有 APK | 没有 |
+
+三份 README 里都找不到 iOS、iPhone、iPad 或 App Store 的字样（核验于 2026-12-24）。v2rayN README 里所说的"移动版"，指向的是 Android 上的 v2rayNG。
+
+## 怎样自己核实
+
+网页上的说法（包括本页）都可能过时。花两分钟自己看一遍原始信息更可靠：
+
+1. **读 README 的开头。** 打开上游仓库 `github.com/2dust/v2rayN`、`github.com/2dust/v2rayNG`、`github.com/2dust/v2flyNG`，头几行就是项目对自身平台的描述。
+2. **看发行页的文件。** 进入各仓库的 Releases，展开最近一个版本的资产列表。iOS 应用的安装包不会以 `.apk`、`.dmg`、`.deb`、`.zip` 这些形式出现；列表里只有这些，就说明没有 iOS 版。
+3. **看链接指向哪里。** 某个页面自称提供"iOS 版下载"时，看它最终指向的是不是上述三个仓库。指向别处，就是别人的产品。
+
+本站的[上游链接汇总](/official-links/)列出了这些仓库的入口。
+
+## App Store 里名称相似的应用是什么
+
+V2Ray 是一个内核项目与生态的名字，它涉及的 VMess、VLESS、Trojan、Shadowsocks 等协议都有公开的说明。任何开发者都可以自己实现这些协议并做成 iOS 应用，也可以给应用起一个带有相近字样的名字。
+
+这类应用是**独立的第三方产品**。它们可能做得很认真，也可能质量堪忧，但无论如何都不是 2dust 这几个项目的 iOS 版本，上游也没有为它们背书。把其中任何一个称为"v2rayNG 官方 iOS 版"都是错误的。本站不点名推荐，也不评价任何具体应用。
+
+## 甄别第三方 iOS 客户端的检查表
+
+代理类应用会经手你设备上的网络流量，装之前值得多看几眼。下面是一份通用的检查思路：
+
+| 看什么 | 在哪里看 | 什么情况需要警惕 |
+| --- | --- | --- |
+| 开发者是谁 | App Store 产品页的开发者名称与开发者网站 | 找不到任何公开身份或联系方式；名称刻意模仿知名开源项目，或自称是某项目的"官方版" |
+| 是否开源 | 产品页或开发者网站是否给出源码仓库 | 自称开源却不给仓库地址。开源并不等于安全，但至少可以被他人审查 |
+| 隐私标签 | 产品页的"App 隐私"部分 | 一个代理工具声明收集联系方式、标识符，或将数据用于跟踪 |
+| 权限请求 | 安装后首次使用时的系统弹窗 | 索要通讯录、照片、定位等与代理功能无关的权限 |
+| 更新记录 | 产品页的版本历史 | 很久没有更新；说明含糊，看不出改了什么 |
+| 是否允许导入自有配置 | 应用说明与实际界面 | 只能使用它内置或售卖的线路，无法填入你自己的服务器 |
+| 收费方式 | 产品页的价格与 App 内购买项目 | 工具与线路服务捆绑销售时，你的流量将经过对方的服务器 |
+
+关于隐私标签有一点要了解：按 Apple 开发者文档的说明，这部分信息由开发者自行填报，并由开发者负责保持准确。它是有用的参考，但不是第三方审计的结论。
+
+建立 VPN 配置的系统授权属于这类应用实现功能所必需的，其含义与 Android 上的情形相近：同意之后，应用就能处理设备的网络流量。所以判断的重点始终是"这个开发者是否值得信任"。
+
+## 不建议做的事
+
+- **不安装来历不明的描述文件或网页分发的安装包。** 它们绕开了 App Store 的分发流程，来源和内容都无从核对。
+- **不在自己的设备上登录别人提供的 Apple ID。** 这会让对方有机会接触甚至锁定你的设备与数据。
+- **不为了装某个应用而越狱。** 这会削弱系统自身的安全机制。
+- **不把自己的订阅地址或服务器参数交给"代配置"的人。** 那些内容等同于凭据。
+
+## Mac 用户可以使用 v2rayN
+
+苹果电脑不受上述限制。v2rayN 的 README 平台表列出了 macOS 的 x64 与 arm64 两种架构，分别对应 Intel 芯片和 Apple Silicon。上游 Wiki《发布文件介绍》给出的最低系统是 macOS 13.6，不过该页面是针对 v8.x 编写的。
+
+- 文件与校验信息：[macOS 下载页](/download/macos/)
+- 安装与首次连接：[v2rayN macOS 教程](/v2rayn/tutorial/macos/)
+
+如果你同时有 Android 设备，手机端可以从 [v2rayNG 使用教程](/v2rayng/tutorial/) 开始。想了解按设备选择客户端的整体思路，见 [V2Ray 客户端总览](/clients/)。
+
+## 自测
+
+1. 怎样仅凭发行页的文件列表判断一个项目有没有 iOS 版？
+2. App Store 产品页上的隐私标签由谁填写？这对你解读它有什么影响？
+3. 一个 iOS 代理应用只允许使用它自己售卖的线路，这意味着什么？

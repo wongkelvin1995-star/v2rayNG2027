@@ -1,0 +1,94 @@
+---
+title: "V2Ray Mac 下载｜v2rayN macOS 版 Intel 与 M 芯片选包"
+description: "Mac 上使用 V2Ray 的图形客户端是 v2rayN。本页列出 macOS 的 dmg 与 zip 文件，说明 Intel 与 Apple 芯片如何区分、dmg 未签名的含义以及打开前的校验顺序。"
+h1: "V2Ray Mac 下载：Intel 与 Apple 芯片的 v2rayN 包"
+navLabel: "macOS 下载"
+keyword: "V2Ray Mac 下载"
+section: download
+priority: P0
+template: download
+lead: "Mac 上的 V2Ray 图形客户端是 v2rayN，分 Intel（x64）与 Apple 芯片（arm64）两种架构，各有 dmg 安装版和 zip 便携版。上游标注的最低系统是 macOS 13.6，且 dmg 没有经过苹果签名。"
+published: 2026-12-24
+updated: 2026-12-24
+appliesTo: "v2rayN 7.25.6（稳定版）与 8.0.6（预发布）的 macOS 文件"
+sources: [v2rayn-releases, v2rayn-wiki-files, v2rayn-readme]
+releaseProjects: [v2rayn]
+faq:
+  - q: "M1、M2、M3、M4 的 Mac 选哪个文件？"
+    a: "这些都是 Apple 芯片，选文件名带 `macos-arm64` 的包。Intel 处理器的 Mac 选带 `macos-64` 的包。"
+  - q: "macOS 提示应用已损坏，是文件坏了吗？"
+    a: "不一定。上游 Wiki 说明 dmg 安装包没有签名，系统因此会给出这类提示。正确的顺序是先用 GPG 签名确认文件来自上游，再按上游文档处理；如果校验不通过，就应删除文件而不是设法打开它。"
+  - q: "dmg 和 zip 选哪个？"
+    a: "上游的区分是：非 zip 的包是安装版，数据放在系统规定的用户目录；zip 是便携版，数据放在程序所在的文件夹。想要常规的应用程序体验选 dmg，想把程序和数据放在一起便于整体迁移选 zip。"
+next:
+  href: /v2rayn/tutorial/macos/
+  label: "下一步：v2rayN Mac 教程"
+---
+
+## 先确认芯片
+
+点击屏幕左上角的苹果菜单 →「关于本机」：
+
+| 「关于本机」显示 | 选文件名包含 | 架构 |
+| --- | --- | --- |
+| 芯片：Apple M1、M2、M3、M4 等 | `macos-arm64` | ARM64 |
+| 处理器：Intel Core 等 | `macos-64` | x64 |
+
+也可以在终端运行 `uname -m`：输出 `arm64` 对应 Apple 芯片，输出 `x86_64` 对应 Intel。
+
+## 稳定版 7.25.6
+
+<ReleaseTable project="v2rayn" platform="macos" />
+
+| 包类型 | 性质 | 数据存放位置（上游 Wiki） |
+| --- | --- | --- |
+| `.dmg` | 安装版 | 系统规定的用户目录 |
+| `.zip` | 便携版 | 程序所在的文件夹 |
+
+zip 的用法，上游给出的是：解压后执行 `chmod +x v2rayN`，再以普通用户运行 `./v2rayN`。
+
+## 预发布 8.0.6
+
+<Callout type="warn" title="这是预发布版本">
+
+8.0.x 在上游标记为 Pre-release。它为 macOS 新增了文件名带 `aot` 的 AOT 编译包。一般使用请选上面的稳定版。
+
+</Callout>
+
+<ReleaseTable project="v2rayn" channel="prerelease" platform="macos" />
+
+## 关于"未签名"与打开前的顺序
+
+上游 Wiki 对 dmg 的原话大意是：安装包没有签名，系统会提示应用已损坏，安装后需要运行一条 `xattr` 命令。这条命令的作用是清除应用上的隔离标记，让系统不再拦截它。
+
+清除隔离标记等于告诉系统"我信任这个文件"。所以顺序很重要：
+
+1. **先校验。** 下载 dmg 与同名的 `.sig` 文件，用发行页上的公钥做 GPG 校验，确认文件来自上游发布者。步骤见 [安装包校验](/guide/verify-download/)。
+2. **校验通过，再安装。** 把应用拖入「应用程序」文件夹。
+3. **按上游文档处理拦截提示。** 上游给出的命令是：
+
+```bash
+xattr -cr /Applications/v2rayN.app
+```
+
+4. **校验不通过，就停下。** 删除文件，重新从上游发行页下载，不要用任何方式强行打开。
+
+<Callout type="danger" title="不要把这条命令当成通用解法">
+
+只对你已经验证过来源的应用执行清除隔离标记的操作。对来路不明的应用这样做，会绕过系统本来在保护你的那一层检查。
+
+</Callout>
+
+详细的安装与首次启动过程见 [v2rayN Mac 教程](/v2rayn/tutorial/macos/)。
+
+## 系统要求与内核
+
+- 上游 Wiki 标注支持 macOS 13.6 及以上（该页针对 8.x 编写）。
+- 发布包自带 Xray、sing-box、mihomo 内核，其它内核需另行下载。
+
+## 遇到问题
+
+- 打不开、提示已损坏或无法验证开发者：见 [安装失败排查](/troubleshooting/install-failed/)。
+- 能打开但连不上：见 [v2rayN 连不上](/troubleshooting/v2rayn-no-connection/)。
+
+iPhone 与 iPad 不能使用这些文件，见 [iOS 说明](/guide/ios/)。其它系统在 [下载中心](/download/)。

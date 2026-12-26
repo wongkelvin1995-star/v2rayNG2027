@@ -1,0 +1,65 @@
+{
+  "v2rayn": {
+    "7.25.6": {
+      "summary": [
+        "支持 sing-box v1.14 并锁定可用的最高 sing-box 版本，升级时需留意内核版本。",
+        "核心设置界面新增 Mux 设置；订阅更新可附加自定义 HTTP 标头。",
+        "新增「通过代理检查更新」选项；日志与临时文件默认 7 天自动清理。",
+        "Xray 配置文件格式改为新版写法；新增 MASQUE 支持与阿塞拜疆语界面。"
+      ],
+      "bundledCore": "发行说明里的链接指向 Xray-core v26.10.10；2026-12-24 核验时该标签页在上游返回 404，因此这里不附链接",
+      "caution": "发行说明置顶提示 allowInsecure（跳过证书验证）参数已被移除，详见上游讨论帖。"
+    },
+    "8.0.6": {
+      "summary": [
+        "8.x 系列新增 WebUI 与无界面 WebAPI 发行包，并提供原生 AOT 编译包（文件名带 aot）。",
+        "Windows 的 WPF 工程更名为 v2rayN.Windows；Avalonia（desktop）版表格支持拖放排序与列调整。",
+        "订阅分组新增 Group / Subscription 类型与「订阅更新工作流」；配置右键菜单新增「移除不安全的配置」。",
+        "路由规则中 Domain / IP / 进程与其它条件统一为「与」关系；TUN 设置新增 Xray routeOnly。",
+        "精简了 Linux 发布架构：8.0.6 只提供 x64 与 arm64 的 zip / deb / rpm，不再有 loong64、riscv64 包。"
+      ],
+      "caution": "8.0.6 在上游标记为预发布（Pre-release），不是稳定版。"
+    }
+  },
+  "v2rayng": {
+    "2.3.15": {
+      "summary": [
+        "界面迁移到 Jetpack Compose，并支持莫奈动态色彩。",
+        "订阅分组更新时可组合「更新后自动测试 / 删除无效 / 自动排序」等后台任务。",
+        "新增带并发上限的 TCP ping 测试；支持导入 v2rayN 的内部分享链接 v2rayn://。",
+        "订阅更新可附加自定义 HTTP headers；订阅组显示流量与到期信息。",
+        "发行说明标注为紧急安全更新，内核跟进到 Xray-core v26.10.31。"
+      ],
+      "bundledCore": "发行说明引用 Xray-core v26.10.31",
+      "bundledCoreUrl": "https://github.com/XTLS/Xray-core/releases/tag/v26.10.31",
+      "caution": "发行说明置顶提示 allowInsecure（跳过证书验证）参数已被移除，详见上游讨论帖。"
+    },
+    "2.4.8": {
+      "summary": [
+        "新增 MASQUE（+WARP）协议支持与 xdrive 传输支持。",
+        "支持从 JSON 导入自定义出站配置；可从剪贴板或二维码中的网络 URL 导入路由规则集。",
+        "Android TV 的主屏幕与设置界面重构。",
+        "订阅信息从主界面移到订阅分组设置，可单独更新某一个订阅。"
+      ],
+      "bundledCore": "发行说明引用 Xray-core v26.12.22",
+      "bundledCoreUrl": "https://github.com/XTLS/Xray-core/releases/tag/v26.12.22",
+      "caution": "2.4.8 在上游标记为预发布（Pre-release），不是稳定版。"
+    }
+  },
+  "v2flyng": {
+    "1.10.31": {
+      "summary": ["发行说明只有一句：同步 v2rayNG 1.10.31 的代码。"],
+      "caution": "该版本发布于 2025-12-12，此后仓库没有新的发行；功能与界面停留在 v2rayNG 1.10.x 时期，不要套用 v2rayNG 2.x 的界面说明。"
+    }
+  },
+  "v2ray-core": {
+    "v5.53.0": { "summary": ["V2Fly 内核当前标记为稳定的发行。变更明细请阅读上游发行页，本站未逐条转述。"] },
+    "v5.57.2": {
+      "summary": ["V2Fly 内核较新的预发布版本。"],
+      "caution": "上游标记为预发布（Pre-release）。"
+    }
+  },
+  "xray-core": {
+    "v26.12.22": { "summary": ["Xray 内核当前最新的稳定发行。变更明细请阅读上游发行页，本站未逐条转述。"] }
+  }
+}

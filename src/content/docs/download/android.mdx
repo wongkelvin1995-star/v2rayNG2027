@@ -1,0 +1,95 @@
+---
+title: "V2Ray 安卓下载｜v2rayNG 与 v2flyNG 的 APK 怎么选"
+description: "安卓上的 V2Ray 客户端有 v2rayNG 和 v2flyNG 两款。本页并排对比两者的 APK 种类、ABI、最低系统、签名校验与更新状态，并列出上游发行页的全部 APK 文件。"
+h1: "V2Ray 安卓下载：两款客户端的 APK 对比与选择"
+navLabel: "Android 下载"
+keyword: "V2Ray 安卓下载"
+section: download
+priority: P0
+template: download
+lead: "安卓上有两款 V2Ray 客户端可选：v2rayNG 和 v2flyNG。本页帮你做两个决定——选哪一款，以及选哪个 ABI 的 APK。多数设备的答案是 v2rayNG 的 arm64-v8a 包。"
+published: 2026-12-24
+updated: 2026-12-24
+appliesTo: "v2rayNG 2.3.15（稳定版）、2.4.8（预发布）；v2flyNG 1.10.31"
+sources: [v2rayng-releases, v2flyng-releases, v2rayng-wiki-files, v2rayng-gradle, v2flyng-gradle, v2flyng-readme]
+releaseProjects: [v2rayng, v2flyng]
+faq:
+  - q: "安卓电视或电视盒子装哪个 APK？"
+    a: "上游 Wiki 提到部分智能电视和盒子是 32 位 ARM 架构，对应 `armeabi-v7a`；也有不少新设备是 `arm64-v8a`。拿不准时用 v2rayNG 的 `universal` 包。另外 2.4.8 预发布的发行说明提到重构了 Android TV 界面。"
+  - q: "电脑上的安卓模拟器装哪个？"
+    a: "上游 Wiki 的建议是 `x86_64` 或 `universal`。README 还提到，在 WSA 上需要通过 `appops` 命令授予 VPN 权限。"
+  - q: "两款 APK 的校验方式一样吗？"
+    a: "不一样。v2rayNG 的每个 APK 都有 GPG 签名文件；v2flyNG 的发行页没有签名文件，只能比对 SHA-256。"
+next:
+  href: /guide/android-apk/
+  label: "下一步：确认设备的 ABI"
+---
+
+## 第一个决定：选哪一款
+
+| 对比项 | v2rayNG | v2flyNG |
+| --- | --- | --- |
+| 内核 | Xray；也支持 V2Fly | 仅 V2Fly |
+| 稳定版 | 2.3.15（2026-11-01） | 1.10.31（2025-12-12） |
+| 近期更新 | 活跃，2.4.x 预发布持续推出 | 一年多没有新发行 |
+| APK 数量 | 10 个：5 种 ABI 乘以标准版与 F-Droid 变体 | 4 个：4 种 ABI |
+| universal 包 | 有 | 没有 |
+| 签名校验 | GPG 签名加 SHA-256 | 仅 SHA-256 |
+| 最低系统 | Android 7.0（master 分支 minSdk 24） | Android 5.0（main 分支 minSdk 21） |
+| 包名 | `com.v2ray.ang` | `com.v2ray.v2fly` |
+
+**简单结论：** 没有特别理由就选 v2rayNG。只有在设备系统低于 Android 7，或你明确需要只用 V2Fly 内核时，才选 v2flyNG。更完整的对比见 [v2rayNG 和 v2flyNG 的区别](/compare/v2rayng-v2flyng/)。
+
+## 第二个决定：选哪个 ABI
+
+| 设备 | ABI | 备注 |
+| --- | --- | --- |
+| 近几年的手机和平板 | `arm64-v8a` | 上游 Wiki 标为首选 |
+| 较老的 32 位设备、部分电视盒子 | `armeabi-v7a` | 64 位包装不上时再试 |
+| 模拟器、x86 平板、部分 Chromebook | `x86_64` | 32 位环境选 `x86` |
+| 不确定 | `universal`（仅 v2rayNG） | 包含全部架构，体积约两倍 |
+
+如何在手机上查到自己的 ABI，见 [APK 架构与选包](/guide/android-apk/)。
+
+## v2rayNG 2.3.15（稳定版）
+
+<AssetFilter projects={['v2rayng', 'v2flyng']} keys={['client', 'channel', 'arch', 'variant']} />
+
+<ReleaseTable project="v2rayng" />
+
+文件名带 `-fdroid` 的是 F-Droid 变体。上游 Wiki 的说明是它"只是包名不同"，用于一些特殊的系统设备。由于包名不同，标准版与 F-Droid 变体在系统里是两个应用，不能互相覆盖升级；选定一种后保持一致即可。
+
+## v2flyNG 1.10.31
+
+<ReleaseTable project="v2flyng" />
+
+这 4 个 APK 没有对应的签名文件。下载后请计算 SHA-256 并与表中文件名下方的摘要比对。
+
+## v2rayNG 2.4.8（预发布）
+
+<Callout type="warn" title="这是预发布版本">
+
+2.4.1 到 2.4.8 在上游都标记为 Pre-release。日常使用请选 2.3.15。
+
+</Callout>
+
+<ReleaseTable project="v2rayng" channel="prerelease" showHash={false} />
+
+## 安装时的权限
+
+从浏览器或文件管理器打开 APK，系统会询问是否允许这个应用"安装未知应用"。
+
+- 只对这一次用来打开 APK 的应用授权；
+- 安装完成后，可以到系统设置里把这项权限收回；
+- 如果系统提示"与已安装的应用签名不一致"，说明手机里已有不同来源的同名应用，不要设法绕过，见 [安装失败排查](/troubleshooting/install-failed/)。
+
+## 接下来
+
+<LinkCards items={[
+  { href: '/guide/verify-download/', title: '安装包校验', desc: 'GPG 签名与 SHA-256 的核对步骤' },
+  { href: '/v2rayng/tutorial/', title: 'v2rayNG 使用教程', desc: '安装后的第一次连接' },
+  { href: '/v2flyng/tutorial/', title: 'v2flyNG 使用教程', desc: '针对 1.10.31 的说明' },
+  { href: '/guide/android-vpn/', title: 'VPN 模式与权限', desc: '系统授权弹窗与后台限制' },
+]} />
+
+各自的完整介绍在 [v2rayNG 专题](/v2rayng/) 与 [v2flyNG 专题](/v2flyng/)。

@@ -1,0 +1,248 @@
+{
+  "schema": 1,
+  "note": "资料来源登记。status: verified=已读取并核对；reference=作为延伸阅读列出、正文未依赖其细节；pending=待核验。",
+  "sources": [
+    {
+      "id": "v2rayn-readme",
+      "project": "v2rayN",
+      "title": "v2rayN README（master 分支）",
+      "url": "https://github.com/2dust/v2rayN",
+      "version": "master @ 2026-12-23",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "GPL-3.0（项目）；本站仅引用事实并链接",
+      "supports": "项目定位为 Windows / Linux / macOS GUI；支持 Xray、sing-box 等内核；平台架构支持表（Windows x64/x86/arm64，Linux 与 macOS x64/arm64）；GPG 公钥指纹；电脑版与手机版分工。"
+    },
+    {
+      "id": "v2rayn-releases",
+      "project": "v2rayN",
+      "title": "v2rayN Releases（GitHub Releases API）",
+      "url": "https://github.com/2dust/v2rayN/releases",
+      "version": "7.25.6（稳定，2026-10-11）；8.0.6（预发布，2026-12-17）",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "公开发行元数据",
+      "supports": "tag、发布时间、预发布标记、资产文件名与大小、sha256 摘要、.sig 签名文件、发行说明。"
+    },
+    {
+      "id": "v2rayn-wiki-files",
+      "project": "v2rayN",
+      "title": "v2rayN Wiki：发布文件介绍 (v8.x)",
+      "url": "https://github.com/2dust/v2rayN/wiki/Release-files-introduction",
+      "version": "Wiki 页面标注 v8.x",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "引用事实并链接",
+      "supports": "zip 为便携版；Windows 包的 WPF / Avalonia / AOT 区别；最低系统（Windows 10+、macOS 13.6+、Debian 12+/Ubuntu 24.04+/Fedora 36+/Redhat 9+）；deb/rpm 安装命令；发布包自带 Xray、sing-box、mihomo；macOS dmg 未签名及上游给出的处理命令。注意：该页针对 v8.x，稳定版 7.25.6 的资产构成与之不完全相同。"
+    },
+    {
+      "id": "v2rayn-wiki-cores",
+      "project": "v2rayN",
+      "title": "v2rayN Wiki：支持的核心列表",
+      "url": "https://github.com/2dust/v2rayN/wiki/List-of-supported-cores",
+      "version": "Wiki 当前页",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "引用事实并链接",
+      "supports": "v2rayN 可配合的内核：Xray、v2fly、mihomo、sing-box、hysteria2、naiveproxy、tuic、juicity、brook、overtls、shadowquic。"
+    },
+    {
+      "id": "v2rayn-wiki",
+      "project": "v2rayN",
+      "title": "v2rayN Wiki 首页与目录",
+      "url": "https://github.com/2dust/v2rayN/wiki",
+      "version": "Wiki 当前页",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "引用事实并链接",
+      "supports": "上游文档目录：发布文件介绍、支持的核心列表、重要界面功能介绍、前置代理和落地代理、系统代理和路由、自定义路由规则、常见问题、分享链接说明、订阅功能说明。"
+    },
+    {
+      "id": "v2rayn-allowinsecure",
+      "project": "v2rayN",
+      "title": "v2rayN Discussions #9460：关于 allowInsecure 参数被移除的说明",
+      "url": "https://github.com/2dust/v2rayN/discussions/9460",
+      "version": "讨论帖",
+      "checkedAt": "2026-12-24",
+      "status": "reference",
+      "license": "仅链接",
+      "supports": "v2rayN 7.25.6、v2rayNG 2.3.15 / 2.4.8 的发行说明均置顶链接此帖；本站只引用其标题与存在性，未转述正文细节。"
+    },
+    {
+      "id": "v2rayng-readme",
+      "project": "v2rayNG",
+      "title": "v2rayNG README（master 分支）",
+      "url": "https://github.com/2dust/v2rayNG",
+      "version": "master @ 2026-12-23",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "GPL-3.0（项目）；本站仅引用事实并链接",
+      "supports": "Android 客户端，支持 Xray core 与 v2fly core；API 24+ 徽章；geoip/geosite 文件位置；可在模拟器运行；手机版与电脑版分工。"
+    },
+    {
+      "id": "v2rayng-releases",
+      "project": "v2rayNG",
+      "title": "v2rayNG Releases（GitHub Releases API）",
+      "url": "https://github.com/2dust/v2rayNG/releases",
+      "version": "2.3.15（稳定，2026-11-01）；2.4.8（预发布，2026-12-23）",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "公开发行元数据",
+      "supports": "tag、发布时间、预发布标记、10 个 APK（标准版与 fdroid 版各 5 个 ABI）、sha256 摘要、.apk.sig 签名、发行说明。"
+    },
+    {
+      "id": "v2rayng-wiki-files",
+      "project": "v2rayNG",
+      "title": "v2rayNG Wiki：发布文件说明（Android）",
+      "url": "https://github.com/2dust/v2rayNG/wiki/Release-files-introduction-for-Android",
+      "version": "Wiki 当前页",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "引用事实并链接",
+      "supports": "各 ABI 包适用设备；universal 包约为单架构包两倍体积；F-Droid 版仅包名不同；.asc / .sig 签名文件用途；选包建议。"
+    },
+    {
+      "id": "v2rayng-gradle",
+      "project": "v2rayNG",
+      "title": "v2rayNG 构建配置 V2rayNG/app/build.gradle.kts（master）",
+      "url": "https://github.com/2dust/v2rayNG/blob/master/V2rayNG/app/build.gradle.kts",
+      "version": "master，versionName 2.4.8",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "引用事实并链接",
+      "supports": "applicationId com.v2ray.ang；fdroid 变体后缀 .fdroid；minSdk 24；targetSdk 37；APK 命名规则。"
+    },
+    {
+      "id": "v2flyng-readme",
+      "project": "v2flyNG",
+      "title": "v2flyNG README（main 分支）",
+      "url": "https://github.com/2dust/v2flyNG",
+      "version": "main @ 2025-12-12",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "GPL-3.0（项目）；本站仅引用事实并链接",
+      "supports": "v2fly core 的 Android 客户端；源码直接复制自 v2rayNG 并修改包名与部分资源；问题反馈请到 v2rayNG issues。"
+    },
+    {
+      "id": "v2flyng-releases",
+      "project": "v2flyNG",
+      "title": "v2flyNG Releases（GitHub Releases API）",
+      "url": "https://github.com/2dust/v2flyNG/releases",
+      "version": "1.10.31（2025-12-12）",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "公开发行元数据",
+      "supports": "tag、发布时间、4 个 APK（arm64-v8a、armeabi-v7a、x86、x86_64），无 universal 包、无 .sig 文件；发行说明为同步 v2rayNG 1.10.31 代码。"
+    },
+    {
+      "id": "v2flyng-gradle",
+      "project": "v2flyNG",
+      "title": "v2flyNG 构建配置 V2flyNG/app/build.gradle.kts（main）",
+      "url": "https://github.com/2dust/v2flyNG/blob/main/V2flyNG/app/build.gradle.kts",
+      "version": "main，versionName 1.10.31",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "引用事实并链接",
+      "supports": "applicationId com.v2ray.v2fly；minSdk 21；targetSdk 35。"
+    },
+    {
+      "id": "v2fly-repo",
+      "project": "V2Ray Core",
+      "title": "v2fly/v2ray-core 仓库",
+      "url": "https://github.com/v2fly/v2ray-core",
+      "version": "master @ 2026-12-18",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "MIT",
+      "supports": "项目自述为构建代理的平台；许可证 MIT；仓库未归档且仍有提交。"
+    },
+    {
+      "id": "v2fly-releases",
+      "project": "V2Ray Core",
+      "title": "v2fly/v2ray-core Releases（GitHub Releases API）",
+      "url": "https://github.com/v2fly/v2ray-core/releases",
+      "version": "v5.53.0（稳定，2026-08-02）；v5.57.2（预发布，2026-11-30）",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "公开发行元数据",
+      "supports": "tag、发布时间、各平台 zip 资产与 .dgst 摘要文件。"
+    },
+    {
+      "id": "v2fly-docs",
+      "project": "V2Ray Core",
+      "title": "V2Fly 官方文档",
+      "url": "https://www.v2fly.org/",
+      "version": "在线文档（可能对应最新分支）",
+      "checkedAt": "2026-12-24",
+      "status": "reference",
+      "license": "仅链接",
+      "supports": "V2Ray 配置格式、协议与传输说明的权威出处；正文引用具体字段时另行标注所查页面。"
+    },
+    {
+      "id": "xray-repo",
+      "project": "Xray-core",
+      "title": "XTLS/Xray-core 仓库",
+      "url": "https://github.com/XTLS/Xray-core",
+      "version": "main @ 2026-12-24",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "MPL-2.0",
+      "supports": "项目自述；许可证 MPL-2.0。"
+    },
+    {
+      "id": "xray-releases",
+      "project": "Xray-core",
+      "title": "XTLS/Xray-core Releases（GitHub Releases API）",
+      "url": "https://github.com/XTLS/Xray-core/releases",
+      "version": "v26.12.22（稳定，2026-12-22）",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "公开发行元数据",
+      "supports": "tag、发布时间、各平台 zip 资产（含 win7 专用包）与 .dgst 摘要文件。"
+    },
+    {
+      "id": "xray-docs",
+      "project": "Xray-core",
+      "title": "Project X 官方文档",
+      "url": "https://xtls.github.io/",
+      "version": "在线文档（可能对应最新分支）",
+      "checkedAt": "2026-12-24",
+      "status": "reference",
+      "license": "仅链接",
+      "supports": "Xray 配置格式、协议与传输说明的权威出处；正文引用具体字段时另行标注所查页面。"
+    },
+    {
+      "id": "bing-guidelines",
+      "project": "Bing",
+      "title": "Bing Webmaster Guidelines",
+      "url": "https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a",
+      "version": "在线文档",
+      "checkedAt": "2026-12-24",
+      "status": "reference",
+      "license": "仅链接",
+      "supports": "站点质量、可抓取链接与 sitemap 的官方要求；用于 docs/BING-LAUNCH.md。"
+    },
+    {
+      "id": "bing-url-submission",
+      "project": "Bing",
+      "title": "Bing URL Submission",
+      "url": "https://www.bing.com/webmasters/help/url-submission-62f2860b",
+      "version": "在线文档",
+      "checkedAt": "2026-12-24",
+      "status": "reference",
+      "license": "仅链接",
+      "supports": "URL 提交流程；用于 docs/BING-LAUNCH.md。"
+    },
+    {
+      "id": "indexnow-docs",
+      "project": "IndexNow",
+      "title": "IndexNow Documentation",
+      "url": "https://www.indexnow.org/documentation",
+      "version": "在线文档",
+      "checkedAt": "2026-12-24",
+      "status": "reference",
+      "license": "仅链接",
+      "supports": "key 文件位置与提交 JSON 格式（host / key / keyLocation / urlList）；用于 scripts/indexnow.mjs。"
+    }
+  ]
+}

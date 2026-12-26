@@ -1,0 +1,70 @@
+---
+// V2Ray / V2Fly / Xray / 图形客户端 的关系图（本站原创概念图）
+---
+
+<figure class="relation-map card">
+  <div class="relation-map__scroll" tabindex="0" role="region" aria-label="关系图（窄屏可横向滚动）">
+  <svg viewBox="0 0 960 430" role="img" aria-labelledby="rel-title rel-desc">
+    <title id="rel-title">V2Ray、V2Fly、Xray 与三款图形客户端的关系图</title>
+    <desc id="rel-desc">
+      上层是图形客户端 v2rayN、v2rayNG、v2flyNG；中层是内核 V2Ray Core（V2Fly 社区维护）和 Xray-core；底层是用户自有的服务器配置。v2rayN
+      发布包自带 Xray、sing-box、mihomo 并可另配 V2Fly 等内核；v2rayNG 支持 Xray 与 V2Fly 内核；v2flyNG 使用 V2Fly 内核。
+    </desc>
+    <g font-size="13" fill="var(--muted)" font-weight="700" letter-spacing="1">
+      <text x="24" y="38">图形客户端（GUI）</text>
+      <text x="24" y="208">内核（Core）</text>
+      <text x="24" y="356">配置来源</text>
+    </g>
+
+    <g fill="none" stroke="var(--accent)" stroke-width="2">
+      <path d="M190 116 C 190 170, 590 170, 620 222"></path>
+      <path d="M190 116 C 190 190, 300 180, 318 222" stroke-dasharray="6 6"></path>
+      <path d="M480 116 C 480 170, 640 180, 660 222"></path>
+      <path d="M480 116 C 480 180, 380 190, 360 222" stroke-dasharray="6 6"></path>
+      <path d="M770 116 C 770 190, 440 170, 400 222"></path>
+    </g>
+    <g fill="none" stroke="var(--line-strong)" stroke-width="2">
+      <path d="M340 296 L 430 362"></path>
+      <path d="M640 296 L 530 362"></path>
+    </g>
+
+    <g>
+      <rect x="60" y="56" width="260" height="60" rx="12" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="2"></rect>
+      <text x="190" y="82" text-anchor="middle" font-size="18" font-weight="700" fill="var(--brand)">v2rayN</text>
+      <text x="190" y="103" text-anchor="middle" font-size="13" fill="var(--ink-2)">Windows · macOS · Linux</text>
+
+      <rect x="350" y="56" width="260" height="60" rx="12" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="2"></rect>
+      <text x="480" y="82" text-anchor="middle" font-size="18" font-weight="700" fill="var(--brand)">v2rayNG</text>
+      <text x="480" y="103" text-anchor="middle" font-size="13" fill="var(--ink-2)">Android</text>
+
+      <rect x="640" y="56" width="260" height="60" rx="12" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="2"></rect>
+      <text x="770" y="82" text-anchor="middle" font-size="18" font-weight="700" fill="var(--brand)">v2flyNG</text>
+      <text x="770" y="103" text-anchor="middle" font-size="13" fill="var(--ink-2)">Android</text>
+    </g>
+
+    <g>
+      <rect x="200" y="222" width="280" height="74" rx="12" fill="var(--tint)" stroke="var(--line-strong)" stroke-width="2"></rect>
+      <text x="340" y="252" text-anchor="middle" font-size="18" font-weight="700" fill="var(--tint-ink)">V2Ray Core</text>
+      <text x="340" y="276" text-anchor="middle" font-size="13" fill="var(--tint-ink)">V2Fly 社区维护 · v5.x</text>
+
+      <rect x="500" y="222" width="280" height="74" rx="12" fill="var(--tint)" stroke="var(--line-strong)" stroke-width="2"></rect>
+      <text x="640" y="252" text-anchor="middle" font-size="18" font-weight="700" fill="var(--tint-ink)">Xray-core</text>
+      <text x="640" y="276" text-anchor="middle" font-size="13" fill="var(--tint-ink)">Project X · v26.x</text>
+    </g>
+
+    <g>
+      <rect x="300" y="362" width="360" height="52" rx="12" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="2" stroke-dasharray="7 6"></rect>
+      <text x="480" y="394" text-anchor="middle" font-size="15" font-weight="700" fill="var(--brand-deep)">你自有或已获授权的服务器配置 / 订阅</text>
+    </g>
+
+    <g font-size="12" fill="var(--muted)">
+      <text x="818" y="252">实线：默认或主要内核</text>
+      <text x="818" y="272">虚线：也支持的内核</text>
+    </g>
+  </svg>
+  </div>
+  <figcaption>
+    概念图。v2rayN 发布包自带 Xray、sing-box、mihomo，并可另行配合 V2Fly 等内核；v2rayNG 支持 Xray 与 V2Fly 内核；v2flyNG 使用 V2Fly
+    内核。三款客户端都不附带可用的服务器。来源：各项目 README 与 v2rayN Wiki，核验于 2026-12-24。
+  </figcaption>
+</figure>

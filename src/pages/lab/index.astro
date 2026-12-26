@@ -1,0 +1,176 @@
+---
+import Base from '../../layouts/Base.astro';
+import { staticPage } from '../../lib/pages';
+import { LIMITS } from '../../lib/json-check';
+import { graph, websiteSchema, publisherSchema, webPageSchema, breadcrumbSchema } from '../../lib/schema';
+
+const page = staticPage('lab');
+const jsonLd = graph([
+  websiteSchema(),
+  publisherSchema(),
+  webPageSchema({ path: page.url, title: page.title, description: page.description, updated: page.updated }),
+  breadcrumbSchema([
+    { name: '首页', path: '/' },
+    { name: '配置检查工具', path: page.url },
+  ]),
+]);
+---
+
+<Base title={page.title} description={page.description} path={page.url} section="config" jsonLd={jsonLd}>
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="面包屑">
+      <ol>
+        <li><a href="/">首页</a></li>
+        <li><a href="/config/">协议与配置</a></li>
+        <li><span aria-current="page">配置检查工具</span></li>
+      </ol>
+    </nav>
+    <header class="doc-hero">
+      <h1>{page.h1}</h1>
+      <p class="doc-hero__lead">
+        把一份 V2Ray / Xray 的 JSON 配置粘贴进来，检查语法是否正确，并提示几类常见的结构问题。所有处理都在你的浏览器里完成。
+      </p>
+    </header>
+
+    <div class="prose prose--wide" style="padding-bottom:64px">
+      <aside class="callout callout--warn" role="note">
+        <p class="callout__title">使用前请知道它不做什么</p>
+        <ul>
+          <li>不上传、不保存：内容只存在于当前页面的内存里，刷新或点「清除」即消失；本工具不发起任何网络请求。</li>
+          <li>不运行配置、不连接任何服务器、不测试节点是否可用。</li>
+          <li>不解析订阅地址或分享链接，请不要把订阅 URL 粘贴到这里。</li>
+          <li>
+            <strong>语法正确不等于内核接受。</strong>字段含义随内核与版本变化，最终要用内核自带的配置测试命令确认，见
+            <a href="/config/json/">JSON 配置结构</a>。
+          </li>
+        </ul>
+      </aside>
+
+      <section class="tool" aria-labelledby="tool-title">
+        <h2 id="tool-title">粘贴配置并检查</h2>
+        <p>
+          建议先把真实的服务器地址、UUID、密码替换成占位值再粘贴。「载入占位示例」给出的是 V2Fly v4 文档写法的结构示意（不能用于连接）；Xray 当前文档的出站与传输字段写法已有不同，见<a href="/config/json/">JSON 配置结构</a>。上限：{LIMITS.maxBytes / 1024} KB、嵌套 {LIMITS.maxDepth} 层、{LIMITS.maxNodes} 个节点。
+        </p>
+        <label class="sr-only" for="cfg-input">JSON 配置内容</label>
+        <textarea id="cfg-input" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="在这里粘贴 JSON 配置…"></textarea>
+        <div class="tool__actions">
+          <button class="btn btn--primary" type="button" id="cfg-check">检查</button>
+          <button class="btn btn--secondary" type="button" id="cfg-sample">载入占位示例</button>
+          <button class="btn btn--secondary" type="button" id="cfg-clear">清除</button>
+        </div>
+        <div class="tool__output" id="cfg-output" role="status" aria-live="polite">
+          <p class="card__meta">检查结果会显示在这里。</p>
+        </div>
+        <noscript>
+          <p class="callout callout--warn">这个工具需要浏览器运行脚本才能工作。脚本只在本地解析文本，不会联网。</p>
+        </noscript>
+      </section>
+
+      <section>
+        <h2>它会检查什么</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="检查项目说明">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">检查项</th>
+                <th scope="col">说明</th>
+                <th scope="col">局限</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">JSON 语法</th>
+                <td>括号、引号、逗号是否匹配，并给出大致出错位置</td>
+                <td>按标准 JSON 解析，带注释的文件会报错</td>
+              </tr>
+              <tr>
+                <th scope="row">顶层结构</th>
+                <td>顶层是否为对象，inbounds / outbounds 是否为数组</td>
+                <td>只识别常见顶层键，未收录的键仅作提示</td>
+              </tr>
+              <tr>
+                <th scope="row">本地监听地址</th>
+                <td>入站没有写 listen，或 listen 不是回环地址时提醒</td>
+                <td>无法判断你是否有意对局域网开放</td>
+              </tr>
+              <tr>
+                <th scope="row">证书验证</th>
+                <td>出站设置了跳过证书验证时提醒</td>
+                <td>只检查 tlsSettings 中的 allowInsecure；Xray 文档已将其标为弃用</td>
+              </tr>
+              <tr>
+                <th scope="row">tag 重复</th>
+                <td>出入站 tag 重复时提醒</td>
+                <td>不验证路由规则引用的 tag 是否存在</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          工具不会把任何字段的值显示出来，只报告键名与位置，避免把凭据留在屏幕上。更多隐私说明见<a href="/privacy/">隐私页</a>。
+        </p>
+      </section>
+
+      <section>
+        <h2>相关页面</h2>
+        <ul class="link-cards">
+          <li><a href="/config/"><strong>配置总览</strong><span>JSON、内核与图形客户端的关系</span></a></li>
+          <li><a href="/config/json/"><strong>JSON 配置结构</strong><span>顶层字段与常见语法错误</span></a></li>
+          <li><a href="/config/inbounds-outbounds/"><strong>入站与出站</strong><span>为什么本地监听应该用回环地址</span></a></li>
+          <li><a href="/lab/package-selector/"><strong>安装包选择器</strong><span>按系统与架构匹配发行文件</span></a></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { checkConfig, SAMPLE_CONFIG } from '../../lib/json-check';
+
+  const input = document.getElementById('cfg-input') as HTMLTextAreaElement | null;
+  const output = document.getElementById('cfg-output');
+  const LABEL: Record<string, string> = { error: '错误', warn: '注意', info: '提示', ok: '通过' };
+
+  function show(text: string) {
+    if (!output) return;
+    const result = checkConfig(text);
+    output.textContent = '';
+    const head = document.createElement('p');
+    head.className = result.ok ? 'result-ok' : 'result-bad';
+    head.textContent = result.ok ? '语法检查通过（不代表内核一定接受）' : '发现问题';
+    output.append(head);
+    if (result.stats) {
+      const stats = document.createElement('p');
+      stats.className = 'card__meta';
+      stats.textContent = `大小约 ${(result.stats.bytes / 1024).toFixed(1)} KB · 入站 ${result.stats.inbounds} 个 · 出站 ${result.stats.outbounds} 个 · 嵌套 ${result.stats.depth} 层`;
+      output.append(stats);
+    }
+    const ul = document.createElement('ul');
+    for (const f of result.findings) {
+      const li = document.createElement('li');
+      const tag = document.createElement('strong');
+      tag.textContent = `${LABEL[f.level]}：`;
+      li.append(tag, document.createTextNode(f.text));
+      ul.append(li);
+    }
+    output.append(ul);
+  }
+
+  document.getElementById('cfg-check')?.addEventListener('click', () => input && show(input.value));
+  document.getElementById('cfg-sample')?.addEventListener('click', () => {
+    if (!input) return;
+    input.value = SAMPLE_CONFIG;
+    show(input.value);
+  });
+  document.getElementById('cfg-clear')?.addEventListener('click', () => {
+    if (input) input.value = '';
+    if (output) {
+      output.textContent = '';
+      const p = document.createElement('p');
+      p.className = 'card__meta';
+      p.textContent = '已清除。检查结果会显示在这里。';
+      output.append(p);
+    }
+    input?.focus();
+  });
+</script>

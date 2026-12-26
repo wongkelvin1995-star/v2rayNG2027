@@ -1,0 +1,123 @@
+---
+title: "V2Ray 和 Xray 区别：两个内核的仓库、许可证与版本对照"
+description: "V2Ray Core 与 Xray-core 是两个独立发行的内核。本页用对照表列出它们的仓库、许可证、当前稳定版、版本号体系、发行资产与文档站，只写能在两边官方资料里找到出处的差异，并说明三款客户端分别调用哪个内核。"
+h1: "V2Ray 与 Xray：两个内核项目的客观对照"
+navLabel: "V2Ray 与 Xray"
+keyword: "V2Ray 和 Xray 区别"
+section: compare
+priority: P1
+template: doc
+lead: "V2Ray Core 由 V2Fly 社区发行，Xray-core 由 XTLS 组织发行，后者的 1.0.0 版本 fork 自前者的代码，此后各自独立演进。两者的许可证、版本号、发行节奏和文档都不相同，也不保证配置互相兼容。多数人并不直接选内核，而是通过选客户端间接决定。"
+published: 2026-12-24
+updated: 2026-12-24
+appliesTo: "V2Ray Core v5.53.0（稳定版）/ v5.57.2（预发布）；Xray-core v26.12.22（稳定版）；2026-12-24 核验"
+tested: false
+testNote: "全部内容来自两个项目的仓库 README、发行数据与官方文档站，未运行任何一方内核做对比测试。功能差异只列出能标注出处的条目，没有列出的不代表不存在。"
+sources: [v2fly-repo, v2fly-readme, v2fly-releases, v2fly-docs-home, v2fly-docs-config, xray-repo, xray-readme, xray-releases, xray-docs-home, xray-docs-config, github-repo-metadata, v2rayn-readme, v2rayn-wiki-cores, v2rayn-wiki-files, v2rayn-wiki-ui, v2rayng-readme, v2rayng-releases, v2flyng-readme]
+releaseProjects: [v2ray-core, xray-core]
+faq:
+  - q: "Xray 是 V2Ray 的新版本吗？"
+    a: "不是。Xray-core 是从 v2fly 内核的代码 fork 出来、之后独立发行的另一个项目，有自己的仓库、许可证和版本号。V2Ray Core 也仍在发布新版本。两者是并行的两个内核，不是同一条版本线上的新旧关系。"
+  - q: "给 V2Ray 写的配置文件能直接拿给 Xray 用吗？"
+    a: "不保证。两者的配置都是 JSON，基本结构相近，但 Xray 文档首页明确说不应再把它视为与 v2ray-core 完全兼容的替代品，配置文档里也提醒不要直接套用 V2Ray 或旧版 Xray 的配置。换内核时应对照目标内核的文档逐项检查。"
+  - q: "怎么知道我的客户端当前调用的是哪个内核？"
+    a: "看客户端启动内核时输出的日志，开头通常会打印内核名称与版本号。v2rayN 可以配合多种内核，v2rayNG 的上游自述是支持 Xray 与 v2fly 两种，v2flyNG 只对应 v2fly。具体的切换入口以你安装的版本为准。"
+next:
+  href: /compare/v2ray-clash/
+  label: "接着看：V2Ray 与 Clash 生态的差别"
+---
+
+## 先说清比较的对象
+
+这里比较的是两个**内核**：`v2fly/v2ray-core` 与 `XTLS/Xray-core`。它们都是没有界面的命令行程序，读一份配置文件，按配置收发数据。v2rayN、v2rayNG 这些带界面的客户端不在比较范围内，它们是内核的调用者。概念上还分不清的话，先读 [V2Ray 是什么](/guide/what-is-v2ray/)。
+
+关于两者的关系，本页只引用上游自己的说法：
+
+- Xray 的 README 在致谢部分写明，Xray-core 1.0.0 fork 自 v2fly 内核的一次提交，之后积累了大量改进（来源：XTLS/Xray-core README）。
+- Xray 文档首页写道：Xray-core 最初源自 v2ray-core，但已经长期独立演进，不应再将其视为与 v2ray-core 完全兼容的替代品；部分配置结构和使用习惯接近，但环境变量、API 前缀及诸多特性已经不同（来源：Project X 文档首页）。
+
+## 当前发行快照
+
+<ReleaseSnapshot projects={['v2ray-core', 'xray-core']} />
+
+## 项目层面的对照
+
+| 对照项 | V2Ray Core | Xray-core |
+| --- | --- | --- |
+| 仓库 | `v2fly/v2ray-core` | `XTLS/Xray-core` |
+| 仓库创建时间（GitHub 元数据） | 2019 年 4 月 | 2020 年 11 月 |
+| README 标题 | Project V | Project X |
+| 许可证 | MIT | MPL-2.0 |
+| 当前稳定版 | v5.53.0，2026-08-02 发布 | v26.12.22，2026-12-22 发布 |
+| 当前预发布 | v5.57.2，2026-11-30 发布 | 没有比稳定版更新的预发布 |
+| 版本号体系 | v5.x 系列 | v26.x 系列 |
+| 发行资产 | 各平台 zip，每个配 `.dgst`；另有 `Release` 清单文件 | 各平台 zip，每个配 `.dgst`；Windows 另有 `win7` 专用包 |
+| 文档站 | v2fly.org，另有新手向的 guide.v2fly.org | xtls.github.io |
+
+读这张表时注意三点：
+
+- **版本号不能互相换算。** v5.53.0 与 v26.12.22 属于两套编号，数字大小没有可比性。从 Xray 近期几个版本看，它的版本号与发布日期的年月日对应，例如 v26.12.22 发布于 2026-12-22；这是从发行数据里观察到的现象，不是本站对其编号规则的权威解释。
+- **“稳定版”只指上游 latest 指向的那个发行。** V2Fly 的 v5.57.2 在上游标记为预发布，本站不把它称作稳定版。
+- **许可证不同。** MIT 与 MPL-2.0 对二次分发和修改的要求不一样。如果你要把内核打包进自己的软件，应当分别阅读两份许可证原文，本页不提供法律意见。
+
+## 配置层面：相近，但不要假设兼容
+
+两边的配置文件都是 JSON，客户端与服务端使用同一种格式，只是内容不同，这一点两份文档的说法一致。把两边配置概述页里的顶层骨架放在一起看：
+
+| 顶层项 | V2Fly 配置概述页 | Xray 配置概述页 |
+| --- | --- | --- |
+| `log`、`api`、`dns`、`routing`、`policy` | 列出 | 列出 |
+| `inbounds`、`outbounds` | 列出 | 列出 |
+| `stats`、`fakedns`、`observatory` | 列出 | 列出 |
+| `transport`、`reverse`、`browserForwarder` | 列出 | 骨架中未列出 |
+| `env`、`metrics`、`burstObservatory`、`geodata`、`version` | 骨架中未列出 | 列出 |
+
+这张表只反映 2026-12-24 两个概述页各自画出的骨架。“骨架中未列出”不等于对方没有等价功能，它只说明两份文档的结构已经不一样，照抄对方的配置前必须逐项查证。
+
+另有两处值得留意：
+
+- V2Fly 文档说明，V5 版本引入了一种新的配置格式，用于替换过去的格式，目前仍处于草案阶段，运行时用 `-format jsonv5` 指定（来源：V2Fly 文档《配置文件格式》V5 页）。上表里的骨架来自它的 V4 配置文档。
+- Xray 的配置文档提醒：官方文档只对应 Xray-core 最新发布的版本，预发布也算在内，并且不标注自己对应的版本号；同时提醒不要直接套用 V2Ray 或旧版 Xray 的配置（来源：Project X 文档《配置文件概述》）。你使用的内核版本较旧时，文档里的字段可能还不存在。
+
+配置文件的通用结构见 [配置文件结构](/config/json/)，入站与出站见 [入站与出站](/config/inbounds-outbounds/)。
+
+## 功能层面：只列有出处的条目
+
+下面每一条都只陈述“某一方的官方资料写了什么”，不推断另一方有没有。
+
+| 条目 | 出处与原意 |
+| --- | --- |
+| 多入口多出口 | V2Fly 文档首页：一个进程可并发支持多个入站和出站协议，每个协议可独立工作 |
+| 协议范围 | V2Fly 文档首页列举了 Socks、HTTP、Shadowsocks、Trojan、VMess、VLESS 等，并说明每个协议可单独设置传输载体 |
+| 原创协议 | Xray 文档首页把 VLESS、XTLS、XUDP、XHTTP、REALITY 列为原创协议，覆盖代理、流控、复用、传输与安全等层面 |
+| 与 v2ray-core 的差异声明 | Xray 文档首页指出环境变量、API 前缀及诸多特性已与 v2ray-core 不同 |
+| Windows 7 | Xray 的发行资产里有单独的 `win7` 包；v2rayN 的常见问题页也提到 Xray 的下载文件中包含 win7 的包 |
+| GUI 侧的内核限定功能 | v2rayN Wiki 提到个别界面功能只对某个内核生效，例如证书指纹固定写明仅支持 Xray 内核 |
+
+如果你的配置里用到了 REALITY、XHTTP 这类被 Xray 文档列为原创的特性，应当使用 Xray 内核。它们在 V2Fly 内核中是否可用，请以 V2Fly 文档与发行说明为准，本站没有实测，不下结论。
+
+## 三款客户端分别调用哪个内核
+
+| 客户端 | 上游自述或文档的说法 | 实际意味着 |
+| --- | --- | --- |
+| [v2rayN](/v2rayn/) | 支持 Xray、sing-box 等内核；支持的核心列表里 Xray 与 v2fly 同属“V2ray 系列”；发布包自带 Xray、sing-box、mihomo，其他内核需自行下载放入 `bin` 文件夹 | 开箱可用的是 Xray；要用 V2Fly 内核得自己下载并放好 |
+| [v2rayNG](/v2rayng/) | Android 上的 V2Ray 客户端，支持 Xray core 与 v2fly core；近期发行说明引用的都是 Xray-core 的版本 | 发行节奏跟随 Xray |
+| [v2flyNG](/v2flyng/) | v2fly core 的 Android 客户端 | 只对应 V2Fly 内核 |
+
+发行说明引用了哪个内核版本，可以在 [v2rayN 版本记录](/versions/v2rayn/) 与 [v2rayNG 版本记录](/versions/v2rayng/) 里查到。客户端发行包里内核的确切版本，本站只依据发行说明的引用，没有拆包核对。
+
+## 怎么选
+
+多数人不需要单独做这个选择：选定了客户端，内核也就大致确定了。需要主动考虑内核的是下面几种情形。
+
+| 你的情况 | 建议的出发点 |
+| --- | --- |
+| 用 v2rayN 或 v2rayNG，配置来自分享链接或订阅 | 保持客户端默认附带的内核即可，把精力放在核验安装包与配置上 |
+| 配置里出现 Xray 文档列为原创的协议或传输 | 使用 Xray 内核，并对照 Xray 文档检查字段 |
+| 服务器端运行的是 V2Fly 内核，想让两端保持同一实现 | Android 上考虑 v2flyNG；电脑上为 v2rayN 另行准备 V2Fly 内核 |
+| 自己手写 JSON 配置 | 先定内核，再只看那个内核的文档，不混用两边的示例 |
+| 需要把内核集成进自己的软件 | 先读两份许可证，再比较功能 |
+
+内核的下载入口与文件说明见 [内核下载](/download/core/)，下载后的核对方法见 [安装包校验](/guide/verify-download/)。
+
+本页不给出“哪个更好”的结论。两个项目都在持续发行，哪一个合适取决于你的配置用到了什么、两端运行的是什么。

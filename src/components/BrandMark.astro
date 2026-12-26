@@ -1,0 +1,29 @@
+---
+import { BRAND } from '../lib/brand';
+import { SITE } from '../data/site';
+
+interface Props {
+  size?: number;
+}
+const { size = 36 } = Astro.props;
+---
+
+{
+  BRAND.hasLogo ? (
+    <img
+      class="brand__logo"
+      data-shape={BRAND.shape}
+      src={BRAND.logo}
+      srcset={BRAND.hasLogo2x ? `${BRAND.logo} 1x, ${BRAND.logo2x} 2x` : undefined}
+      width={size}
+      height={size}
+      alt={`${SITE.name} 站点标识`}
+      decoding="async"
+      style={`width:${size}px;height:${size}px`}
+    />
+  ) : (
+    <span class="brand__mark" aria-hidden="true" title="站点 Logo 原图尚未放入 assets/brand/，此处为临时文字标识">
+      指南
+    </span>
+  )
+}

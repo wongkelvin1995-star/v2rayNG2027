@@ -1,0 +1,27 @@
+---
+// 纯装饰背景：蓝色光束、环形网络轨迹、渐变流线。
+// 不依赖 JS；支持 scroll-driven animation 的浏览器会有轻微视差，
+// prefers-reduced-motion 下完全静止；pointer-events:none，不遮挡正文与操作。
+---
+
+<div class="bg-decor" aria-hidden="true">
+  <div class="bg-decor__beam"></div>
+  <svg class="bg-decor__rings" viewBox="0 0 720 720" fill="none" stroke="currentColor">
+    <circle cx="360" cy="360" r="120" stroke-width="1.2"></circle>
+    <circle cx="360" cy="360" r="200" stroke-width="1" stroke-dasharray="4 10"></circle>
+    <circle cx="360" cy="360" r="280" stroke-width="1"></circle>
+    <circle cx="360" cy="360" r="350" stroke-width="0.8" stroke-dasharray="2 14"></circle>
+    <g fill="currentColor" stroke="none">
+      <circle cx="480" cy="360" r="5"></circle>
+      <circle cx="218" cy="218" r="4"></circle>
+      <circle cx="360" cy="640" r="5"></circle>
+      <circle cx="607" cy="113" r="3.5"></circle>
+      <circle cx="112" cy="472" r="3.5"></circle>
+    </g>
+  </svg>
+  <svg class="bg-decor__flow" viewBox="0 0 1440 420" preserveAspectRatio="none" fill="none" stroke="currentColor">
+    <path d="M0 300 C 240 180, 420 380, 720 260 S 1200 120, 1440 240" stroke-width="1.4"></path>
+    <path d="M0 340 C 260 240, 460 400, 760 300 S 1220 180, 1440 290" stroke-width="1"></path>
+    <path d="M0 380 C 300 300, 500 420, 800 340 S 1240 240, 1440 340" stroke-width="0.8" stroke-dasharray="6 10"></path>
+  </svg>
+</div>

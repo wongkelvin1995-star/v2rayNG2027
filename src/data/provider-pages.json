@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "featuredNote": "站长指定的重点推荐及顺序，在综合、v2rayN、v2rayNG 名单中置顶；v2flyNG 名单只在同一协议分组内置前。改这里即可调整。",
+  "featured": ["lingdongyun", "twilight", "breezenet", "dalaoyun", "flyv", "wavenet", "invisible", "laddercloud"],
+  "pages": [
+    {
+      "id": "subscription/providers",
+      "keyword": "机场推荐",
+      "navLabel": "机场推荐",
+      "title": "机场推荐｜可导入 v2rayN、v2rayNG、v2flyNG 的 20 家对比",
+      "h1": "机场推荐：按 v2rayN、v2rayNG、v2flyNG 选",
+      "description": "8 家站长重点推荐加 12 家备选，逐家标明与三款客户端的协议匹配情况，对比入门价格、协议、优惠码、退款与订阅获取方式，并给出适合 v2rayN、v2rayNG、v2flyNG 的选择方法。含推广链接。",
+      "lead": "选机场先看客户端：同一份订阅，在 v2rayN 和 v2rayNG 上能用，换到 v2flyNG 未必能用。这里先列出站长重点推荐的 8 家，再列其余 12 家，并逐家标出协议匹配情况、价格与规则。"
+    },
+    {
+      "id": "subscription/providers/v2rayn",
+      "keyword": "v2rayN 机场推荐",
+      "navLabel": "v2rayN 机场推荐",
+      "title": "v2rayN 机场推荐｜300 GB 以上套餐月付价格对比",
+      "h1": "v2rayN 机场推荐：电脑用户看大流量档",
+      "description": "给 Windows、Mac、Linux 上的 v2rayN 用户：比较 20 家机场不少于 300 GB 的最低月付价，附协议、优惠码与导入订阅的步骤，并说明 Clash 格式订阅在 v2rayN 里的表现。含推广链接。",
+      "lead": "电脑看视频、下载和更新的用量通常比手机大，所以这份名单只比较每家不少于 300 GB 的最便宜一档。站长重点推荐在前，其余按月付原价从低到高排列。"
+    },
+    {
+      "id": "subscription/providers/v2rayng",
+      "keyword": "v2rayNG 机场推荐",
+      "navLabel": "v2rayNG 机场推荐",
+      "title": "v2rayNG 机场推荐｜安卓手机低价入门套餐对比",
+      "h1": "v2rayNG 机场推荐：安卓用户先看入门价",
+      "description": "给安卓上的 v2rayNG 用户：比较 20 家机场最便宜一档的月付价与流量，附协议、试用与退款情况，以及把订阅加进 v2rayNG 前要问客服的问题。含推广链接。",
+      "lead": "手机用量通常不大，更重要的是低成本试出能不能用。这份名单比较每家最便宜的常设月付档：站长重点推荐在前，其余按价格从低到高。"
+    },
+    {
+      "id": "subscription/providers/v2flyng",
+      "keyword": "v2flyNG 机场推荐",
+      "navLabel": "v2flyNG 机场推荐",
+      "title": "v2flyNG 机场推荐｜先看协议是否匹配 V2Fly 内核",
+      "h1": "v2flyNG 机场推荐：协议匹配比价格重要",
+      "description": "v2flyNG 只使用 V2Fly 内核，不是每家机场的节点都适合。本页把 20 家按协议分成三组：全部匹配、部分节点匹配、不建议首选，并说明判断依据。含推广链接。",
+      "lead": "v2flyNG 只有 V2Fly 内核，而 V2Fly 文档已把 VLESS 标为弃用。所以这里先按协议分组，组内再列推荐与价格；选错协议，再便宜也可能连不上。"
+    }
+  ]
+}

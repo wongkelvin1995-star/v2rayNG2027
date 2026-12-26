@@ -1,0 +1,41 @@
+---
+// 首屏概念图：站长提供的原图在 assets/hero/，这里用的是只裁掉四周留白的版本。
+// 图里的文字在手机上会很小，所以下方用真实文字把三个角色再说明一遍（也便于朗读与检索）。
+// 这不是任何软件的界面截图，也不表示实时连接或测速结果。
+import { Picture } from 'astro:assets';
+import heroConcept from '../assets/hero-concept.png';
+
+const roles = [
+  { name: '客户端', href: '/clients/', text: '你看到的界面。电脑用 v2rayN，安卓用 v2rayNG 或 v2flyNG。' },
+  { name: '内核', href: '/download/core/', text: '在后台真正处理网络流量，例如 Xray、V2Fly。' },
+  { name: '服务器配置', href: '/guide/first-connection/', text: '需要你自有或已获授权，软件与本站都不提供。' },
+];
+---
+
+<figure class="hero-art">
+  <Picture
+    src={heroConcept}
+    formats={['avif', 'webp']}
+    widths={[400, 700, 1000, 1400]}
+    sizes="(min-width: 1320px) 670px, (min-width: 960px) 54vw, 92vw"
+    quality={82}
+    loading="eager"
+    fetchpriority="high"
+    decoding="async"
+    class="hero-art__img"
+    alt="概念图：电脑上的 v2rayN 和安卓手机上的 v2rayNG（或 v2flyNG）都连接到中间的 Xray / V2Fly 内核，内核再连接到你自己的服务器配置"
+  />
+  <figcaption>
+    <ul class="hero-roles">
+      {
+        roles.map((r) => (
+          <li>
+            <a href={r.href}>{r.name}</a>
+            <span>{r.text}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="hero-art__note">概念示意图，并非软件界面截图。</p>
+  </figcaption>
+</figure>

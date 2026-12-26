@@ -1,0 +1,5 @@
+# V2Ray 2027 中文指南（独立站点，非上游官方）
+User-agent: *
+Allow: /
+
+Sitemap: https://v2rayng2027.blog/sitemap.xml

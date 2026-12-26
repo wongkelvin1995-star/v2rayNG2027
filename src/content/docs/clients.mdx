@@ -1,0 +1,99 @@
+---
+title: "V2Ray 客户端选择指南｜电脑与安卓客户端对比"
+description: "对比 v2rayN、v2rayNG、v2flyNG 的支持系统、实际内核、使用方式与版本差异，查找对应教程和下载来源。"
+h1: "V2Ray 客户端有哪些？按设备选择适合的软件"
+navLabel: "客户端选择"
+keyword: "V2Ray 客户端"
+section: clients
+priority: P0
+template: hub
+lead: "V2Ray 客户端指的是给 V2Ray 系内核套上图形界面的软件。电脑用 v2rayN，安卓用 v2rayNG；只有明确需要 V2Fly 内核时才考虑 v2flyNG。下面按设备、内核和使用方式把三款软件讲清楚。"
+published: 2026-12-24
+updated: 2026-12-24
+appliesTo: "v2rayN 7.25.6、v2rayNG 2.3.15、v2flyNG 1.10.31（均为 2026-12-24 核验的稳定版）"
+sources: [v2rayn-readme, v2rayn-wiki-files, v2rayn-wiki-cores, v2rayng-readme, v2rayng-gradle, v2flyng-readme, v2flyng-gradle, v2rayn-releases, v2rayng-releases, v2flyng-releases]
+releaseProjects: [v2rayn, v2rayng, v2flyng]
+faq:
+  - q: "V2Ray 客户端和 V2Ray 内核是一回事吗？"
+    a: "不是。内核（V2Ray Core、Xray-core）是没有界面的命令行程序，负责实际的网络转发；客户端是界面，帮你管理配置并启动内核。只下载内核也能用，但需要自己写 JSON 配置，见 [V2Ray Core 下载](/download/core/)。"
+  - q: "有没有一款客户端能同时用在电脑和手机上？"
+    a: "这三款里没有。v2rayN 只有桌面版，v2rayNG 与 v2flyNG 只有安卓版。它们各自独立发版，版本号也互不对应。"
+  - q: "电脑上能装 v2rayNG 吗？"
+    a: "v2rayNG 是安卓应用，没有 Windows 或 macOS 版本。上游 README 提到它可以在安卓模拟器里运行，但日常在电脑上使用应选择 [v2rayN](/v2rayn/)。"
+  - q: "三款客户端要付费吗？"
+    a: "三款都是 GPL-3.0 许可的开源软件，可从上游 GitHub 发行页免费获取。需要注意的是软件本身不包含任何服务器，服务器配置要你自己准备。"
+next:
+  href: /compare/
+  label: "下一步：三款客户端逐项对比"
+---
+
+## 先看结论：按设备选
+
+| 你的设备 | 选这款 | 理由 | 下一步 |
+| --- | --- | --- | --- |
+| Windows 10 及以上的电脑 | [v2rayN](/v2rayn/) | 三款里唯一的桌面客户端，提供 x64、x86、ARM64 包 | [Windows 下载](/download/windows/) |
+| Mac（Intel 或 Apple 芯片） | [v2rayN](/v2rayn/) | 提供 dmg 与 zip，上游标注最低 macOS 13.6 | [macOS 下载](/download/macos/) |
+| Linux 桌面 | [v2rayN](/v2rayn/) | 提供 deb、rpm 与 zip 便携包 | [Linux 下载](/download/linux/) |
+| 安卓手机、平板、电视盒子 | [v2rayNG](/v2rayng/) | 持续更新，APK 带 GPG 签名，有 universal 包 | [安卓下载](/download/android/) |
+| 安卓，且明确需要 V2Fly 内核 | [v2flyNG](/v2flyng/) | 只使用 V2Fly 内核；最低支持 Android 5.0 | [v2flyNG 专题](/v2flyng/) |
+| iPhone、iPad | 三款都不支持 | 上游没有发布 iOS 版本 | [iOS 说明](/guide/ios/) |
+
+<Callout type="note" title="客户端不等于服务">
+
+三款软件都只是工具。装好之后是空的，需要导入你**自有或已获授权**的服务器配置才能工作。本站与上游项目都不提供节点或订阅。
+
+</Callout>
+
+## 三款客户端分别是什么
+
+### v2rayN：桌面端
+
+上游对它的描述是"Windows、Linux、macOS 的图形客户端，支持 Xray、sing-box 等内核"。它的发布包里自带 Xray、sing-box、mihomo 三个内核，其它内核（包括 V2Fly）可以自行下载后放进程序的 `bin` 文件夹（来源：上游 Wiki《发布文件介绍》《支持的核心列表》）。
+
+这意味着在 v2rayN 里，"用哪个内核"是可以选择的，同一份界面背后可能运行着不同的程序。排查问题时要先弄清当前配置实际调用的是哪个内核。
+
+### v2rayNG：安卓端
+
+上游描述为"Android 的 V2Ray 客户端，支持 Xray 内核与 V2Fly 内核"。它是三款里更新最频繁的一个：稳定版 2.3.15 发布于 2026-11-01，之后一个多月里又有 8 个预发布版本。2.3.15 起界面迁移到了 Jetpack Compose，和早期版本的外观差别较大。
+
+### v2flyNG：安卓端，V2Fly 内核
+
+上游描述为"V2Fly 内核的 Android 客户端"，并说明源码直接复制自 v2rayNG，只改了包名和部分资源。它最近一次发行是 1.10.31（2025-12-12），发行说明只有一句"同步 v2rayNG 最新代码"。也就是说它对应的是 v2rayNG 1.10.x 时期的界面与功能，而不是现在的 2.x。
+
+## 按内核选
+
+如果你拿到的配置对内核有要求，内核反过来决定了客户端：
+
+| 配置的要求 | 可用的客户端 | 说明 |
+| --- | --- | --- |
+| 没有特别说明 | v2rayN、v2rayNG | 两者默认使用的内核覆盖面较广 |
+| 明确要求 Xray 内核的特性 | v2rayN、v2rayNG | v2flyNG 只使用 V2Fly 内核，这类配置是否可用需自行核对 |
+| 明确要求 V2Fly 内核 | v2flyNG；v2rayN 另行放入 V2Fly 内核 | v2rayNG 的 README 也写明支持 V2Fly 内核，具体切换方式以所装版本为准 |
+| 需要 sing-box 或 mihomo 内核 | v2rayN | 发布包自带这两个内核 |
+
+内核之间的差别见 [V2Ray 和 Xray 的区别](/compare/v2ray-xray/)，协议与内核的对应关系见 [协议总览](/protocols/)。
+
+## 按使用方式选
+
+- **只想导入一份配置就用**：三款都可以。电脑看 [v2rayN 使用教程](/v2rayn/tutorial/)，安卓看 [v2rayNG 使用教程](/v2rayng/tutorial/)。
+- **要管理多份订阅**：v2rayN 与 v2rayNG 的近期版本都在加强订阅分组功能，分别见 [v2rayN 订阅导入](/v2rayn/subscription/) 和 [v2rayNG 订阅导入](/v2rayng/subscription/)。
+- **想让所有程序都走代理**：电脑上了解 [系统代理](/guide/system-proxy/) 与 [TUN 模式](/guide/tun/) 的区别；安卓上由系统的 [VPN 模式](/guide/android-vpn/) 统一接管。
+- **想自己写配置**：直接用内核，见 [V2Ray Core 下载](/download/core/) 与 [配置原理](/config/)。
+
+## 当前版本一览
+
+<ReleaseSnapshot />
+
+各版本的变更摘要与历史记录在 [版本更新](/versions/)。
+
+## 选好之后
+
+<LinkCards items={[
+  { href: '/download/', title: '下载中心', desc: '按系统与架构找到对应的上游安装包' },
+  { href: '/guide/verify-download/', title: '安装包校验', desc: '下载后先核对签名或 SHA-256' },
+  { href: '/tutorial/', title: '使用教程', desc: '按设备与水平安排的学习路径' },
+  { href: '/compare/', title: '三款客户端对比', desc: '逐项对照表与选型建议' },
+  { href: '/official-links/', title: '上游官方入口', desc: '各项目的仓库、发行页与文档' },
+  { href: '/troubleshooting/', title: '故障排查', desc: '按现象分类的排错入口' },
+  { href: '/subscription/providers/', title: '机场推荐（推广）', desc: '还没有订阅时，按客户端比较协议与价格' },
+]} />

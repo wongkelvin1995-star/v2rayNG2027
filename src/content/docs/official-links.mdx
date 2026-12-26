@@ -1,0 +1,76 @@
+---
+title: "V2Ray 官网与 GitHub 入口｜各上游项目的官方地址"
+description: "V2Ray 没有单一官网。本页列出 V2Fly、Xray、v2rayN、v2rayNG、v2flyNG 五个上游项目的 GitHub 仓库、发行页与官方文档地址，并说明如何识别自称官网的第三方站点。"
+h1: "V2Ray 官网在哪里：上游项目的官方入口汇总"
+navLabel: "上游官方入口"
+keyword: "V2Ray 官网"
+section: download
+priority: P0
+template: doc
+lead: "V2Ray 生态由几个互相独立的开源项目组成，没有哪一个网站是全部项目的官网。每个项目的权威来源是它自己的 GitHub 仓库和官方文档站。本站是第三方指南，不在其中。"
+published: 2026-12-24
+updated: 2026-12-24
+appliesTo: "2026-12-24 核验的仓库地址与文档地址"
+sources: [v2fly-repo, v2fly-docs, v2fly-releases, xray-repo, xray-docs, xray-releases, v2rayn-readme, v2rayn-releases, v2rayn-wiki, v2rayng-readme, v2rayng-releases, v2flyng-readme, v2flyng-releases]
+faq:
+  - q: "v2rayN 的官网是哪个？"
+    a: "上游 README 没有列出独立的官方网站，权威来源是 GitHub 仓库 2dust/v2rayN 及其 Releases 与 Wiki。域名里带有 v2rayn 字样的网站都不是上游项目所有，包括本站在内的第三方站点都只是指南或转载。"
+  - q: "本站是 v2rayNG 的官方网站吗？"
+    a: "不是。本站域名包含 v2rayNG 字样，但与 2dust、V2Fly、Project X 都没有隶属关系，是独立的中文指南。所有下载链接都指向上游的 GitHub 发行页。"
+  - q: "搜索结果里很多站点写着官方下载，可信吗？"
+    a: "无法一概而论，但有一个简单的判断方法：看它的下载按钮最终指向哪里。指向 `github.com/2dust/...` 等上游发行页的，你可以自行校验；指向它自己的服务器或网盘的，你就需要用上游的签名或哈希去核对文件。"
+next:
+  href: /guide/verify-download/
+  label: "下一步：安装包校验"
+---
+
+## 五个上游项目
+
+| 项目 | 是什么 | 仓库 | 发行页 | 文档 |
+| --- | --- | --- | --- | --- |
+| V2Ray Core | 内核，V2Fly 社区维护 | [v2fly/v2ray-core](https://github.com/v2fly/v2ray-core) | [Releases](https://github.com/v2fly/v2ray-core/releases) | [v2fly.org](https://www.v2fly.org/) |
+| Xray-core | 内核，Project X 维护 | [XTLS/Xray-core](https://github.com/XTLS/Xray-core) | [Releases](https://github.com/XTLS/Xray-core/releases) | [xtls.github.io](https://xtls.github.io/) |
+| v2rayN | 桌面图形客户端 | [2dust/v2rayN](https://github.com/2dust/v2rayN) | [Releases](https://github.com/2dust/v2rayN/releases) | [Wiki](https://github.com/2dust/v2rayN/wiki) |
+| v2rayNG | 安卓图形客户端 | [2dust/v2rayNG](https://github.com/2dust/v2rayNG) | [Releases](https://github.com/2dust/v2rayNG/releases) | [Wiki](https://github.com/2dust/v2rayNG/wiki) |
+| v2flyNG | 安卓图形客户端，V2Fly 内核 | [2dust/v2flyNG](https://github.com/2dust/v2flyNG) | [Releases](https://github.com/2dust/v2flyNG/releases) | 无独立文档 |
+
+## 为什么没有"V2Ray 官网"
+
+"V2Ray"这个名字既指最初的内核项目，也被用来泛指整个生态。现在实际在维护和发布软件的是上表里的几个项目，它们由不同的人和社区负责：
+
+- 内核 V2Ray Core 在 V2Fly 组织名下，文档站是 v2fly.org；
+- 内核 Xray-core 在 XTLS 组织名下，文档站是 xtls.github.io；
+- 三款图形客户端都在开发者 2dust 的账号下。它们的 README 只列出了 GitHub 仓库、Wiki 和 Telegram 群组，没有列出独立的官方网站。
+
+所以当你搜索"V2Ray 官网"时，真正要找的通常是其中某一个项目的仓库。概念上的区分见 [V2Ray 是什么](/guide/what-is-v2ray/)。
+
+## 怎么确认自己到了真正的上游
+
+1. **看地址栏。** 仓库地址的形式是 `github.com/组织或用户名/仓库名`。组织名分别是 `v2fly`、`XTLS`、`2dust`，注意拼写相近的仿冒账号。
+2. **看发行页的文件。** 上游发行页上，v2rayN 与 v2rayNG 的每个文件旁边都有 `.sig` 签名文件；两个内核的每个 zip 旁边都有 `.dgst` 文件。
+3. **校验签名。** v2rayN 的 README 公布了 GPG 公钥指纹，下载的文件可以用它验证，方法见 [安装包校验](/guide/verify-download/)。
+4. **不以域名判断。** 域名里带有项目名并不代表它属于该项目。
+
+## 如何对待第三方站点
+
+包括本站在内，所有不在上表里的网站都是第三方。使用第三方站点时：
+
+| 做法 | 原因 |
+| --- | --- |
+| 把它当作说明书，而不是下载源 | 说明可以对照上游文档验证，文件来源却难以验证 |
+| 下载按钮指向上游发行页时可以使用 | 你拿到的就是上游的原始文件 |
+| 下载按钮指向它自己的服务器或网盘时要谨慎 | 文件可能过时，也可能被改动过；至少要与上游的哈希或签名比对 |
+| 对"官方镜像""官方中文版"的说法保持怀疑 | 本站在上游文档中没有看到任何被认可的镜像站或中文官方站 |
+| 留意版本号是否与上游一致 | 第三方页面上的版本号经常落后；本站的版本数据附有核验日期，同样可能落后 |
+
+## 本站与上游的关系
+
+- 本站是独立的中文指南，不隶属于上表中的任何项目，也没有得到它们的授权或背书。
+- 本站不托管任何安装包，下载链接全部由脚本从上游发行元数据生成，指向 GitHub 的原始地址。
+- 本站对上游文档的引用只限于事实并附链接，核验规则见 [资料来源](/sources/)。
+- 软件本身的问题请到上游仓库的 issues 反馈；本站内容的错误请到 [反馈页](/contact/) 告诉我们。
+
+## 接下来
+
+- 想知道该用哪款软件：[客户端选择指南](/clients/)
+- 已经知道要下载什么：[下载中心](/download/)

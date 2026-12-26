@@ -1,0 +1,191 @@
+{
+  "sources": [
+    {
+      "id": "v2rayng-wiki-index",
+      "project": "v2rayNG",
+      "title": "v2rayNG Wiki 首页与页面目录",
+      "url": "https://github.com/2dust/v2rayNG/wiki",
+      "version": "Wiki 当前页",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "引用事实并链接",
+      "supports": "v2rayNG Wiki 目前只有三个页面：Home、Mode、Release files introduction for Android；没有逐版本的界面操作手册。"
+    },
+    {
+      "id": "v2rayng-wiki-mode",
+      "project": "v2rayNG",
+      "title": "v2rayNG Wiki：Mode（VPN Mode 与 Proxy only Mode）",
+      "url": "https://github.com/2dust/v2rayNG/wiki/Mode",
+      "version": "Wiki 当前页（未标注对应的客户端版本）",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "引用事实并链接",
+      "supports": "上游把工作方式分为 VPN Mode 与 Proxy only Mode；Proxy only 模式下由应用自行指向本机的 Socks / HTTP 代理 127.0.0.1:10808，少一层 DNS、处理更少、其它应用可以占用系统 VPN，但需要手动配置，且 v2rayNG 未运行时要撤掉代理设置；没有内置 Tproxy。"
+    },
+    {
+      "id": "v2rayng-release-2-3-15",
+      "project": "v2rayNG",
+      "title": "v2rayNG 2.3.15 发行说明",
+      "url": "https://github.com/2dust/v2rayNG/releases/tag/2.3.15",
+      "version": "2.3.15（稳定版，2026-11-01）",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "公开发行说明；本站自行概括",
+      "supports": "迁移到 Jetpack Compose UI；订阅分组设置中更新订阅可组合四个选项（更新订阅、更新订阅后自动测试、测试后自动删除无效、测试后自动排序）作为后台任务；订阅更新支持 JSON 格式的自定义 HTTP headers；订阅组显示使用情况信息框（流量、到期时间、支持链接）；TCP ping 测试；导入 v2rayn:// 内部分享；改进启动自动连接 VPN 设置；修复迁移 UI 导致的问题；置顶链接 allowInsecure 移除说明帖。"
+    },
+    {
+      "id": "v2rayng-release-2-4-8",
+      "project": "v2rayNG",
+      "title": "v2rayNG 2.4.8 发行说明（预发布）",
+      "url": "https://github.com/2dust/v2rayNG/releases/tag/2.4.8",
+      "version": "2.4.8（Pre-release，2026-12-23）",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "公开发行说明；本站自行概括",
+      "supports": "订阅信息从主界面移除，订阅分组设置中添加流量信息并可更新单个订阅；增加更多订阅更新选项；支持从 JSON 导入自定义出站配置；从剪贴板和二维码中的网络 URL 导入路由规则集；Android TV 主屏幕与设置界面重构；页面标记为 Pre-release。"
+    },
+    {
+      "id": "v2rayng-release-1-10-31",
+      "project": "v2rayNG",
+      "title": "v2rayNG 1.10.31 发行说明（v2flyNG 1.10.31 同步的对象）",
+      "url": "https://github.com/2dust/v2rayNG/releases/tag/1.10.31",
+      "version": "1.10.31",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "公开发行说明；本站自行概括",
+      "supports": "v2flyNG 1.10.31 发行说明所链接的 v2rayNG 版本；该版说明提到订阅设置里增加 User Agent、调整连接信息测试地址，并指出 fdroid 版本需到 1.10.25 的发行页下载；说明中没有出现 Compose。"
+    },
+    {
+      "id": "v2rayng-issues",
+      "project": "v2rayNG",
+      "title": "v2rayNG Issues（v2flyNG 的问题也在此反馈）",
+      "url": "https://github.com/2dust/v2rayNG/issues",
+      "version": "问题追踪页",
+      "checkedAt": "2026-12-24",
+      "status": "reference",
+      "license": "仅链接",
+      "supports": "v2flyNG README 指定的问题反馈位置；本站只引用其存在与用途，未转述任何具体 issue。"
+    },
+    {
+      "id": "android-vpn-guide",
+      "project": "Android",
+      "title": "Android 开发者文档：VPN",
+      "url": "https://developer.android.com/develop/connectivity/vpn",
+      "version": "在线文档",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "引用事实并链接",
+      "supports": "首次启用前系统显示连接请求对话框；状态栏钥匙图标与快捷设置面板提示；设置里的 VPN 页面可断开或移除；VpnService 建立本地 TUN 接口并读写 IP 包；每个用户或工作资料同一时间只有一个活动的 VPN 服务，启动新的会自动停止旧的；Android 7.0 起的始终开启的 VPN 与「屏蔽未使用 VPN 的所有连接」；按应用 VPN 的允许列表 / 禁止列表二选一且需在建立连接前设定；Android 8.0 起服务需转为前台并显示通知。"
+    },
+    {
+      "id": "android-vpnservice-ref",
+      "project": "Android",
+      "title": "Android API 参考：VpnService",
+      "url": "https://developer.android.com/reference/android/net/VpnService",
+      "version": "在线文档",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "引用事实并链接",
+      "supports": "应用首次创建 VPN 连接需要用户操作；同一时间只能有一个 VPN 连接，新建时原有接口被停用；连接期间显示系统管理的通知，系统对话框提供断开按钮；文件描述符关闭后（包括应用崩溃或被系统结束）网络自动恢复。"
+    },
+    {
+      "id": "android-abis",
+      "project": "Android",
+      "title": "Android NDK 文档：Android ABI",
+      "url": "https://developer.android.com/ndk/guides/abis",
+      "version": "在线文档",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "引用事实并链接",
+      "supports": "ABI 的定义；四种受支持的 ABI（armeabi-v7a 为 32 位 ARM，arm64-v8a 为 64 位 ARM，x86，x86_64）；包含全部 ABI 的 fat APK 明显更大；安装时包管理器按主 ABI、再按次 ABI 提取对应的原生库；可用 adb install --abi 指定 ABI 安装。"
+    },
+    {
+      "id": "android-build-abis",
+      "project": "Android",
+      "title": "Android API 参考：Build.SUPPORTED_ABIS",
+      "url": "https://developer.android.com/reference/android/os/Build",
+      "version": "在线文档",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "引用事实并链接",
+      "supports": "设备支持的 ABI 是一个有序列表，排在首位的是优先使用的 ABI；另有单独的 32 位与 64 位 ABI 列表。"
+    },
+    {
+      "id": "android-unknown-apps",
+      "project": "Android",
+      "title": "Android 开发者文档：用户选择启用未知应用和来源",
+      "url": "https://developer.android.com/studio/publish#unknown-sources",
+      "version": "在线文档",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "引用事实并链接",
+      "supports": "Android 8.0（API 26）及以上需在「安装未知应用」系统设置页为某一个来源应用单独开启允许安装，用户随时可以改回；Android 7.1.1（API 25）及以下使用「未知来源」总开关或单次允许。"
+    },
+    {
+      "id": "android-doze",
+      "project": "Android",
+      "title": "Android 开发者文档：针对低电耗模式和应用待机模式进行优化",
+      "url": "https://developer.android.com/training/monitoring-device-state/doze-standby",
+      "version": "在线文档",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "引用事实并链接",
+      "supports": "Android 6.0 起的 Doze 与 App Standby 会在设备长时间闲置时暂停应用的网络访问并推迟后台任务；用户可在系统的电池优化设置里把应用加入豁免名单，被豁免的应用在 Doze 期间可以使用网络。"
+    },
+    {
+      "id": "v2fly-docs-vmess",
+      "project": "V2Ray Core",
+      "title": "V2Fly 文档：VMess 协议",
+      "url": "https://www.v2fly.org/config/protocols/vmess.html",
+      "version": "在线文档（可能对应最新分支）",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "引用事实并链接",
+      "supports": "VMess 依赖系统时间，文档要求系统 UTC 时间误差在 90 秒之内，与时区无关。"
+    },
+    {
+      "id": "v2fly-docs-config-nav",
+      "project": "V2Ray Core",
+      "title": "V2Fly 文档：配置文件格式（含协议与传输方式目录）",
+      "url": "https://www.v2fly.org/config/overview.html",
+      "version": "在线文档（可能对应最新分支）",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "引用事实并链接",
+      "supports": "配置文档导航列出的协议：Blackhole、DNS、Dokodemo-door、Freedom、HTTP、Socks、VMess、Shadowsocks、Trojan、VLESS、Loopback、Hysteria2；传输方式：TCP、mKCP、WebSocket、HTTP/2、QUIC、DomainSocket、gRPC、Hysteria2。导航中没有出现 REALITY、XHTTP、XTLS。另有标注为 WIP 的 v5 配置文档。"
+    },
+    {
+      "id": "v2fly-docs-v5-nav",
+      "project": "V2Ray Core",
+      "title": "V2Fly 文档：v5 配置格式概览（WIP）",
+      "url": "https://www.v2fly.org/v5/config/overview.html",
+      "version": "在线文档，页面自述为草案",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "引用事实并链接",
+      "supports": "v5 配置格式仍是草案、可能随时更改；其导航列出的代理协议与传输流协议比 v4 文档多（如 Shadowsocks2022、HTTPUpgrade、Meek 等），同样没有出现 REALITY、XHTTP、XTLS。"
+    },
+    {
+      "id": "v2fly-docs-vless",
+      "project": "V2Ray Core",
+      "title": "V2Fly 文档：VLESS 协议",
+      "url": "https://www.v2fly.org/config/protocols/vless.html",
+      "version": "在线文档（可能对应最新分支）",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "引用事实并链接",
+      "supports": "V2Fly 文档注明 VLESS 已被弃用并且可能被移除，建议考虑以 Trojan 替代；该页没有出现 flow、REALITY 等字段。"
+    },
+    {
+      "id": "apple-app-privacy",
+      "project": "Apple",
+      "title": "Apple Developer：App Store 上的 App 隐私详情",
+      "url": "https://developer.apple.com/app-store/app-privacy-details/",
+      "version": "在线文档",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "引用事实并链接",
+      "supports": "App Store 产品页上的隐私信息由开发者在 App Store Connect 中自行填报并负责保持准确；页面展示应用可能收集的数据类型、是否与用户身份关联、是否用于跟踪。该页没有说明 Apple 会逐项核实这些填报。"
+    }
+  ]
+}

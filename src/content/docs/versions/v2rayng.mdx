@@ -1,0 +1,72 @@
+---
+title: "v2rayNG 最新版本记录｜2.3.15 稳定版与 2.4 预发布变化"
+description: "v2rayNG 当前稳定版为 2.3.15，2.4.1 至 2.4.8 为预发布。本页记录两个通道的发布日期、变更概括、引用的 Xray 内核版本与近期发行历史，数据来自上游 GitHub Releases。"
+h1: "v2rayNG 版本记录：APK 发行与变更"
+navLabel: "v2rayNG 版本"
+keyword: "v2rayNG 最新版本"
+section: versions
+priority: P1
+template: versions
+lead: "v2rayNG 的稳定版是 2026-11-01 发布的 2.3.15，发行说明把它标为紧急安全更新。之后的 2.4.1 到 2.4.8 都是预发布，最近一个发布于 2026-12-23。"
+published: 2026-12-24
+updated: 2026-12-24
+appliesTo: "v2rayNG 2.3.15、2.4.8（2026-12-24 核验）"
+sources: [v2rayng-releases, v2rayng-wiki-files, v2rayng-gradle, v2rayn-allowinsecure]
+releaseProjects: [v2rayng]
+faq:
+  - q: "我的 v2rayNG 还是 1.x 版本，应该升级吗？"
+    a: "1.x 与当前的 2.3.15 之间隔着界面重写和多次内核更新，2.3.15 的发行说明还标注为紧急安全更新。建议备份配置后升级到稳定版，并预期界面会和以前不一样。"
+  - q: "升级后界面完全变了，是装错了吗？"
+    a: "多半没有。2.3.15 的发行说明写明界面迁移到了 Jetpack Compose，外观和菜单布局随之变化。可以在系统设置的应用信息里核对版本号；上游标准版的包名是 `com.v2ray.ang`。"
+  - q: "能从预发布退回稳定版吗？"
+    a: "安卓通常不允许直接安装比现有版本更低的包。退回一般需要先卸载，而卸载会清除应用数据，所以尝试预发布之前务必先备份配置。"
+next:
+  href: /versions/v2flyng/
+  label: "v2flyNG 版本记录"
+---
+
+## 稳定版
+
+<ReleaseNotes project="v2rayng" />
+
+APK 文件与选包方法见 [v2rayNG 专题](/v2rayng/) 与 [安卓下载](/download/android/)。
+
+## 预发布
+
+<ReleaseNotes project="v2rayng" channel="prerelease" />
+
+<Callout type="warn" title="预发布不等于最新稳定版">
+
+2.4.1 到 2.4.8 在上游都标着 Pre-release，更新很频繁。日常使用请选 2.3.15。
+
+</Callout>
+
+## 应用版本与内核版本
+
+| v2rayNG 版本 | 通道 | 发行说明引用的内核 |
+| --- | --- | --- |
+| 2.3.15 | 稳定版 | Xray-core v26.10.31 |
+| 2.4.8 | 预发布 | Xray-core v26.12.22 |
+
+这两列是不同的东西：前者是应用的版本，后者是它所使用的内核的版本。查协议或传输的支持情况时，要看内核版本对应的文档。
+
+## 2.3.x 带来的主要变化
+
+依据 2.3.15 的发行说明，这一系列与更早版本相比有几处会直接影响使用习惯：
+
+- **界面**：迁移到 Jetpack Compose，并支持动态色彩。旧截图教程中的菜单位置可能已经不同。
+- **订阅**：分组更新时可以组合"更新后自动测试""测试后删除无效""测试后排序"等后台任务；订阅请求可以附加自定义 HTTP 头；订阅组显示用量与到期信息。详见 [v2rayNG 订阅导入](/v2rayng/subscription/)。
+- **测试**：新增有并发上限的 TCP ping 测试。
+- **互通**：可以导入 v2rayN 的内部分享链接。
+
+## 近期发行历史
+
+<ReleaseHistory project="v2rayng" />
+
+表中的稳定版 2.3.15 排在多个预发布之后，是因为它发布得更早。更早的版本见[上游发行页](https://github.com/2dust/v2rayNG/releases)。
+
+## 最低系统要求的说明
+
+master 分支的构建配置（对应 2.4.8）把最低系统设为 API 24，即 Android 7.0，README 的徽章也是 API 24+。2.3.15 的构建配置本站没有单独核验。使用 Android 5 或 6 的设备请参考 [v2flyNG](/v2flyng/) 的说明。
+
+回到 [版本总览](/versions/)。

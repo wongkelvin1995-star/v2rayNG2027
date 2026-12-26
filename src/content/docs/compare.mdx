@@ -1,0 +1,87 @@
+---
+title: "v2rayN、v2rayNG、v2flyNG 的区别｜三款客户端对比与选型"
+description: "v2rayN、v2rayNG、v2flyNG 有什么区别？本页用一张逐项对照表比较三款客户端的平台、内核、版本、安装包、校验方式与文档，并给出按场景的选型建议。"
+h1: "v2rayN、v2rayNG、v2flyNG 有什么区别"
+navLabel: "三款客户端对比"
+keyword: "v2rayN v2rayNG v2flyNG 区别"
+section: compare
+priority: P0
+template: doc
+lead: "三款软件出自同一位开发者，名字相近，但平台和内核不同：v2rayN 是电脑版，v2rayNG 是安卓版，v2flyNG 是只用 V2Fly 内核的安卓版。下面的对照表每一格都能在上游资料里找到依据。"
+published: 2026-12-24
+updated: 2026-12-24
+appliesTo: "v2rayN 7.25.6、v2rayNG 2.3.15、v2flyNG 1.10.31"
+sources: [v2rayn-readme, v2rayn-releases, v2rayn-wiki-files, v2rayn-wiki-cores, v2rayng-readme, v2rayng-releases, v2rayng-wiki-files, v2rayng-gradle, v2flyng-readme, v2flyng-releases, v2flyng-gradle]
+releaseProjects: [v2rayn, v2rayng, v2flyng]
+faq:
+  - q: "名字里的 N 和 NG 是什么意思？"
+    a: "上游文档没有解释这两个后缀的含义，本站不作猜测。能确定的是它们指代的软件：v2rayN 是桌面客户端，v2rayNG 是安卓客户端。"
+  - q: "三款软件的版本号有对应关系吗？"
+    a: "v2rayN 与 v2rayNG 各自独立编号，没有对应关系。v2flyNG 的版本号沿用了它所同步的 v2rayNG 版本：1.10.31 的发行说明写的就是同步 v2rayNG 1.10.31 的代码。"
+  - q: "电脑和手机必须用同一个作者的客户端吗？"
+    a: "不必。客户端之间没有绑定关系，决定能否连接的是配置内容与内核是否支持。不过 v2rayNG 2.3.15 起可以导入 v2rayN 的内部分享链接，同时使用这两款时迁移配置会方便一些。"
+next:
+  href: /compare/v2rayng-v2flyng/
+  label: "继续：v2rayNG 和 v2flyNG 的逐项对比"
+---
+
+## 一句话区分
+
+- **[v2rayN](/v2rayn/)**：电脑上用。Windows、macOS、Linux。
+- **[v2rayNG](/v2rayng/)**：安卓上用。持续更新。
+- **[v2flyNG](/v2flyng/)**：安卓上用，只使用 V2Fly 内核。停留在 2025 年底的版本。
+
+## 逐项对照
+
+| 对比项 | v2rayN | v2rayNG | v2flyNG |
+| --- | --- | --- | --- |
+| 平台 | Windows、macOS、Linux | Android | Android |
+| 上游自述 | Windows、Linux、macOS 的 GUI 客户端 | Android 的 V2Ray 客户端 | V2Fly 内核的 Android 客户端 |
+| 内核 | 自带 Xray、sing-box、mihomo；可另配 V2Fly 等 | Xray 与 V2Fly | V2Fly |
+| 稳定版 | 7.25.6（2026-10-11） | 2.3.15（2026-11-01） | 1.10.31（2025-12-12） |
+| 预发布 | 8.0.6（2026-12-17） | 2.4.8（2026-12-23） | 无 |
+| 安装包形式 | zip、dmg、deb、rpm | APK | APK |
+| 架构 | x64、x86、ARM64 等 | 4 种 ABI 加 universal | 4 种 ABI |
+| 最低系统 | Windows 10、macOS 13.6、Debian 12 等 | Android 7.0 | Android 5.0 |
+| 文件校验 | GPG 签名加 SHA-256 | GPG 签名加 SHA-256 | 仅 SHA-256 |
+| 上游文档 | Wiki 较完整 | Wiki 有发布文件说明 | 无 |
+| 问题反馈 | v2rayN issues | v2rayNG issues | v2rayNG issues |
+| 许可证 | GPL-3.0 | GPL-3.0 | GPL-3.0 |
+
+最低系统一栏的依据：v2rayN 来自上游 Wiki（针对 8.x）；v2rayNG 来自 master 分支的构建配置；v2flyNG 来自 main 分支的构建配置。
+
+## 三个容易混淆的地方
+
+### 平台决定了大部分选择
+
+你在电脑上，只有 v2rayN 可选；你在安卓上，才需要在 v2rayNG 和 v2flyNG 之间选。所以"三选一"其实是"电脑一款、安卓二选一"。
+
+### 内核不是越多越好，而是要对得上
+
+v2rayN 能调用的内核最多，但这只意味着它能运行更多种类的配置。对你来说重要的是：手里的配置需要哪个内核、你选的客户端有没有它。v2flyNG 只有 V2Fly 内核，遇到依赖 Xray 特有功能的配置时，是否可用需要你自行核对。内核之间的差别见 [V2Ray 和 Xray 的区别](/compare/v2ray-xray/)。
+
+### 版本新旧差距很大
+
+v2flyNG 1.10.31 与 v2rayNG 2.3.15 之间隔着一次大的界面重写（迁移到 Jetpack Compose）和将近一年的功能迭代。把 v2rayNG 的新教程套到 v2flyNG 上，多半对不上。
+
+## 按场景选
+
+| 场景 | 建议 | 原因 |
+| --- | --- | --- |
+| Windows、Mac、Linux 电脑 | v2rayN | 唯一的桌面选项 |
+| 安卓手机，没有特别要求 | v2rayNG | 更新活跃，文件带签名 |
+| 安卓 5 或 6 的旧设备 | v2flyNG | v2rayNG 主线要求 Android 7.0 |
+| 需要在电脑和手机之间搬配置 | v2rayN 加 v2rayNG | 2.3.15 起可导入 v2rayN 的内部分享 |
+| 希望客户端只使用 V2Fly 内核 | v2flyNG | 这是它的定位 |
+| 很在意安装包能否验证发布者身份 | v2rayN、v2rayNG | 两者的文件带 GPG 签名 |
+| iPhone、iPad | 都不适用 | 没有 iOS 版本，见 [iOS 说明](/guide/ios/) |
+
+## 继续阅读
+
+<LinkCards items={[
+  { href: '/compare/v2rayng-v2flyng/', title: 'v2rayNG 和 v2flyNG 的区别', desc: '两款安卓客户端的逐项对比' },
+  { href: '/compare/v2ray-xray/', title: 'V2Ray 和 Xray 的区别', desc: '两个内核项目的客观对照' },
+  { href: '/compare/v2ray-clash/', title: 'V2Ray 和 Clash 的区别', desc: '两套生态的配置方式差异' },
+  { href: '/clients/', title: '客户端选择指南', desc: '按设备、内核与使用方式选' },
+  { href: '/download/', title: '下载中心', desc: '选好之后去拿安装包' },
+]} />

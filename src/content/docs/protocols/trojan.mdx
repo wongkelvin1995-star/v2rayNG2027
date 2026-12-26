@@ -1,0 +1,176 @@
+---
+title: "Trojan 协议详解：基于 TLS 的密码认证与证书校验"
+description: "Trojan 协议把加密与服务器身份核实全部交给 TLS，自己只做密码认证。本页依据 trojan-gfw 协议说明、V2Fly 与 Xray 官方文档讲清它的设计思路、证书与域名校验为什么必不可少，以及三种配置写法的字段对应和内核支持情况。"
+h1: "Trojan：完全建立在 TLS 之上的协议"
+navLabel: "Trojan"
+keyword: "Trojan 协议"
+section: protocols
+priority: P1
+template: doc
+lead: "Trojan 的设计很克制：先建立一条真正的 TLS 连接，再在里面用密码证明身份，之后就直接转发数据。它自己不加密任何东西，所以 TLS 配置得对不对、证书有没有被认真校验，直接决定了这个协议还剩下多少安全性。"
+published: 2026-12-24
+updated: 2026-12-24
+appliesTo: "trojan-gfw 协议说明、V2Ray Core v5.x（V2Fly）与 Xray-core v26.x 的在线文档，2026-12-24 查阅"
+tested: false
+testNote: "全部内容来自 trojan-gfw 的协议说明与 V2Fly、Xray 官方文档，没有做任何连接测试。示例是按文档字段写出的结构示意，未在内核上加载。Xray 的 Trojan 入站页面本站未读，表中相应格子已标注。关于 allowInsecure 被上游客户端移除一事，本站只确认了发行说明中的链接与讨论帖标题，未转述帖内细节。各图形客户端界面上的 Trojan 选项未实机核对。"
+sources: [cfg-trojan-protocol, cfg-v2fly-v4-trojan, cfg-v2fly-v5-trojan, cfg-xray-out-trojan, cfg-xray-transport, cfg-xray-tls, cfg-v2fly-v4-transport, cfg-v2fly-v4-vless, cfg-v2rayn-wiki-subscription, v2rayn-allowinsecure, v2rayn-releases, v2rayng-releases, v2rayng-readme, v2flyng-readme]
+faq:
+  - q: "Trojan 的密码会原样发给服务器吗？"
+    a: "按 trojan-gfw 的协议说明，客户端发送的不是密码原文，而是密码的 SHA224 摘要（56 个十六进制字符），并且是在 TLS 连接建立之后才发送。但不要因此放松：这个摘要本身就足以通过认证，一旦 TLS 这一层被冒充，拿到摘要和拿到密码没有区别。"
+  - q: "没有域名和证书，能用 Trojan 吗？"
+    a: "不符合它的设计。V2Fly 文档写明 Trojan 被设计工作在正确配置的加密 TLS 隧道中；Xray 文档只在“对端为私有地址且链路处于受信网络”时才允许不启用传输安全。服务器用自签证书时，文档给出的做法是让客户端固定证书或信任对应的 CA，而不是跳过验证，见 [传输方式](/config/transports/)。"
+  - q: "Trojan 和 HTTPS 是什么关系？"
+    a: "两者都跑在 TLS 连接里，仅此而已，Trojan 不是 HTTP。协议说明里的设计是：通过认证的请求被当作代理请求处理，其余请求交给一个预设的端点（通常是一台普通的 Web 服务器）。在 V2Fly 与 Xray 的配置里，这个机制对应入站的 `fallbacks`。"
+  - q: "V2Fly 文档建议用 Trojan 替代 VLESS，两者可以直接互换吗？"
+    a: "不能直接互换。它们是两个不同的协议，凭据也不同：VLESS 用 UUID，Trojan 用密码。要替换就得把服务器的入站和客户端的出站一起改掉。文档的那句建议是给部署者看的，不是说客户端改一个选项就行。"
+next:
+  href: /protocols/shadowsocks/
+  label: "下一课：Shadowsocks 在 V2Ray 系内核里的位置"
+---
+
+## 设计思路：先有 TLS，后有 Trojan
+
+Trojan 的协议说明由 trojan-gfw 项目发布；V2Fly 与 Xray 的 Trojan 页面都没有自己展开协议细节，而是用链接指向外部的协议说明。trojan-gfw 的这份说明把过程描述得很直白：
+
+1. 客户端先与服务器完成一次**真正的 TLS 握手**。握手不成功，服务器就像任何 HTTPS 服务器那样直接关闭连接。
+2. TLS 建立之后，客户端发出首个数据包，结构是：密码的 SHA224 十六进制摘要、换行、一个类似 SOCKS5 的请求（说明要连到哪里）、换行、随后是载荷。
+3. 服务器核对摘要与请求格式。有效，就连到目标并开始转发；无效，就把这条连接交给一个预设的端点处理。
+4. 说明里明确写着：流量由 TLS 保护，使用有效的证书是使用者自己的责任。
+
+（来源：trojan-gfw《The Trojan Protocol》。）
+
+两个内核的文档用一句话概括了同样的前提。V2Fly：Trojan 被设计工作在正确配置的加密 TLS 隧道中。Xray：Trojan 请配合 TLS 等传输安全使用，只有对端为私有地址且链路处于受信网络时，才允许不启用传输安全。
+
+## 哪些事 Trojan 自己做，哪些交给 TLS
+
+| 需要解决的问题 | Trojan 自己 | TLS |
+| --- | --- | --- |
+| 证明“我是合法用户” | 做：发送密码的摘要 | 不负责 |
+| 证明“对面是我要连的服务器” | 不做 | 做：服务器出示证书，客户端按域名校验 |
+| 不让途中的人看到内容 | 不做 | 做：加密 |
+| 不让途中的人篡改内容 | 不做 | 做：完整性保护 |
+| 说明要访问的目标地址 | 做：类 SOCKS5 的请求 | 不负责 |
+
+五行里有三行完全压在 TLS 上。这就是为什么对 Trojan 来说，“TLS 配得对不对”不是锦上添花，而是协议成立的条件。
+
+## 证书与域名校验为什么不能省
+
+把上表反过来读，就能看出跳过证书校验意味着什么。
+
+客户端校验证书时确认两件事：证书由受信任的机构签发且在有效期内，证书上的域名与要连接的 `serverName` 一致。跳过之后，处在途中的任何一方都可以拿一张自己签的证书冒充服务器。连接看起来仍是 TLS，可实际上：
+
+- 你发出的密码摘要直接交到了冒充者手里，对方可以拿它去通过真正服务器的认证；
+- 随后的全部内容对冒充者是敞开的；
+- Trojan 自己没有任何机制能发现这件事，因为核实服务器身份本来就不是它的职责。
+
+<Callout type="danger" title="不要用“允许不安全连接”来解决证书报错">
+
+证书报错是在提醒你：对面的身份没有得到确认。正确的处理是找出原因，常见的有 `serverName` 与证书域名不符、证书过期、系统时间不准；而不是让客户端不再检查。
+
+两个内核的文档态度一致。V2Fly 文档说明 `allowInsecure` 默认为 `false`，打开后内核不再检查远端证书的有效性。Xray 文档在这个字段下警示：实际场景不应打开，否则可能遭受中间人攻击；并标注该选项已被弃用，改用 `pinnedPeerCertSha256` 指定需要的证书。
+
+</Callout>
+
+图形客户端这边也已经收紧：v2rayN 7.25.6、v2rayNG 2.3.15 与 2.4.8 的发行说明都置顶链接了一篇关于 `allowInsecure` 参数被移除的上游说明，见 [v2rayN Discussions #9460](https://github.com/2dust/v2rayN/discussions/9460)。本站只确认了这篇帖子的存在与标题，移除的范围与替代做法请以原帖为准。
+
+所以一份合格的 Trojan 配置至少需要：
+
+- 服务器有一张与其域名匹配、仍在有效期内的证书；
+- 客户端的 `serverName` 与证书上的域名一致；
+- 客户端所在设备的系统时间准确；
+- 没有任何跳过证书验证的设置。
+
+## 密码这一项
+
+V2Fly 与 Xray 的文档对 `password` 的要求相同：必填，可以是任意字符串。
+
+“任意字符串”说的是格式不设限，不是说可以随便取。密码是这个协议里唯一的用户凭据，请使用足够长的随机字符串，并且不要与其它任何账号共用。它会出现在配置文件、分享链接和订阅内容里，这三样都不应公开。
+
+## 三种文档写法的字段对应
+
+| 项目 | V2Fly v4 文档 | V2Fly v5 文档 | Xray 文档 |
+| --- | --- | --- | --- |
+| 出站里的服务器 | 放在 `servers` 数组里，每项含 `address`、`port`、`password` | 扁平：`address`、`port`、`password` | 扁平：`address`、`port`、`password`，另有可选的 `email`、`level` |
+| 入站里的用户 | `clients` 数组，每项含 `password` | `users`，一组密码 | 本站未读 Xray 的 Trojan 入站页 |
+| 回落 | `fallbacks`；v4.31.0 起具备完整的 VLESS fallbacks 支持 | 完整写法里有 `fallbacks` | 本站未读对应页面 |
+| UDP 包的封装方式 | `packetEncoding`：`None`、`Packet` | `packetEncoding`：`None`、`Packet`、`Stream`（v5.53.0+） | 所读的出站页未列出 |
+| `flow` | 无 | 无 | 所读的出站页未列出 |
+| 不启用传输安全时 | 文档只给出“应在 TLS 隧道中使用”的提示 | 同左 | 明确限制为私有地址且受信网络 |
+
+（来源：V2Fly 文档《Trojan》v4 与 v5 两页；Xray 文档《Trojan 出站》《传输配置》。）
+
+Xray《传输配置》的兼容性表格里，Trojan 一行对载荷保护的备注是“仅有身份认证”，这与上文的分工表是同一个意思。
+
+## 占位出站示例
+
+<Callout type="warn" title="这是结构示意，不能直接用于连接">
+
+地址、端口、密码都是占位值；`password` 的值连同尖括号一起整体替换成你自己的密码。两段示例都没有在内核上加载过，都保留了 TLS 与 `serverName`，没有任何跳过证书验证的设置。请只用于你自有或已获授权的服务器。
+
+</Callout>
+
+V2Fly v4 文档的写法：
+
+```json
+{
+  "tag": "proxy",
+  "protocol": "trojan",
+  "settings": {
+    "servers": [
+      {
+        "address": "example.com",
+        "port": 443,
+        "password": "<REPLACE_WITH_YOUR_PASSWORD>"
+      }
+    ]
+  },
+  "streamSettings": {
+    "security": "tls",
+    "tlsSettings": {
+      "serverName": "example.com"
+    }
+  }
+}
+```
+
+Xray 文档（2026-12-24 查阅）的扁平写法：
+
+```json
+{
+  "tag": "proxy",
+  "protocol": "trojan",
+  "settings": {
+    "address": "example.com",
+    "port": 443,
+    "password": "<REPLACE_WITH_YOUR_PASSWORD>"
+  },
+  "streamSettings": {
+    "security": "tls",
+    "tlsSettings": {
+      "serverName": "example.com"
+    }
+  }
+}
+```
+
+Xray 文档没有说明 `servers` 旧写法是否仍被接受。写完请用 [内核测试命令](/config/json/) 校验；想先确认文件里没有不该出现的证书相关设置，可以用 [本地检查工具](/lab/)。
+
+## 内核与客户端的支持情况
+
+- **内核**：V2Fly 的 v4、v5 文档与 Xray 文档都列有 Trojan 的入站和出站。V2Fly 的 VLESS 页面还把 Trojan 作为建议的替代协议。
+- **v2rayN**：上游的订阅文档把 Trojan 列在可导入的协议里。见 [v2rayN 专题](/v2rayn/)。
+- **v2rayNG**：README 写明支持 Xray core 与 v2fly core，两个内核的文档都列有 Trojan。见 [v2rayNG 专题](/v2rayng/)。
+- **v2flyNG**：面向 v2fly core，V2Fly 文档列有 Trojan。见 [v2flyNG 专题](/v2flyng/)。
+
+界面上的选项名称与位置，本站没有实机核对，以你安装的版本为准。
+
+## 证书报错时怎么排查
+
+| 报错的大意 | 可能的原因 | 应该做什么 |
+| --- | --- | --- |
+| 域名不匹配 | `serverName` 与证书上的域名不一致，或用 IP 连接却没有填 `serverName` | 填写与证书一致的域名 |
+| 证书已过期或尚未生效 | 服务器证书没有续期，或本机时间不准 | 先校准本机时间，再请服务器管理者检查证书 |
+| 签发者不受信任 | 自签证书，或证书链不完整 | 请管理者提供完整证书链；自签场景按文档固定证书 |
+| 握手直接失败 | 端口上跑的不是 TLS，或传输方式两端不一致 | 核对端口与 [传输方式](/config/transports/) |
+
+以上任何一种，都不应该用“不再验证证书”来绕过。更多步骤见 [故障排查](/troubleshooting/)。

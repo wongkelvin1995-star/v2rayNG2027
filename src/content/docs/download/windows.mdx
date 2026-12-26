@@ -1,0 +1,84 @@
+---
+title: "V2Ray Windows 下载｜v2rayN 电脑版安装包怎么选"
+description: "Windows 上使用 V2Ray 的图形客户端是 v2rayN。本页列出稳定版与预发布的全部 Windows 文件，说明 x64、x86、ARM64 以及 WPF、Avalonia、AOT 包的区别与选择方法。"
+h1: "V2Ray Windows 下载：v2rayN 安装包选型"
+navLabel: "Windows 下载"
+keyword: "V2Ray Windows 下载"
+section: download
+priority: P0
+template: download
+lead: "Windows 上的 V2Ray 图形客户端是 v2rayN。它不是安装程序，而是 zip 便携包：选对架构、解压、校验后即可运行。上游标注的最低系统是 Windows 10。"
+published: 2026-12-24
+updated: 2026-12-24
+appliesTo: "v2rayN 7.25.6（稳定版）与 8.0.6（预发布）的 Windows 文件"
+sources: [v2rayn-releases, v2rayn-wiki-files, v2rayn-readme]
+releaseProjects: [v2rayn]
+faq:
+  - q: "Windows 7 或 Windows 8 能用 v2rayN 吗？"
+    a: "上游 Wiki 写明支持的系统版本是 Windows 10 及以上。更旧的系统不在支持范围内，本站也没有测试过。Xray 内核另有文件名带 `win7` 的专用包，但那只是内核，没有图形界面，见 [内核下载](/download/core/)。"
+  - q: "v2rayN 需要安装吗？"
+    a: "Windows 的发行文件都是 zip。上游 Wiki 说明 zip 是便携版：解压到文件夹后直接运行，数据保存在这个文件夹里，可以复制多份互相独立。"
+  - q: "下载后 Windows 提示已保护你的电脑怎么办？"
+    a: "这是 SmartScreen 对不常见程序的提醒。不要直接跳过，先按 [安装包校验](/guide/verify-download/) 用 GPG 签名确认文件确实来自上游，确认无误后再自行决定是否运行。"
+next:
+  href: /v2rayn/tutorial/windows/
+  label: "下一步：v2rayN Windows 教程"
+---
+
+## 先确认 CPU 架构
+
+打开「设置 → 系统 → 系统信息」，看「系统类型」一行：
+
+| 系统类型显示 | 选文件名包含 | 说明 |
+| --- | --- | --- |
+| 64 位操作系统，基于 x64 的处理器 | `windows-64` | 绝大多数台式机和笔记本 |
+| 32 位操作系统 | `windows-86` | 较老的电脑 |
+| 64 位操作系统，基于 ARM 的处理器 | `windows-arm64` | 使用 ARM 芯片的 Windows 设备 |
+
+## WPF、Avalonia、AOT 是什么
+
+同一个架构下有几个不同的包，区别在界面的实现方式（来源：上游 Wiki《发布文件介绍》）：
+
+| 文件名特征 | 界面实现 | 出现在哪些版本 |
+| --- | --- | --- |
+| `v2rayN-windows-64.zip` | WPF | 7.25.6、8.0.6 |
+| `v2rayN-windows-64-desktop.zip` | Avalonia | 7.25.6、8.0.6 |
+| `v2rayN-windows-64-desktop-aot.zip` | Avalonia，AOT 编译 | 仅 8.0.6（预发布） |
+| `v2rayN-windows-64-WebAPI.zip` | 无界面的 WebAPI | 仅 8.0.6（预发布） |
+| `v2rayN-windows-64-WebAPI-update.zip` | WebAPI 的升级包 | 仅 8.0.6（预发布） |
+
+上游没有说哪一个是"推荐"的。WPF 是 Windows 专有的界面框架，Avalonia 是跨平台的界面框架。两种包解压后可以放在不同文件夹里并存，互不影响，拿不准时都试一下即可。
+
+## 稳定版 7.25.6
+
+<AssetFilter projects={['v2rayn']} platform="windows" keys={['channel', 'arch', 'variant']} />
+
+<ReleaseTable project="v2rayn" platform="windows" />
+
+每个文件名下方是 GitHub 发行页给出的 SHA-256；".sig"是对应的 GPG 签名文件。
+
+## 预发布 8.0.6
+
+<Callout type="warn" title="这是预发布版本">
+
+8.0.0 到 8.0.6 在上游都标记为 Pre-release。除非你需要其中的新功能并愿意承担不稳定的风险，否则请使用上面的稳定版。x86 架构在 8.0.6 里没有 AOT 包。
+
+</Callout>
+
+<ReleaseTable project="v2rayn" channel="prerelease" platform="windows" />
+
+## 下载之后
+
+1. **校验**：用同名的 `.sig` 文件和发行页上的公钥做 GPG 校验，或至少比对 SHA-256。步骤见 [安装包校验](/guide/verify-download/)。
+2. **解压到固定位置**：建议放在一个不会被清理、路径里没有特殊字符的文件夹。不要直接在压缩软件的预览窗口里运行。
+3. **运行并完成首次设置**：见 [v2rayN Windows 教程](/v2rayn/tutorial/windows/)。
+
+发布包已经自带 Xray、sing-box、mihomo 内核。其它内核需要另行下载后放入程序的 `bin` 文件夹，上游在 Wiki 里给出了一个[其它内核的打包文件](https://github.com/2dust/v2rayN/wiki/Release-files-introduction)入口。
+
+## 装不上或打不开
+
+- 解压后双击没有反应、提示缺少组件：见 [安装失败排查](/troubleshooting/install-failed/)。
+- 能打开但连不上：见 [v2rayN 连不上](/troubleshooting/v2rayn-no-connection/)。
+- 提示端口被占用：见 [端口占用](/troubleshooting/port-conflict/)。
+
+其它系统的文件在 [下载中心](/download/)；v2rayN 的整体介绍在 [v2rayN 专题](/v2rayn/)。

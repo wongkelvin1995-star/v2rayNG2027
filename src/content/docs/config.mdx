@@ -1,0 +1,123 @@
+---
+title: "V2Ray 配置入门：分享链接、订阅、界面与 JSON 是什么关系"
+description: "V2Ray 配置最终都会落成内核读取的一份 JSON。本页用一张关系表说明分享链接、订阅、客户端界面与 JSON 各自装了多少信息，对照 V2Fly v4、v5 与 Xray 三种写法的分化，并给出各配置专题的阅读顺序。"
+h1: "V2Ray 配置总览：四种入口，最后都是一份 JSON"
+navLabel: "配置总览"
+keyword: "V2Ray 配置"
+section: config
+priority: P0
+template: hub
+lead: "内核不认识“节点”，只认识一份 JSON 配置文件。分享链接、订阅和客户端界面上的各种选项，都是这份 JSON 的不同包装：有的只描述一台服务器，有的替你把整份文件拼出来。看懂谁包含谁，就知道一个问题该去哪一层找。"
+published: 2026-12-24
+updated: 2026-12-24
+appliesTo: "V2Ray Core v5.x（V2Fly）与 Xray-core v26.x 的在线文档，2026-12-24 查阅；字段以你所用内核版本的文档为准"
+tested: false
+testNote: "全文依据 V2Fly 与 Xray 官方文档、v2rayN Wiki 整理，未运行任何内核或客户端。客户端界面如何生成 JSON、生成了哪些字段，本站没有逐版本核对。Xray 文档未说明旧键名（如 network、vnext）是否仍被接受，本页对此不作判断。"
+sources: [cfg-v2fly-v4-overview, cfg-v2fly-v5-overview, cfg-xray-config-index, cfg-v2fly-v4-transport, cfg-v2fly-v5-stream, cfg-xray-transport, cfg-v2fly-v4-vmess, cfg-v2fly-v5-vmess, cfg-xray-out-vmess, cfg-v2fly-test-cmd, cfg-v2rayn-wiki-vmess-link, cfg-v2rayn-wiki-subscription, v2rayn-readme, v2rayn-wiki-cores, v2rayng-readme, v2flyng-readme]
+faq:
+  - q: "分享链接和 JSON 配置可以互相转换吗？"
+    a: "方向不对称。从分享链接到 JSON，是客户端每次连接前都在做的事：把链接里的服务器参数填进出站，再补上本地入站、路由和 DNS。反过来从 JSON 只能还原出“出站”那一部分，本地监听端口、分流规则这些内容不在链接的字段表里，所以别人发来的链接不会带上对方的本地设置。"
+  - q: "为什么同一条分享链接在两个客户端里表现不一样？"
+    a: "因为链接只描述服务器这一端。本地监听在哪个端口、哪些流量走代理、域名交给谁解析、调用哪个内核，都由各客户端自己决定。排查时先确认两边调用的内核是否相同，再对照 [入站与出站](/config/inbounds-outbounds/) 逐层比较。"
+  - q: "V2Fly 的配置文件能直接交给 Xray 运行吗？"
+    a: "不能想当然。两份官方文档的顶层结构有大量同名字段，但细节已经分化：例如查阅时 Xray 文档用 `method` 选择传输方式、代理出站是扁平写法，而 V2Fly v4 文档用 `network` 与 `vnext`。换内核之前，请用目标内核自带的测试命令校验，方法见 [JSON 配置结构](/config/json/)。"
+  - q: "订阅里能直接放一份完整的 JSON 吗？"
+    a: "以 v2rayN 为例，上游 Wiki《订阅功能说明》写明订阅内容是各协议的标准分享链接或 v2rayN 的内部格式，并注明不支持自定义配置。其它客户端是否接受，请以它们各自的上游文档和你安装的版本为准。"
+next:
+  href: /config/json/
+  label: "下一课：JSON 配置的顶层结构与最小示例"
+---
+
+## 内核只读文件，界面是替你写文件的那一层
+
+V2Ray Core 与 Xray-core 都是没有窗口的程序，启动时读取一份配置，然后照着它收发数据。V2Fly 文档在《配置文件格式》里补了一句容易被忽略的话：客户端和服务器使用同一种配置格式，只是实际填写的内容不同（来源：V2Fly 文档《配置文件格式》）。也就是说，并不存在“客户端专用格式”，区别只在于你在入站和出站里写了什么。
+
+v2rayN、v2rayNG、v2flyNG 这些图形客户端自己不处理代理协议，而是调用内核工作（来源：各项目 README）。调用的方式，就是把你导入的服务器条目和界面上的设置合成一份内核能读的配置。至于每个版本具体生成了哪些字段，本站没有逐版本核对，需要时请在你安装的版本里查看它生成的配置文件。
+
+## 四种“配置”各装了多少信息
+
+日常说的“配置”至少指四样东西，它们的信息量差别很大。
+
+| 形态 | 长什么样 | 描述的范围 | 通常由谁产生 | 谁来读 | 它不包含什么 |
+| --- | --- | --- | --- | --- | --- |
+| 分享链接 | 一行文本，例如 `vmess://` 后接一段 Base64 | 一台服务器的连接参数：地址、端口、用户 ID、传输方式、TLS 相关项 | 服务器的管理者，或客户端的导出功能 | 客户端 | 本地监听、路由规则、DNS |
+| 订阅 | 一个网址 | 一批分享链接 | 你自己，或你已获授权使用的服务方 | 客户端按需访问 | 与分享链接相同；它只是分发方式 |
+| 客户端界面 | 表单、开关、列表 | 服务器条目，加上本地端口、路由、DNS 等客户端设置 | 你本人 | 客户端自己 | 内核支持但界面没有提供的字段 |
+| JSON 配置 | 一个文本文件 | 内核运行需要的全部内容 | 客户端自动生成，或手写 | 内核 | 不缺，但也没有任何“默认帮你补”的部分 |
+
+表里“分享链接”一行的依据是 v2rayN 上游文档：VMess 分享链接是 `vmess://` 加上一段 Base64 编码的 JSON，字段包括别名、地址、端口、用户 ID、加密方式、传输协议、伪装类型、路径、TLS、SNI 等（来源：v2rayN Wiki《VMess 分享链接说明》）。这张字段表里没有任何一项用来描述本地入站或路由，所以说链接只描述“服务器这一端”。VLESS 链接的参数，Wiki 页只给了一条指向外部标准提案的链接，本站未读提案正文，这里不展开。
+
+“订阅”一行的依据同样来自上游：订阅地址是一个可以正常访问的地址，内容可以是各协议的标准分享链接，也可以是 v2rayN 的内部格式（来源：v2rayN Wiki《订阅功能说明》）。
+
+把四者连起来看，是一条单向的加工链：
+
+```text
+订阅地址
+   │  客户端访问，取回内容
+   ▼
+若干条分享链接（每条 = 一台服务器的连接参数）
+   │  客户端逐条解析，存成界面里的条目
+   ▼
+你选中的那个条目 + 客户端自己的设置（本地端口、路由、DNS、所用内核）
+   │  客户端合成
+   ▼
+一份完整的 JSON 配置 ──► 内核读取并运行
+```
+
+由这条链可以直接得出三点：
+
+1. 链接导入成功，只说明“服务器参数被读进来了”，能否连通还取决于客户端补上的那一半。
+2. 同一条链接交给调用不同内核的客户端，最后生成的 JSON 不会相同，支持范围也可能不同。
+3. 链上的每一环都带着凭据。订阅地址、分享链接、生成的 JSON 都不应该贴到公开场合。
+
+## 同名不同写法：V2Fly v4、V2Fly v5 与 Xray
+
+两个内核的官方文档在顶层结构上有大量同名字段（`log`、`dns`、`inbounds`、`outbounds` 等），但写法已经明显分化。下面这张表只列本站在 2026-12-24 实际读到的内容，两个项目的来历见 [V2Ray 与 Xray 对照](/compare/v2ray-xray/)。
+
+| 对照项 | V2Fly v4 JSON | V2Fly v5 `jsonv5` | Xray JSON |
+| --- | --- | --- | --- |
+| 文档对自身状态的说明 | 配置文档主体 | 标注为 WIP，页面写明仍是草案、随时可能修改 | 写明与最新版本同步，可能领先于标为 Latest 的发行 |
+| 路由的顶层键 | `routing` | `router` | `routing` |
+| 选择传输方式的键 | `streamSettings` 下的 `network` | `streamSettings` 下的 `transport` | `streamSettings` 下的 `method` |
+| 传输安全的取值 | `none`、`tls` | `none`、`tls`、`utls` | `none`、`tls`、`reality` |
+| VMess 出站里服务器的写法 | `vnext` 数组，内含 `users` | 扁平：`address`、`port`、`uuid` | 扁平：`address`、`port`、`id` |
+| 本家独有的顶层项举例 | `transport`、`reverse`、`browserForwarder` | `services` | `env`、`metrics`、`geodata`、`version` |
+
+（来源：V2Fly 文档《配置文件格式》v4 与 v5 两页、《Transport》《Stream》《VMess》；Xray 文档《配置文件》《传输配置》《VMess 出站》。）
+
+有两点需要特别说明。其一，V2Fly v5 概览页给出的运行命令要显式加上 `-format jsonv5`，内核源码里 `-format` 的默认值是 `auto`（来源：v2ray-core 源码 `main/commands/test.go`），所以 v5 内核并不等于只读 v5 格式。其二，Xray 文档没有说明 `network`、`vnext` 这类旧键名在当前版本是否仍被接受，本站也没有实测，遇到旧写法的配置片段请用内核的测试命令确认。
+
+<Callout type="warn" title="抄配置片段之前先问三件事">
+
+这段配置是写给哪个内核的？是哪一种格式？对应哪个版本的文档？
+
+v2rayN 可以配合 Xray、v2fly 等多种内核（来源：v2rayN Wiki《支持的核心列表》），v2rayNG 的 README 写明支持 Xray core 与 v2fly core，v2flyNG 面向 v2fly core。客户端不同、所选内核不同，同一个字段可能有效，也可能被拒绝。
+
+</Callout>
+
+## 什么时候才需要直接面对 JSON
+
+| 你的情况 | 建议的做法 | 去哪里看 |
+| --- | --- | --- |
+| 只想导入自有配置并连接 | 用客户端界面即可，不必手写文件 | [首次连接](/guide/first-connection/) |
+| 连接失败，想知道客户端到底生成了什么 | 在客户端里查看它生成的配置（入口以你安装的版本为准），按入站、路由、出站三段对照 | [入站与出站](/config/inbounds-outbounds/) |
+| 想弄懂某条分流规则为什么没有生效 | 先看规则顺序与域名解析策略 | [路由规则](/config/routing/) |
+| 在没有图形界面的环境直接运行内核 | 从最小示例起步，每次改动后用内核测试命令校验 | [JSON 配置结构](/config/json/) |
+| 拿到一份别人写的 JSON，不确定能不能用 | 先替换凭据做语法检查，再交给目标内核测试 | [本地检查工具](/lab/) |
+
+本站的 [本地检查工具](/lab/) 在浏览器里解析你粘贴的 JSON，检查语法、顶层结构、本地监听地址、证书验证与重复的 tag。它不上传内容，也不运行配置；它按标准 JSON 解析，所以带注释的文件会报错。语法通过不等于内核接受，最后一步始终是内核自带的测试命令。
+
+## 配置专题怎么读
+
+配置课按“数据经过的顺序”排列：先看文件骨架，再看数据从哪里进、往哪里出、中间怎么分流和解析，最后看出站连接用什么载体。协议本身的字段放在 [协议百科](/protocols/)。
+
+<LinkCards items={[
+  { href: '/config/json/', title: 'JSON 配置结构', desc: '顶层字段、最小本地示例、语法错误与内核测试命令' },
+  { href: '/config/inbounds-outbounds/', title: '入站与出站', desc: '一条连接走过的路，以及监听地址为什么要写回环' },
+  { href: '/config/routing/', title: '路由规则', desc: '匹配要素、域名解析策略、规则顺序' },
+  { href: '/config/dns/', title: 'DNS 配置', desc: '内置 DNS 的角色，以及它如何影响路由' },
+  { href: '/config/transports/', title: '传输方式', desc: '两份官方文档各列了哪些传输，TLS 起什么作用' },
+  { href: '/protocols/', title: '协议百科', desc: 'VMess、VLESS、Trojan、Shadowsocks 的定位与内核支持' },
+]} />
+
+如果你是从客户端过来的，对应的专题在这里：[v2rayN](/v2rayn/)、[v2rayNG](/v2rayng/)、[v2flyNG](/v2flyng/)。

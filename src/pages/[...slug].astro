@@ -1,0 +1,242 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Callout from '../components/Callout.astro';
+import ReleaseTable from '../components/ReleaseTable.astro';
+import AssetFilter from '../components/AssetFilter.astro';
+import ReleaseSnapshot from '../components/ReleaseSnapshot.astro';
+import ReleaseHistory from '../components/ReleaseHistory.astro';
+import LinkCards from '../components/LinkCards.astro';
+import ReleaseNotes from '../components/ReleaseNotes.astro';
+import SourceTable from '../components/SourceTable.astro';
+import ContactChannels from '../components/ContactChannels.astro';
+import ProviderPicks from '../components/ProviderPicks.astro';
+import { SIDEBARS, SIDEBAR_OVERRIDE, SECTION_LABEL, SITE } from '../data/site';
+import { getDocs, effectiveUpdated, urlOf, isoDate, type DocEntry } from '../lib/pages';
+import { getSource } from '../lib/releases';
+import {
+  graph,
+  websiteSchema,
+  publisherSchema,
+  webPageSchema,
+  breadcrumbSchema,
+  articleSchema,
+  faqSchema,
+  softwareSchema,
+  renderInline,
+  type Crumb,
+} from '../lib/schema';
+import { BRAND } from '../lib/brand';
+
+export async function getStaticPaths() {
+  const docs = await getDocs();
+  return docs.map((entry) => ({ params: { slug: entry.id }, props: { entry, all: docs } }));
+}
+
+interface Props {
+  entry: DocEntry;
+  all: DocEntry[];
+}
+
+const { entry, all } = Astro.props;
+const { Content, headings } = await render(entry);
+const d = entry.data;
+const path = urlOf(entry.id);
+const updated = effectiveUpdated(entry);
+const byId = new Map(all.map((e) => [e.id, e]));
+
+// 面包屑：首页 → 栏目 → 父级页面 → 当前页
+const crumbs: Crumb[] = [{ name: '首页', path: '/' }];
+const sec = SECTION_LABEL[d.section];
+if (sec && sec.href !== path) crumbs.push({ name: sec.label, path: sec.href });
+const parts = entry.id.split('/');
+for (let i = 1; i < parts.length; i++) {
+  const parentId = parts.slice(0, i).join('/');
+  const parent = byId.get(parentId);
+  if (parent && !crumbs.some((c) => c.path === urlOf(parentId))) {
+    crumbs.push({ name: parent.data.navLabel, path: urlOf(parentId) });
+  }
+}
+crumbs.push({ name: d.navLabel, path });
+
+// 左侧课程目录
+const sidebarKey = SIDEBAR_OVERRIDE[entry.id] ?? d.section;
+const sidebar = SIDEBARS[sidebarKey];
+const groups = (sidebar?.groups ?? [])
+  .map((g) => ({
+    label: g.label,
+    items: g.items.filter((id) => byId.has(id)).map((id) => ({ id, label: byId.get(id)!.data.navLabel, href: urlOf(id) })),
+  }))
+  .filter((g) => g.items.length > 0);
+
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const sources = d.sources.map((id) => getSource(id)).filter((s) => s !== undefined);
+const isArticle = d.template === 'doc' || d.template === 'trouble';
+const wide = d.template === 'download' || d.template === 'versions';
+
+const nodes: Record<string, unknown>[] = [
+  websiteSchema(),
+  publisherSchema(),
+  webPageSchema({ path, title: d.title, description: d.description, updated, published: d.published }),
+  breadcrumbSchema(crumbs),
+];
+if (isArticle) {
+  nodes.push(
+    articleSchema({
+      path,
+      headline: d.h1,
+      description: d.description,
+      published: d.published,
+      updated,
+      image: BRAND.hasOg ? BRAND.og : undefined,
+    }),
+  );
+}
+if (d.faq.length > 0) nodes.push(faqSchema(d.faq));
+if (d.software) nodes.push(softwareSchema(d.software));
+
+const components = { Callout, ReleaseTable, AssetFilter, ReleaseSnapshot, ReleaseHistory, LinkCards, ReleaseNotes, SourceTable, ContactChannels, ProviderPicks };
+---
+
+<Base
+  title={d.title}
+  description={d.description}
+  path={path}
+  section={d.section}
+  ogType={isArticle ? 'article' : 'website'}
+  jsonLd={graph(nodes)}
+  published={d.published}
+  updated={updated}
+>
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="面包屑">
+      <ol>
+        {
+          crumbs.map((c, i) => (
+            <li>{i === crumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.path}>{c.name}</a>}</li>
+          ))
+        }
+      </ol>
+    </nav>
+
+    <header class="doc-hero">
+      <h1>{d.h1}</h1>
+      <p class="doc-hero__lead">{d.lead}</p>
+      <p class="doc-meta">
+        <span>更新于 <time datetime={isoDate(updated)}>{isoDate(updated)}</time></span>
+        {d.appliesTo && <span>适用范围：{d.appliesTo}</span>}
+        <span>作者：{SITE.author}</span>
+      </p>
+    </header>
+
+    <div class="doc-layout" data-asset-scope>
+      <aside class="doc-side">
+        {
+          groups.length > 0 && (
+            <details class="side-nav" data-side-nav>
+              <summary>{sidebar.title}目录</summary>
+              <nav class="side-nav__body" aria-label={`${sidebar.title}目录`}>
+                <p class="side-nav__title">{sidebar.title}</p>
+                {groups.map((g) => (
+                  <>
+                    <p class="side-nav__group">{g.label}</p>
+                    <ul>
+                      {g.items.map((item) => (
+                        <li>
+                          <a href={item.href} aria-current={item.id === entry.id ? 'page' : undefined}>
+                            {item.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                ))}
+              </nav>
+            </details>
+          )
+        }
+      </aside>
+
+      <article class:list={['prose', { 'prose--wide': wide }]}>
+        <Content components={components} />
+
+        {
+          d.faq.length > 0 && (
+            <section aria-labelledby="page-faq">
+              <h2 id="page-faq">常见问题</h2>
+              <div class="faq">
+                {d.faq.map((f) => (
+                  <details>
+                    <summary>{f.q}</summary>
+                    <div set:html={renderInline(f.a)} />
+                  </details>
+                ))}
+              </div>
+            </section>
+          )
+        }
+
+        <section aria-labelledby="page-sources">
+          <h2 id="page-sources">来源与核验方式</h2>
+          <p class="verify-note">
+            {
+              d.tested ? (
+                <span>本页包含实机测试内容。{d.testNote}</span>
+              ) : (
+                <span>
+                  本页依据上游发行元数据与文档整理，<strong>未做实机安装、连接或测速测试</strong>
+                  ；涉及界面名称与菜单位置时请以你安装的版本为准。{d.testNote}
+                </span>
+              )
+            }
+            <span>
+              发现与上游不一致的地方，请到<a href="/contact/">反馈页</a>告诉我们。核验规则见<a href="/sources/">资料来源</a>。
+            </span>
+          </p>
+          {
+            sources.length > 0 && (
+              <ul class="source-list">
+                {sources.map((s) => (
+                  <li>
+                    <a href={s.url} rel="noopener noreferrer">
+                      {s.title}
+                    </a>
+                    <small>
+                      {s.version} · 核验于 {s.checkedAt} · {s.status === 'verified' ? '已读取核对' : '延伸阅读，正文未依赖其细节'}
+                    </small>
+                  </li>
+                ))}
+              </ul>
+            )
+          }
+        </section>
+
+        {
+          d.next && (
+            <a class="next-link" href={d.next.href}>
+              <span>{d.next.label}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          )
+        }
+      </article>
+
+      <aside class="doc-toc">
+        {
+          toc.length > 1 && (
+            <nav aria-label="本页目录">
+              <p class="doc-toc__title">本页目录</p>
+              <ul>
+                {toc.map((h) => (
+                  <li class={`depth-${h.depth}`}>
+                    <a href={`#${h.slug}`}>{h.text}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )
+        }
+      </aside>
+    </div>
+  </div>
+</Base>

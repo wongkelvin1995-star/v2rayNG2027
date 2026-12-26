@@ -1,0 +1,70 @@
+# 定期读取上游公开的发行元数据。
+# 只读取 tag / 文件名 / 大小 / 摘要等信息，不下载、不执行任何发行文件。
+# 有实质变化时开一个 Pull Request 交给人工审阅（并补写 release-notes.json 的概括），不直接发布。
+name: update-releases
+
+on:
+  schedule:
+    - cron: '17 3 * * *' # 每天一次，UTC 03:17
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: 拉取上游发行元数据
+        id: fetch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        # 退出码 2 表示部分项目读取失败（限速 / 仓库迁移等）：保留旧快照，流程继续
+        run: |
+          set +e
+          node scripts/update-releases.mjs
+          code=$?
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" -ne 0 ] && [ "$code" -ne 2 ]; then exit "$code"; fi
+
+      - name: 检查是否有实质变化
+        id: diff
+        # 只有 dataChangedAt、tag 或资产变化才算实质变化；单纯刷新 verifiedAt / generatedAt 不开 PR
+        run: |
+          if git diff --quiet -- src/data/releases.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          elif git diff -U0 -- src/data/releases.json | grep -E '^[+-] ' | grep -vqE '"(generatedAt|verifiedAt)"'; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 数据测试
+        if: steps.diff.outputs.changed == 'true'
+        run: npm test
+
+      - name: 开 Pull Request
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          branch="release-data/$(date -u +%Y%m%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add src/data/releases.json
+          git commit -m "data: 上游发行元数据更新 $(date -u +%Y-%m-%d)"
+          git push --force origin "$branch"
+          gh pr create --title "上游发行元数据更新 $(date -u +%Y-%m-%d)" \
+            --body "由 update-releases 工作流生成。合并前请：1) 阅读上游发行说明并更新 src/data/release-notes.json；2) 检查受影响的教程是否需要修改；3) 运行 npm run check。读取脚本退出码：${{ steps.fetch.outputs.exit_code }}（2 表示有项目读取失败，已保留旧快照）。" \
+            || echo "PR 已存在"

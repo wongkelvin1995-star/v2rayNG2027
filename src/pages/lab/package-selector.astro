@@ -1,0 +1,331 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getAllPages } from '../../lib/pages';
+import { getProject, getReleases, archLabel, variantLabel, formatSize, formatDate } from '../../lib/releases';
+import { graph, websiteSchema, publisherSchema, webPageSchema, breadcrumbSchema } from '../../lib/schema';
+
+const page = (await getAllPages()).find((p) => p.id === 'lab/package-selector')!;
+const SLUGS = ['v2rayn', 'v2rayng', 'v2flyng'];
+
+const rows = SLUGS.flatMap((slug) => {
+  const p = getProject(slug);
+  const r = getReleases(slug);
+  return [r.stable, r.prerelease]
+    .filter((x) => x !== null)
+    .flatMap((rel) =>
+      rel.assets.map((a) => ({
+        client: slug,
+        clientName: p.name,
+        channel: rel.releaseChannel,
+        tag: rel.tag,
+        date: formatDate(rel.publishedAt),
+        name: a.assetName,
+        platform: a.platform,
+        arch: a.architecture,
+        archText: archLabel(a.architecture),
+        type: a.packageType,
+        variant: a.variant,
+        variantText: variantLabel(a.variant),
+        size: formatSize(a.size),
+        url: a.url,
+        sig: a.signatureUrl ?? '',
+        releaseUrl: rel.releaseUrl,
+      })),
+    );
+});
+const verifiedAt = getReleases('v2rayn').verifiedAt;
+
+const jsonLd = graph([
+  websiteSchema(),
+  publisherSchema(),
+  webPageSchema({ path: page.url, title: page.title, description: page.description, updated: page.updated }),
+  breadcrumbSchema([
+    { name: '首页', path: '/' },
+    { name: '下载', path: '/download/' },
+    { name: '安装包选择器', path: page.url },
+  ]),
+]);
+---
+
+<Base title={page.title} description={page.description} path={page.url} section="download" jsonLd={jsonLd}>
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="面包屑">
+      <ol>
+        <li><a href="/">首页</a></li>
+        <li><a href="/download/">下载</a></li>
+        <li><span aria-current="page">安装包选择器</span></li>
+      </ol>
+    </nav>
+    <header class="doc-hero">
+      <h1>{page.h1}</h1>
+      <p class="doc-hero__lead">
+        手动选择系统、CPU 架构和包类型，从上游发行元数据里找出对应的文件。数据核验于 {verifiedAt}，共收录 {rows.length} 个发行文件。
+      </p>
+    </header>
+
+    <div class="prose prose--wide" style="padding-bottom:64px">
+      <section class="tool" aria-labelledby="sel-title">
+        <h2 id="sel-title">选择你的设备</h2>
+        <p>选择器不会读取你的设备信息，也不会替你做决定：每一项都需要你自己确认。不确定某一项时先看下面的「如何确认」。</p>
+        <form class="form-grid" id="sel-form" hidden>
+          <label>
+            系统
+            <select id="sel-platform">
+              <option value="">请选择</option>
+              <option value="windows">Windows</option>
+              <option value="macos">macOS</option>
+              <option value="linux">Linux</option>
+              <option value="android">Android</option>
+            </select>
+          </label>
+          <label>
+            CPU 架构
+            <select id="sel-arch" disabled>
+              <option value="">先选系统</option>
+            </select>
+          </label>
+          <label>
+            包类型 / 变体
+            <select id="sel-kind" disabled>
+              <option value="">先选架构</option>
+            </select>
+          </label>
+          <label>
+            发行通道
+            <select id="sel-channel">
+              <option value="stable">稳定版（默认）</option>
+              <option value="prerelease">预发布</option>
+            </select>
+          </label>
+        </form>
+        <div class="tool__output" id="sel-output" role="status" aria-live="polite" style="margin-top:14px">
+          <p class="card__meta">选择系统后，这里会列出匹配的文件与匹配理由。</p>
+        </div>
+        <noscript>
+          <p class="callout callout--warn">
+            选择器需要浏览器运行脚本。没有脚本时请直接使用完整的静态列表：
+            <a href="/download/windows/">Windows</a>、<a href="/download/macos/">macOS</a>、<a href="/download/linux/">Linux</a>、<a href="/download/android/">Android</a>。
+          </p>
+        </noscript>
+      </section>
+
+      <section>
+        <h2>如何确认系统与架构</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="如何确认系统与架构">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">系统</th>
+                <th scope="col">怎么看</th>
+                <th scope="col">对应文件名里的关键字</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Windows</th>
+                <td>设置 → 系统 → 系统信息 →「系统类型」</td>
+                <td>64 位 x64 → <code>windows-64</code>；32 位 → <code>windows-86</code>；ARM → <code>windows-arm64</code></td>
+              </tr>
+              <tr>
+                <th scope="row">macOS</th>
+                <td>苹果菜单 → 关于本机 →「芯片」或「处理器」</td>
+                <td>Apple M 系列 → <code>macos-arm64</code>；Intel → <code>macos-64</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Linux</th>
+                <td>终端运行 <code>uname -m</code></td>
+                <td><code>x86_64</code> → <code>linux-64</code>；<code>aarch64</code> → <code>linux-arm64</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Android</th>
+                <td>设置里的处理器信息，或 <code>adb shell getprop ro.product.cpu.abi</code></td>
+                <td><code>arm64-v8a</code>、<code>armeabi-v7a</code>、<code>x86_64</code>、<code>x86</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          找到文件后，请先按<a href="/guide/verify-download/">安装包校验</a>核对签名或 SHA-256，再安装。选不出来或没有匹配时，以上游的
+          <a href="https://github.com/2dust/v2rayN/wiki/Release-files-introduction" rel="noopener noreferrer">v2rayN 发布文件介绍</a>和
+          <a href="https://github.com/2dust/v2rayNG/wiki/Release-files-introduction-for-Android" rel="noopener noreferrer">v2rayNG 发布文件说明</a>为准。
+        </p>
+      </section>
+
+      <section>
+        <h2>完整静态列表</h2>
+        <ul class="link-cards">
+          <li><a href="/download/windows/"><strong>Windows 下载</strong><span>v2rayN 的 WPF 与 Avalonia 包</span></a></li>
+          <li><a href="/download/macos/"><strong>macOS 下载</strong><span>Intel 与 Apple 芯片</span></a></li>
+          <li><a href="/download/linux/"><strong>Linux 下载</strong><span>deb、rpm 与 zip</span></a></li>
+          <li><a href="/download/android/"><strong>Android 下载</strong><span>v2rayNG 与 v2flyNG 的 APK</span></a></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <script type="application/json" id="sel-data" set:html={JSON.stringify(rows)} />
+</Base>
+
+<script>
+  interface Row {
+    client: string;
+    clientName: string;
+    channel: string;
+    tag: string;
+    date: string;
+    name: string;
+    platform: string;
+    arch: string;
+    archText: string;
+    type: string;
+    variant: string;
+    variantText: string;
+    size: string;
+    url: string;
+    sig: string;
+    releaseUrl: string;
+  }
+
+  const rows: Row[] = JSON.parse(document.getElementById('sel-data')?.textContent ?? '[]');
+  const form = document.getElementById('sel-form') as HTMLFormElement | null;
+  const platformSel = document.getElementById('sel-platform') as HTMLSelectElement;
+  const archSel = document.getElementById('sel-arch') as HTMLSelectElement;
+  const kindSel = document.getElementById('sel-kind') as HTMLSelectElement;
+  const channelSel = document.getElementById('sel-channel') as HTMLSelectElement;
+  const output = document.getElementById('sel-output') as HTMLElement;
+
+  const KIND_NOTE: Record<string, string> = {
+    'zip/wpf': 'WPF 界面的便携包，解压即用。',
+    'zip/avalonia': 'Avalonia 界面（文件名带 desktop）的便携包，解压即用。',
+    'zip/avalonia-aot': 'Avalonia 界面的 AOT 编译便携包（仅预发布 8.x 提供）。',
+    'zip/aot': 'AOT 编译的便携包（仅预发布 8.x 提供）。',
+    'zip/webapi': '无界面的 WebAPI 包，面向进阶用户（仅预发布 8.x 提供）。',
+    'zip/webapi-update': 'WebAPI 的升级包，不是完整安装包。',
+    'zip/standard': 'zip 便携包：解压后加执行权限即可运行。',
+    'dmg/standard': 'dmg 安装版。上游说明未经签名，请先做 GPG 校验。',
+    'deb/standard': 'deb 安装包，适用于 Debian / Ubuntu。',
+    'rpm/standard': 'rpm 安装包，适用于 Fedora / Redhat。',
+    'apk/standard': '标准版 APK。',
+    'apk/fdroid': 'F-Droid 变体：上游说明只是包名不同。',
+  };
+
+  function setOptions(sel: HTMLSelectElement, items: { value: string; text: string }[], placeholder: string) {
+    sel.textContent = '';
+    const first = document.createElement('option');
+    first.value = '';
+    first.textContent = placeholder;
+    sel.append(first);
+    for (const item of items) {
+      const o = document.createElement('option');
+      o.value = item.value;
+      o.textContent = item.text;
+      sel.append(o);
+    }
+    sel.disabled = items.length === 0;
+  }
+
+  const uniq = <T,>(list: T[]) => [...new Set(list)];
+
+  function scoped() {
+    return rows.filter((r) => r.channel === channelSel.value && (!platformSel.value || r.platform === platformSel.value));
+  }
+
+  function refreshArch() {
+    const list = scoped();
+    const archs = uniq(list.map((r) => r.arch));
+    setOptions(
+      archSel,
+      archs.map((a) => ({ value: a, text: list.find((r) => r.arch === a)!.archText })),
+      platformSel.value ? '请选择' : '先选系统',
+    );
+    refreshKind();
+  }
+
+  function refreshKind() {
+    const list = scoped().filter((r) => r.arch === archSel.value);
+    const kinds = uniq(list.map((r) => `${r.type}/${r.variant}`));
+    setOptions(
+      kindSel,
+      kinds.map((k) => {
+        const [type, variant] = k.split('/');
+        const sample = list.find((r) => r.type === type && r.variant === variant)!;
+        return { value: k, text: variant === 'standard' ? type : `${type} · ${sample.variantText}` };
+      }),
+      archSel.value ? '全部' : '先选架构',
+    );
+    render();
+  }
+
+  function el<K extends keyof HTMLElementTagNameMap>(tag: K, text?: string, cls?: string) {
+    const node = document.createElement(tag);
+    if (text) node.textContent = text;
+    if (cls) node.className = cls;
+    return node;
+  }
+
+  function render() {
+    output.textContent = '';
+    if (!platformSel.value) {
+      output.append(el('p', '选择系统后，这里会列出匹配的文件与匹配理由。', 'card__meta'));
+      return;
+    }
+    let list = scoped();
+    if (list.length === 0) {
+      output.append(el('p', '这个通道下没有该系统的发行文件。可以切换到稳定版，或到上游发行页核对。', 'result-bad'));
+      return;
+    }
+    if (!archSel.value) {
+      output.append(el('p', `共有 ${list.length} 个文件，请继续选择 CPU 架构。`, 'card__meta'));
+      return;
+    }
+    list = list.filter((r) => r.arch === archSel.value);
+    if (kindSel.value) list = list.filter((r) => `${r.type}/${r.variant}` === kindSel.value);
+    if (list.length === 0) {
+      output.append(el('p', '没有精确匹配的文件。请放宽条件，并按页面下方的上游文档自行核对。', 'result-bad'));
+      return;
+    }
+    output.append(el('p', `匹配到 ${list.length} 个文件。请核对后再下载：`, 'result-ok'));
+    const ul = el('ul');
+    for (const r of list) {
+      const li = el('li');
+      const name = el('code', r.name);
+      const meta = el('span', ` — ${r.clientName} ${r.tag}（${r.channel === 'stable' ? '稳定版' : '预发布'}，${r.date}），${r.size}。`);
+      const why = el('span', `匹配理由：系统 ${platformSel.selectedOptions[0].textContent}、架构 ${r.archText}。${KIND_NOTE[`${r.type}/${r.variant}`] ?? ''} `);
+      const a = el('a', '从 GitHub 下载');
+      a.href = r.url;
+      a.rel = 'noopener noreferrer nofollow';
+      li.append(name, meta, el('br'), why, a);
+      if (r.sig) {
+        const s = el('a', '签名 .sig');
+        s.href = r.sig;
+        s.rel = 'noopener noreferrer nofollow';
+        li.append(document.createTextNode(' · '), s);
+      } else if (r.client === 'v2flyng') {
+        li.append(document.createTextNode(' · 该项目没有签名文件，请比对发行页的 SHA-256'));
+      }
+      const rel = el('a', '发行页');
+      rel.href = r.releaseUrl;
+      rel.rel = 'noopener noreferrer';
+      li.append(document.createTextNode(' · '), rel);
+      ul.append(li);
+    }
+    output.append(ul);
+    if (platformSel.value === 'android' && uniq(list.map((r) => r.client)).length > 1) {
+      const tip = el('p', '', 'card__meta');
+      tip.append('同时出现了 v2rayNG 与 v2flyNG：两者内核不同，怎么选见 ');
+      const link = el('a', '安卓下载页');
+      link.href = '/download/android/';
+      tip.append(link, '。');
+      output.append(tip);
+    }
+  }
+
+  if (form) {
+    form.hidden = false;
+    form.addEventListener('submit', (e) => e.preventDefault());
+    platformSel.addEventListener('change', refreshArch);
+    channelSel.addEventListener('change', refreshArch);
+    archSel.addEventListener('change', refreshKind);
+    kindSel.addEventListener('change', render);
+    refreshArch();
+  }
+</script>

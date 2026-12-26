@@ -1,0 +1,257 @@
+{
+  "sources": [
+    {
+      "id": "v2rayng-strings",
+      "project": "v2rayNG",
+      "title": "v2rayNG 简体中文界面字符串 values-zh-rCN/strings.xml（master）",
+      "url": "https://github.com/2dust/v2rayNG/blob/master/V2rayNG/app/src/main/res/values-zh-rCN/strings.xml",
+      "version": "master，versionName 2.4.8",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "引用事实并链接",
+      "supports": "源码中存在「备份 & 还原」「备份配置」「还原配置」以及本地 / WebDAV 两种备份位置的字符串；「测试 TCP 延迟（TCPing）」「测试真连接延迟」「真连接延迟测试 URL」；订阅分组的「请求头（JSON 格式）」「允许不安全的 HTTP 地址」；「不开启时没有 socks 代理，无法通过代理更新订阅等」；自动更新订阅「不一定总是有效」；不安全连接提示指向上游讨论帖。只能说明字符串存在，不能说明各版本的菜单位置。"
+    },
+    {
+      "id": "v2flyng-strings",
+      "project": "v2flyNG",
+      "title": "v2flyNG 简体中文界面字符串 values-zh-rCN/strings.xml（main）",
+      "url": "https://github.com/2dust/v2flyNG/blob/main/V2flyNG/app/src/main/res/values-zh-rCN/strings.xml",
+      "version": "main，versionName 1.10.31",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "引用事实并链接",
+      "supports": "源码中存在「备份配置」「还原配置」字符串，备份说明写明卸载 App 或清除存储后备份将被清除；「测试当前组配置真连接」「真连接延迟测试网址」；「更新当前组订阅」「请不要使用不安全的 HTTP 协议订阅地址」。只能说明字符串存在，不能说明菜单位置。"
+    },
+    {
+      "id": "v2ray-legacy-repo",
+      "project": "V2Ray Core",
+      "title": "v2ray/v2ray-core 原仓库 README 与仓库元数据",
+      "url": "https://github.com/v2ray/v2ray-core",
+      "version": "master @ 2026-12-24；GitHub 仓库元数据",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "引用事实并链接",
+      "supports": "原仓库 README 首行为「Move To https://github.com/v2fly/v2ray-core」，并把更多信息指向 v2fly.org；GitHub 元数据显示该仓库创建于 2015-09-04。"
+    },
+    {
+      "id": "github-repo-metadata",
+      "project": "V2Ray Core / Xray-core",
+      "title": "GitHub 仓库元数据（v2fly/v2ray-core、XTLS/Xray-core）",
+      "url": "https://api.github.com/repos/v2fly/v2ray-core",
+      "version": "GitHub REST API，2026-12-24 读取；Xray 为同一接口的 XTLS/Xray-core 路径",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "公开仓库元数据",
+      "supports": "v2fly/v2ray-core 仓库创建于 2019-04-15，XTLS/Xray-core 仓库创建于 2020-11-09；两者均未归档、都不是 GitHub 意义上的 fork 仓库。"
+    },
+    {
+      "id": "v2fly-readme",
+      "project": "V2Ray Core",
+      "title": "v2fly/v2ray-core README（master）",
+      "url": "https://github.com/v2fly/v2ray-core/blob/master/README.md",
+      "version": "master @ 2026-12-24",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "MIT（项目）；本站仅引用事实并链接",
+      "supports": "README 标题为 Project V，自述为帮助你构建自己的计算机网络的一组网络工具；文档与新手说明指向 v2fly.org；许可证 MIT。"
+    },
+    {
+      "id": "v2fly-docs-home",
+      "project": "V2Ray Core",
+      "title": "V2Fly 文档首页",
+      "url": "https://www.v2fly.org/",
+      "version": "在线文档（读取的是文档仓库 master 的首页源文件）",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "CC BY-SA 4.0（网站）；本站仅引用事实并链接",
+      "supports": "首页特性：多入口多出口、定制化路由、多协议支持（Socks、HTTP、Shadowsocks、Trojan、Vmess、VLESS 等，每个协议可单独设置传输载体）、多平台支持并有第三方支持移动平台；Core 使用 MIT 协议。"
+    },
+    {
+      "id": "v2fly-docs-workflow",
+      "project": "V2Ray Core",
+      "title": "V2Fly 文档：工作机制",
+      "url": "https://www.v2fly.org/guide/workflow.html",
+      "version": "在线文档（读取的是文档仓库 master 的源文件）",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "引用事实并链接",
+      "supports": "需要一台配置了 V2Ray 的服务器，再在自己的设备上安装并配置客户端；至少需要一个入站协议和一个出站协议；多个出站时由路由指定流量从哪个出站发出，路由必要时会查询 DNS。"
+    },
+    {
+      "id": "v2fly-docs-start",
+      "project": "V2Ray Core",
+      "title": "V2Fly 文档：新手上路",
+      "url": "https://www.v2fly.org/guide/start.html",
+      "version": "在线文档（读取的是文档仓库 master 的源文件）",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "引用事实并链接",
+      "supports": "服务器与客户端各自需要一份配置；客户端示例在 127.0.0.1 上开本地 SOCKS 入站；5.x 起用 v2ray run -c 运行。"
+    },
+    {
+      "id": "v2fly-docs-install",
+      "project": "V2Ray Core",
+      "title": "V2Fly 文档：下载安装",
+      "url": "https://www.v2fly.org/guide/install.html",
+      "version": "在线文档",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "引用事实并链接",
+      "supports": "预编译 ZIP 在 GitHub Releases；ZIP 的 SHA1 / SHA256 摘要在每个安装包对应的 .dgst 文件中；页面给出 v2ray verify 命令与可复现构建作为验证方式；平台支持列表。"
+    },
+    {
+      "id": "v2fly-docs-config",
+      "project": "V2Ray Core",
+      "title": "V2Fly 文档：配置文件格式（V4 与 V5）",
+      "url": "https://www.v2fly.org/config/overview.html",
+      "version": "在线文档；V5 格式页为 https://www.v2fly.org/v5/config/overview.html",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "引用事实并链接",
+      "supports": "客户端和服务器通用一种配置形式；顶层项含 log、api、dns、routing、policy、inbounds、outbounds、transport、stats、reverse、fakedns、browserForwarder、observatory；出站列表第一个元素是主出站；日志级别说明。V5 页面说明：V5 引入新的配置格式，目前仍处于草案阶段，用 -format jsonv5 指定。"
+    },
+    {
+      "id": "v2fly-docs-dns",
+      "project": "V2Ray Core",
+      "title": "V2Fly 文档：DNS 服务器",
+      "url": "https://www.v2fly.org/config/dns.html",
+      "version": "在线文档",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "引用事实并链接",
+      "supports": "内置 DNS 用于对目标域名解析并为 IP 路由规则匹配提供依据；只支持基本的 A / AAAA 查询；使用 localhost 时本机的 DNS 请求不受 V2Ray 控制；支持的服务器写法类型。"
+    },
+    {
+      "id": "v2fly-docs-faq",
+      "project": "V2Ray Core",
+      "title": "V2Fly 文档：常见问题",
+      "url": "https://www.v2fly.org/guide/faq.html",
+      "version": "在线文档（读取的是文档仓库 master 的源文件）",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "引用事实并链接",
+      "supports": "VMess Invalid User 的可能原因包含客户端与服务器时间误差超过 90 秒；浏览器提示证书无效时文档给出的原因是 DNS 缓存可能被污染；Socks 与 HTTP 代理类型配错时的报错。"
+    },
+    {
+      "id": "v2fly-guide",
+      "project": "V2Ray Core",
+      "title": "新 V2Ray 白话文指南（guide.v2fly.org）首页",
+      "url": "https://guide.v2fly.org/",
+      "version": "在线文档",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "引用事实并链接",
+      "supports": "V2Ray 是 Project V 下的一个工具，从时间上先有 V2Ray 才有 Project V；V2Ray 本身只是一个内核，图形客户端大多是调用内核再套一层界面；V2Ray 定位为一个平台；原始指南交由 V2Fly 社区继续维护。"
+    },
+    {
+      "id": "xray-readme",
+      "project": "Xray-core",
+      "title": "XTLS/Xray-core README（main）",
+      "url": "https://github.com/XTLS/Xray-core/blob/main/README.md",
+      "version": "main @ 2026-12-24",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "MPL-2.0（项目）；本站仅引用事实并链接",
+      "supports": "Project X 源自 XTLS 协议；许可证 MPL 2.0；Credits 写明 Xray-core v1.0.0 fork 自 v2fly-core 的某次提交；GUI 客户端列表中列有 v2rayN 与 v2rayNG。"
+    },
+    {
+      "id": "xray-docs-home",
+      "project": "Xray-core",
+      "title": "Project X 文档首页",
+      "url": "https://xtls.github.io/",
+      "version": "在线文档",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "引用事实并链接",
+      "supports": "首页原文：Xray-core 最初源自 v2ray-core，但已经长期独立演进，不应再视为与 v2ray-core 完全兼容的替代品；部分配置结构和使用习惯接近，但环境变量、API 前缀及诸多特性已经不同；首页列出的原创协议为 VLESS、XTLS、XUDP、XHTTP、REALITY。"
+    },
+    {
+      "id": "xray-docs-config",
+      "project": "Xray-core",
+      "title": "Project X 文档：配置文件概述",
+      "url": "https://xtls.github.io/config/",
+      "version": "在线文档（页面自述只对应最新发布版本，含预发布）",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "引用事实并链接",
+      "supports": "Xray 配置文件为 json 格式，客户端和服务端格式没有区别；顶层项含 env、log、api、dns、routing、policy、inbounds、outbounds、stats、fakedns、metrics、observatory、burstObservatory、geodata、version；页面提醒文档只对应最新发布版本、不要直接套用 V2Ray 或旧版 Xray 的配置。"
+    },
+    {
+      "id": "xray-docs-dns",
+      "project": "Xray-core",
+      "title": "Project X 文档：内置 DNS 服务器",
+      "url": "https://xtls.github.io/config/dns.html",
+      "version": "在线文档",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "引用事实并链接",
+      "supports": "内置 DNS 的用途：路由阶段把域名解析为 IP 以匹配规则、出站阶段解析目标域名、TUN 或透明代理场景处理 DNS 流量；只支持基本的 A / AAAA 查询；localhost 表示使用本机预设的 DNS 配置，本机 DNS 请求不受 Xray 控制。"
+    },
+    {
+      "id": "mihomo-readme",
+      "project": "mihomo",
+      "title": "MetaCubeX/mihomo README（Meta 分支）",
+      "url": "https://github.com/MetaCubeX/mihomo/blob/Meta/README.md",
+      "version": "Meta 分支 @ 2026-12-24",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "GPL-3.0（项目）；本站仅引用事实并链接",
+      "supports": "README 特性：本地 HTTP/HTTPS/SOCKS 服务、多种协议、内置 DNS、基于域名 / GEOIP / IPCIDR / 进程的规则、可自动回退 / 负载均衡 / 按延迟自动选择的代理组、远程 providers；示例配置文件为 docs/config.yaml；Credits 列有 Dreamacro/clash、v2ray/v2ray-core 等；GPL-3.0，且与 MetaCubeX 无关的下游项目名称不得包含 mihomo。"
+    },
+    {
+      "id": "mihomo-docs",
+      "project": "mihomo",
+      "title": "mihomo 文档（虚空终端 Docs）配置章节",
+      "url": "https://wiki.metacubex.one/config/",
+      "version": "在线文档",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "引用事实并链接",
+      "supports": "文档的配置章节包含代理组（策略组）、代理集合 proxy-providers、路由规则、规则集合等条目，示例为 YAML 文件；规则类型中有 DOMAIN-SUFFIX、GEOIP、MATCH，代理组类型中有 select、url-test。本站只确认了这些章节与术语存在，未逐字段转述。"
+    },
+    {
+      "id": "gnupg-manual",
+      "project": "GnuPG",
+      "title": "GnuPG 手册：Operational GPG Commands",
+      "url": "https://www.gnupg.org/documentation/manuals/gnupg/Operational-GPG-Commands.html",
+      "version": "在线手册",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "引用事实并链接",
+      "supports": "--verify 校验分离签名时第一个参数是签名文件、其后是被签名的数据文件；--import 把公钥加入钥匙环；--show-keys 读取给定的密钥文件并按 --list-keys 的格式显示而不依赖本地钥匙环；--fingerprint 列出指纹。"
+    },
+    {
+      "id": "ms-get-filehash",
+      "project": "Microsoft",
+      "title": "Microsoft Learn：Get-FileHash",
+      "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash",
+      "version": "在线文档",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "引用事实并链接",
+      "supports": "Get-FileHash 默认算法为 SHA256，输出包含 Algorithm、Hash、Path；可用 -Algorithm 指定算法；MD5 与 SHA1 不再被认为安全。"
+    },
+    {
+      "id": "ms-resolve-dnsname",
+      "project": "Microsoft",
+      "title": "Microsoft Learn：Resolve-DnsName",
+      "url": "https://learn.microsoft.com/en-us/powershell/module/dnsclient/resolve-dnsname",
+      "version": "在线文档",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "引用事实并链接",
+      "supports": "Resolve-DnsName 对指定名称执行 DNS 查询，功能与 nslookup 类似；-Server 指定要查询的 DNS 服务器，不指定时查询网卡的 DNS 服务器；-Type 指定记录类型；-DnsOnly 只使用 DNS 协议。"
+    },
+    {
+      "id": "android-app-signing",
+      "project": "Android",
+      "title": "Android Developers：Sign your app",
+      "url": "https://developer.android.com/studio/publish/app-signing",
+      "version": "在线文档",
+      "checkedAt": "2026-12-24",
+      "status": "verified",
+      "license": "引用事实并链接",
+      "supports": "系统安装应用更新时会比较新旧版本的签名证书，证书一致才允许更新；用不同证书签名的版本必须使用不同的包名，会作为一个全新的应用安装。"
+    }
+  ]
+}

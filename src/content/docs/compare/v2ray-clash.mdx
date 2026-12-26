@@ -1,0 +1,143 @@
+---
+title: "V2Ray 和 Clash 区别：配置模型、订阅格式与选择建议"
+description: "V2Ray 系内核用 JSON 描述入站、出站与路由，Clash 系内核用 YAML 描述代理、代理组与规则，两边的订阅格式也不相同，不能直接混用。本页对照两种生态的配置思路，并说明 v2rayN 如何配合 mihomo 内核。"
+h1: "V2Ray 与 Clash：两种生态的配置思路有什么不同"
+navLabel: "V2Ray 与 Clash"
+keyword: "V2Ray 和 Clash 区别"
+section: compare
+priority: P1
+template: doc
+lead: "两者的差别主要不在“支持哪些协议”，而在“怎么描述一份配置”。V2Ray 系围绕入站、出站、路由三样东西组织 JSON；Clash 系围绕代理节点、代理组、规则三样东西组织 YAML。订阅内容的格式也因此不同，拿错格式是导入失败的常见原因。"
+published: 2026-12-24
+updated: 2026-12-24
+appliesTo: "V2Ray Core v5.x / Xray-core v26.x 的配置模型；mihomo（Meta 分支 README 与文档站，2026-12-24 读取）；v2rayN Wiki 当前页"
+tested: false
+testNote: "依据 V2Fly 文档、Xray 文档、mihomo README 与文档站、v2rayN Wiki 整理，未运行任何内核做对比。原 Clash 项目仓库在核验当日无法访问，本页没有据此写任何历史结论。"
+sources: [v2fly-docs-workflow, v2fly-docs-config, xray-docs-config, mihomo-readme, mihomo-docs, v2rayn-wiki-cores, v2rayn-wiki-files, v2rayn-wiki-ui, v2rayn-wiki-subscription, v2fly-repo, xray-repo]
+faq:
+  - q: "Clash 格式的订阅能直接导入 v2rayNG 或 v2rayN 吗？"
+    a: "不要这样假设。V2Ray 系客户端期待的订阅内容是一组分享链接。按 v2rayN 的上游文档，它识别到 Clash 配置时会把整份内容当作一条“自定义配置”，而不是拆成一个个节点；v2rayNG 是否识别，本站没有核实。稳妥的做法是向你的服务方索取对应客户端的订阅格式。"
+  - q: "v2rayN 可以运行 Clash 的配置吗？"
+    a: "可以配合 mihomo 内核运行。v2rayN 的支持核心列表把 mihomo 归在“Clash 系列”，发布包里也自带了它。此时 v2rayN 更像一个启动器：分流规则由那份 YAML 自己决定，v2rayN 界面里的路由设置不参与其中。"
+  - q: "mihomo 和 Clash 是什么关系？"
+    a: "本站能核实的只有两点：mihomo 的 README 在致谢名单里列有 Dreamacro/clash，v2rayN 的 Wiki 把 mihomo 归入“Clash 系列”。README 里列出的那个原仓库地址在本站核验当日无法访问，更多的历史细节请以各项目仓库的现状为准。"
+next:
+  href: /compare/v2rayng-v2flyng/
+  label: "接着看：v2rayNG 与 v2flyNG 怎么选"
+---
+
+## 先界定两个词
+
+- **V2Ray 系**：指 V2Ray Core 与 Xray-core 这两个内核，以及主要调用它们的客户端。两个内核彼此的差别见 [V2Ray 与 Xray 对照](/compare/v2ray-xray/)。
+- **Clash 系**：本页以 mihomo 内核为代表。v2rayN 的上游文档在“支持的核心列表”里把 mihomo 单独归为“Clash 系列”（来源：v2rayN Wiki《支持的核心列表》）。
+
+原 Clash 项目与 mihomo 之间的沿革，本站没有读到足以写成确定句的上游说明，只在页首的常见问题里列出了能核实的两点。其余请以各项目仓库现状为准。
+
+## 两种配置思路
+
+### V2Ray 系：入站、出站、路由
+
+V2Fly 文档对内核工作方式的描述是：至少配置一个入站和一个出站才能工作；入站负责与本机的应用通信，出站负责把数据发给服务器；有多个出站时，用路由指定某一类流量由哪个出站发出（来源：V2Fly 文档《工作机制》）。配置文件是 JSON，出站列表里的首个元素是主出站，路由没有匹配到时流量从它发出（来源：V2Fly 文档《配置文件格式》）。
+
+在这个模型里，“一个服务器”就是一个出站对象。想在几个服务器之间自动切换，需要内核自己的均衡或观测组件，或者依靠图形客户端提供的策略组功能。
+
+一段只用来示意结构的片段：
+
+```json
+{
+  "inbounds": [
+    { "listen": "127.0.0.1", "port": 10808, "protocol": "socks" }
+  ],
+  "outbounds": [
+    { "tag": "proxy", "protocol": "vless" },
+    { "tag": "direct", "protocol": "freedom" }
+  ],
+  "routing": {
+    "rules": [
+      { "type": "field", "ip": ["geoip:private"], "outboundTag": "direct" }
+    ]
+  }
+}
+```
+
+这段片段省略了出站的服务器参数，不能直接运行，端口号也只是示例。完整字段见 [配置文件结构](/config/json/) 与 [路由规则](/config/routing/)。
+
+### Clash 系：代理、代理组、规则
+
+mihomo 的 README 这样概括自己的能力：按域名、GEOIP、IP 段或进程制定规则，把数据转发到不同节点；代理组支持自动回退、负载均衡，或按延迟自动选择节点；还可以通过远程 providers 获取节点列表，不必把节点写死在配置里（来源：MetaCubeX/mihomo README）。它的示例配置是一份 YAML 文件，文档站的配置章节对应地分成代理组、代理集合、路由规则、规则集合等部分（来源：mihomo 文档）。
+
+在这个模型里，“选哪个节点”是配置的一等公民：规则不直接指向某个服务器，而是指向一个代理组，再由代理组按策略选出实际使用的节点。
+
+一段同样只用来示意结构的片段：
+
+```yaml
+proxies:
+  - name: "node-a"
+    type: vless
+    server: example.com
+    port: 443
+
+proxy-groups:
+  - name: "auto"
+    type: url-test
+    proxies: ["node-a"]
+
+rules:
+  - DOMAIN-SUFFIX,example.org,DIRECT
+  - MATCH,auto
+```
+
+这段片段省略了节点的认证与传输参数，也省略了 `url-test` 代理组需要的测试地址与间隔，不能直接运行。字段名与取值请以 [mihomo 文档](https://wiki.metacubex.one/config/) 为准，本站只核对了示例里出现的规则类型与代理组类型确实存在。
+
+## 对照表
+
+| 对照项 | V2Ray 系（V2Ray Core、Xray-core） | Clash 系（以 mihomo 为例） |
+| --- | --- | --- |
+| 配置语言 | JSON | YAML |
+| 核心概念 | 入站、出站、路由 | 代理节点、代理组、规则 |
+| 一个服务器在配置里是什么 | 一个出站对象 | `proxies` 列表里的一项 |
+| 多服务器之间的选择 | 路由指向出站标签；自动选择靠内核的观测组件或图形客户端的策略组 | 代理组内置自动回退、负载均衡、按延迟选择 |
+| 常见的订阅内容 | 一组分享链接 | 一份 YAML，或其中引用的远程节点列表 |
+| 远程控制接口 | 内核提供 API，一般由图形客户端代为使用 | README 提到 RESTful API 控制器与配套的网页面板 |
+| 许可证 | V2Ray Core 为 MIT，Xray-core 为 MPL-2.0 | mihomo 为 GPL-3.0 |
+| 文档 | v2fly.org、xtls.github.io | wiki.metacubex.one |
+
+这张表比较的是配置的组织方式，不是功能强弱。同一个需求在两边通常都能实现，只是写法不同。
+
+## 订阅格式为什么不能混用
+
+订阅是一个网址，但网址返回的内容有不同的格式。
+
+- v2rayN 的上游文档写明，它支持的订阅格式是各协议的标准分享链接，或 v2rayN 自己的内部格式（来源：v2rayN Wiki《订阅功能说明》）。
+- Clash 系客户端期待的是一份 YAML 配置，里面有节点、代理组和规则。
+
+把 YAML 订阅交给期待分享链接的客户端，结果通常是导入零条，或者被当成别的东西。v2rayN 的导入逻辑印证了这一点：它会按顺序尝试把内容识别为订阅地址、标准分享链接等类型，到靠后的步骤才检查是不是 Clash 的配置，若是，则按“新增自定义配置”处理（来源：v2rayN Wiki《重要界面功能介绍》）。也就是说，整份 YAML 会变成列表里的一个条目，而不是若干个可单独选择的节点。
+
+<Callout type="warn" title="谨慎对待“订阅转换”">
+
+v2rayN 的订阅分组里有一个订阅转换的选项，上游文档的说明是：设置后，更新订阅时会调用订阅转换服务取得转换后的内容再解析（来源：v2rayN Wiki《重要界面功能介绍》）。请注意这意味着你的订阅地址会被交给那个转换服务，而订阅地址本身就是凭据。除非转换服务由你自己部署，否则不建议使用；更不要把订阅地址粘贴到搜索来的在线转换网页里。优先向服务方索取所需格式。
+
+</Callout>
+
+订阅导入后数量不对、更新失败的排查，见 [订阅更新失败](/troubleshooting/subscription-update/)。
+
+## v2rayN 配合 mihomo 时的几个事实
+
+- 发布包里自带部分内核，其中包括 mihomo（来源：v2rayN Wiki《发布文件介绍》，该页标注针对 v8.x）。
+- 以自定义配置运行时，v2rayN 无法得知配置里的本地监听端口，设置的系统代理端口可能与配置里的值不一致；上游文档的原话是，这时 v2rayN 相当于一个服务管理和启动器（来源：v2rayN Wiki《重要界面功能介绍》）。
+- 同一份文档还提到，自定义配置里的 Socks 端口一项，mihomo 内核不需要填写，因为它的配置文件里已经有分流规则。
+
+所以，在 v2rayN 里用 mihomo 跑 YAML 配置时，分流、选节点都由那份 YAML 说了算。v2rayN 界面上的路由规则、策略组对它不起作用，排错也要去看 mihomo 的日志和文档，而不是按 V2Ray 的思路查。
+
+## 按使用习惯选择
+
+| 你的情况 | 更顺手的方向 | 理由 |
+| --- | --- | --- |
+| 手里是分享链接，或服务方给的是 V2Ray 格式订阅 | V2Ray 系客户端 | 格式直接对得上，无需转换 |
+| 手里是一份 YAML 配置或 Clash 格式订阅 | Clash 系客户端，或用 v2rayN 调用 mihomo | 避免格式转换带来的凭据外泄与字段丢失 |
+| 想在界面上逐条管理服务器、逐项改参数 | V2Ray 系图形客户端 | 一条配置对应界面里的一行 |
+| 想把“选节点的策略”和“分流规则”写进同一份文件，随文件迁移 | Clash 系 | 代理组与规则都在 YAML 里 |
+| 需要手写并长期维护配置 | 你更熟悉哪种语法就选哪种 | 两种模型都够用，维护成本主要取决于熟练程度 |
+| Android 上只想用本站覆盖的客户端 | [v2rayNG](/v2rayng/) 或 [v2flyNG](/v2flyng/) | 本站不提供 Clash 系 Android 客户端的教程 |
+
+本站的教程以 V2Ray 系的三款客户端为主，总览见 [V2Ray 客户端](/clients/)。选择哪种生态没有唯一正确的答案，先看你手里的配置是什么格式，再看你更愿意维护哪一种写法。

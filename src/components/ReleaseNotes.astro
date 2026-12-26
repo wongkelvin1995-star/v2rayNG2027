@@ -1,0 +1,67 @@
+---
+import { getProject, getReleases, getNote, formatDate } from '../lib/releases';
+
+interface Props {
+  project: string;
+  channel?: 'stable' | 'prerelease';
+}
+const { project, channel = 'stable' } = Astro.props;
+const p = getProject(project);
+const data = getReleases(project);
+const rel = channel === 'stable' ? data.stable : data.prerelease;
+const note = rel ? getNote(project, rel.tag) : undefined;
+---
+
+{
+  !rel ? (
+    <p>
+      {p.name} 目前没有{channel === 'stable' ? '可验证的稳定版数据' : '比稳定版更新的预发布版本'}。请查看
+      <a href={p.releasesUrl} rel="noopener noreferrer">
+        上游发行页
+      </a>
+      。
+    </p>
+  ) : (
+    <aside class="card" aria-label="发行说明概括">
+      <p class="release-meta" style="margin-top:0">
+        <strong>
+          {p.name} {rel.tag}
+        </strong>
+        <span class={`chip ${channel === 'stable' ? 'chip--stable' : 'chip--pre'}`}>{channel === 'stable' ? '稳定版' : '预发布'}</span>
+        <span>上游发布于 {formatDate(rel.publishedAt)}</span>
+        <span>本站核验于 {data.verifiedAt}</span>
+      </p>
+      {note ? (
+        <>
+          <p>以下为本站对上游发行说明的概括，不是原文：</p>
+          <ul>
+            {note.summary.map((line) => (
+              <li>{line}</li>
+            ))}
+          </ul>
+          {note.bundledCore && (
+            <p>
+              内核：
+              {note.bundledCoreUrl ? (
+                <a href={note.bundledCoreUrl} rel="noopener noreferrer">
+                  {note.bundledCore}
+                </a>
+              ) : (
+                note.bundledCore
+              )}
+            </p>
+          )}
+          {note.caution && <p class="card__meta">{note.caution}</p>}
+        </>
+      ) : (
+        <p>本站尚未概括这个版本的变更，请阅读上游发行说明。</p>
+      )}
+      <p>
+        <a href={rel.releaseUrl} rel="noopener noreferrer">
+          阅读上游完整发行说明
+        </a>
+        · 共 {rel.assetCount} 个发行文件
+      </p>
+    </aside>
+  )
+}

@@ -1,0 +1,197 @@
+---
+import ProviderLayout from '../../../layouts/ProviderLayout.astro';
+import {
+  FIT_LABEL,
+  PERIOD_ORDER,
+  PROVIDERS,
+  RANK_ALL,
+  PRICE_V2RAYN,
+  PRICE_V2RAYNG,
+  SPONSORED_REL,
+  perGb,
+  protocolText,
+  type Provider,
+} from '../../../lib/providers';
+
+export function getStaticPaths() {
+  return PROVIDERS.map((p) => ({ params: { provider: p.slug }, props: { p } }));
+}
+
+interface Props {
+  p: Provider;
+}
+const { p } = Astro.props;
+const n = p.note;
+const periods = PERIOD_ORDER.filter((x) => p.planList.some((plan) => plan.periods[x]));
+const rankN = PRICE_V2RAYN.findIndex((r) => r.provider.slug === p.slug) + 1;
+const rankNG = PRICE_V2RAYNG.findIndex((r) => r.provider.slug === p.slug) + 1;
+const flyText = {
+  full: 'V2Fly 文档列出了该协议，没有弃用标注',
+  partial: '只选 Shadowsocks 或 Trojan 节点，避开 VLESS',
+  check: 'V2Fly 文档把 VLESS 标为已弃用，请改用 v2rayNG',
+}[p.v2flyFit];
+const idx = RANK_ALL.findIndex((x) => x.slug === p.slug);
+const near = [RANK_ALL[idx - 1], RANK_ALL[idx + 1]].filter((x) => x !== undefined);
+const facts: [string, string | null][] = [
+  ['成立时间', p.founded],
+  ['节点', p.regions],
+  ['各地区数量', p.regionNodes],
+  ['线路', p.line],
+  ['协议', protocolText(p)],
+  ['倍率', p.rate],
+  ['设备数', p.devices],
+  ['官方客户端系统', p.systems],
+  ['流媒体', p.streaming ? `${p.streaming}（官方资料列出，未实测）` : null],
+  ['AI 工具', p.ai ? `${p.ai}（官方资料列出，未实测）` : null],
+];
+const extras = (
+  [
+    ['年付小包', p.yearlyPacks],
+    ['不限时流量包', p.dataPacks],
+    ['独享或定制', p.custom],
+  ] as [string, string[]][]
+).filter(([, list]) => list.length > 0);
+---
+
+<ProviderLayout
+  path={p.url}
+  title={n.title}
+  h1={n.h1}
+  description={n.description}
+  lead={n.verdict}
+  crumbs={[
+    { name: '机场推荐', path: '/subscription/providers/' },
+    { name: p.name, path: p.url },
+  ]}
+  faq={n.faq}
+  verifiedAt={p.verifiedAt}
+>
+  <p class="provider-cta">
+    <a class="btn btn--primary" href={p.link} rel={SPONSORED_REL} target="_blank">访问{p.name}官网（推广）</a>
+    <span>优惠码 <code>{p.coupon}</code>，{p.discount}</span>
+  </p>
+
+  <h2 id="clients">{p.name}与三款客户端的匹配</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label={`${p.name}与三款客户端的匹配`}>
+    <table>
+      <thead>
+        <tr><th scope="col">客户端</th><th scope="col">协议判断</th><th scope="col">说明</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row"><a href="/v2rayn/">v2rayN</a></th>
+          <td><span class="chip fit--full">协议匹配</span></td>
+          <td>300 GB 以上的月付价从低到高第 {rankN} 位，对比见 <a href="/subscription/providers/v2rayn/">v2rayN 名单</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="/v2rayng/">v2rayNG</a></th>
+          <td><span class="chip fit--full">协议匹配</span></td>
+          <td>入门月付价从低到高第 {rankNG} 位，对比见 <a href="/subscription/providers/v2rayng/">v2rayNG 名单</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="/v2flyng/">v2flyNG</a></th>
+          <td><span class={`chip fit--${p.v2flyFit}`}>{FIT_LABEL[p.v2flyFit]}</span></td>
+          <td>{flyText}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  {n.body.map((t) => <p>{t}</p>)}
+
+  <h2 id="plans">{p.name}套餐价格</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label={`${p.name}周期套餐价格`}>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">套餐</th>
+          <th scope="col">每月流量</th>
+          {periods.map((x) => <th scope="col">{x}</th>)}
+          <th scope="col">月付每 GB</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          p.planList.map((plan) => (
+            <tr>
+              <th scope="row">
+                {plan.name}
+                {plan.limited && '（限时开放）'}
+              </th>
+              <td>{plan.gbText}</td>
+              {periods.map((x) => (
+                <td>{plan.periods[x] ? `¥${plan.periods[x]}` : '—'}</td>
+              ))}
+              <td>{perGb(plan)}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  {
+    extras.length > 0 && (
+      <div class="table-wrap" tabindex="0" role="region" aria-label={`${p.name}其它套餐`}>
+        <table>
+          <tbody>
+            {extras.map(([k, list]) => (
+              <tr>
+                <th scope="row">{k}</th>
+                <td>
+                  {list.map((x) => (
+                    <div>{x}</div>
+                  ))}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )
+  }
+
+  <h2 id="rules">优惠码、退款与付款</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label={`${p.name}购买规则`}>
+    <table>
+      <tbody>
+        <tr><th scope="row">优惠码</th><td><code>{p.coupon}</code>，{p.discount}</td></tr>
+        <tr><th scope="row">适用</th><td>{p.couponApplies}</td></tr>
+        {p.couponExcludes && <tr><th scope="row">不适用</th><td>{p.couponExcludes}</td></tr>}
+        {p.couponLimit && <tr><th scope="row">限制</th><td>{p.couponLimit}</td></tr>}
+        <tr><th scope="row">退款</th><td>{p.refund}</td></tr>
+        <tr><th scope="row">试用</th><td>{p.trial}</td></tr>
+        <tr><th scope="row">付款方式</th><td>{p.payment}</td></tr>
+        <tr><th scope="row">客服</th><td>{p.support}{p.supportHours && `；${p.supportHours}`}</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="import">怎么导入 v2rayN 和 v2rayNG</h2>
+  <p>{n.tip}</p>
+  <p class="provider-note">
+    拿到订阅后按 <a href="/v2rayn/subscription/">v2rayN 订阅导入</a> 或 <a href="/v2rayng/subscription/">v2rayNG 订阅导入</a> 操作。能否导入这三款客户端来自站长反馈，本站未实测。
+  </p>
+
+  <h2 id="fit">适合与不适合</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label={`${p.name}适合与不适合的人`}>
+    <table>
+      <tbody>
+        <tr><th scope="row">适合</th><td>{p.fit}</td></tr>
+        <tr><th scope="row">不太适合</th><td>{p.notFit}</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="facts">{p.name}基本资料</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label={`${p.name}基本资料`}>
+    <table>
+      <tbody>
+        {facts.filter(([, v]) => v).map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}
+      </tbody>
+    </table>
+  </div>
+  <p class="provider-note link-row">
+    <span>继续比较：</span>
+    {near.map((x) => <a href={x.url}>{x.name}</a>)}
+    <a href="/subscription/providers/">全部机场推荐</a>
+  </p>
+</ProviderLayout>

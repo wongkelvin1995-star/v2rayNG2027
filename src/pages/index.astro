@@ -1,0 +1,693 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroArt from '../components/HeroArt.astro';
+import RelationMap from '../components/RelationMap.astro';
+import ReleaseSnapshot from '../components/ReleaseSnapshot.astro';
+import ProviderPicks from '../components/ProviderPicks.astro';
+import { SITE } from '../data/site';
+import { staticPage, getDocs, urlOf } from '../lib/pages';
+import { getProject, getReleases, formatDate } from '../lib/releases';
+import { graph, websiteSchema, publisherSchema, webPageSchema, faqSchema, renderInline } from '../lib/schema';
+
+const page = staticPage('');
+const docs = await getDocs();
+const has = (id: string) => docs.some((e) => e.id === id);
+const linkIf = (items: { id: string; label: string; note?: string }[]) => items.filter((i) => has(i.id));
+
+const n = getReleases('v2rayn');
+const ng = getReleases('v2rayng');
+const fly = getReleases('v2flyng');
+const pN = getProject('v2rayn');
+const pNG = getProject('v2rayng');
+const pFly = getProject('v2flyng');
+const count = (slug: string, platform: string) => getReleases(slug).stable?.assets.filter((a) => a.platform === platform).length ?? 0;
+
+const clients = [
+  {
+    slug: 'v2rayn',
+    name: 'v2rayN',
+    tagline: '电脑上的图形客户端',
+    rows: [
+      ['系统', 'Windows、macOS、Linux'],
+      ['内核', '发布包自带 Xray、sing-box、mihomo，可另配 V2Fly 等'],
+      ['稳定版', `${n.stable?.tag}（${formatDate(n.stable?.publishedAt)}）`],
+      ['适合', '在电脑上用界面管理多份配置、系统代理与路由'],
+    ],
+    links: [
+      { href: '/v2rayn/', label: 'v2rayN 专题' },
+      { href: '/v2rayn/tutorial/', label: '使用教程' },
+      { href: '/download/windows/', label: 'Windows 下载' },
+    ],
+  },
+  {
+    slug: 'v2rayng',
+    name: 'v2rayNG',
+    tagline: '安卓上更新最活跃的客户端',
+    rows: [
+      ['系统', 'Android 7.0 及以上（master 分支 minSdk 24）'],
+      ['内核', 'Xray，亦支持 V2Fly（上游 README）'],
+      ['稳定版', `${ng.stable?.tag}（${formatDate(ng.stable?.publishedAt)}）`],
+      ['适合', '多数安卓手机、平板与电视盒子'],
+    ],
+    links: [
+      { href: '/v2rayng/', label: 'v2rayNG 专题' },
+      { href: '/v2rayng/tutorial/', label: '使用教程' },
+      { href: '/guide/android-apk/', label: 'APK 怎么选' },
+    ],
+  },
+  {
+    slug: 'v2flyng',
+    name: 'v2flyNG',
+    tagline: '只用 V2Fly 内核的安卓客户端',
+    rows: [
+      ['系统', 'Android 5.0 及以上（main 分支 minSdk 21）'],
+      ['内核', 'V2Fly（v2ray-core）'],
+      ['稳定版', `${fly.stable?.tag}（${formatDate(fly.stable?.publishedAt)}）`],
+      ['适合', '明确需要 V2Fly 内核，或系统版本较旧的设备'],
+    ],
+    links: [
+      { href: '/v2flyng/', label: 'v2flyNG 专题' },
+      { href: '/v2flyng/tutorial/', label: '使用教程' },
+      { href: '/compare/v2rayng-v2flyng/', label: '与 v2rayNG 的区别' },
+    ],
+  },
+].map((c) => ({ ...c, links: c.links.filter((l) => has(l.href.slice(1, -1))) }));
+
+const devices = [
+  {
+    id: 'windows',
+    label: 'Windows',
+    title: 'Windows 电脑用 v2rayN',
+    body: `稳定版 ${n.stable?.tag} 为 Windows 提供 ${count('v2rayn', 'windows')} 个 zip 便携包，覆盖 x64、x86、ARM64 三种架构，每种架构各有 WPF 界面和 Avalonia 界面两个版本。上游 Wiki 标注的最低系统是 Windows 10。`,
+    points: ['不确定架构：在「设置 → 系统 → 系统信息」里看「系统类型」', '解压到一个固定文件夹再运行，数据就保存在这个文件夹里', '运行前先核对签名或 SHA-256'],
+    links: [
+      { href: '/download/windows/', label: '查看 Windows 安装包' },
+      { href: '/v2rayn/tutorial/windows/', label: 'Windows 教程' },
+    ],
+  },
+  {
+    id: 'macos',
+    label: 'macOS',
+    title: 'Mac 用 v2rayN',
+    body: `稳定版 ${n.stable?.tag} 为 macOS 提供 ${count('v2rayn', 'macos')} 个文件：Intel（x64）与 Apple 芯片（arm64）各有 dmg 和 zip。上游 Wiki 标注的最低系统是 macOS 13.6。`,
+    points: ['在「关于本机」里看芯片：Apple M 系列选 arm64，Intel 选 64', 'dmg 是安装版，zip 是便携版', '上游说明 dmg 未经签名，打开前务必先做 GPG 校验'],
+    links: [
+      { href: '/download/macos/', label: '查看 macOS 安装包' },
+      { href: '/v2rayn/tutorial/macos/', label: 'Mac 教程' },
+    ],
+  },
+  {
+    id: 'linux',
+    label: 'Linux',
+    title: 'Linux 桌面用 v2rayN',
+    body: `稳定版 ${n.stable?.tag} 为 Linux 提供 ${count('v2rayn', 'linux')} 个文件：deb（Debian / Ubuntu）、rpm（Fedora / Redhat）和 zip 便携包。预发布的 8.0.x 已精简为只有 x64 与 arm64。`,
+    points: ['先用 uname -m 确认架构', 'deb 与 rpm 是安装版，zip 解压后加执行权限即可运行', '上游支持 Debian 12+、Ubuntu 24.04+、Fedora 36+、Redhat 9+'],
+    links: [
+      { href: '/download/linux/', label: '查看 Linux 安装包' },
+      { href: '/v2rayn/tutorial/linux/', label: 'Linux 教程' },
+    ],
+  },
+  {
+    id: 'android',
+    label: 'Android',
+    title: '安卓用 v2rayNG 或 v2flyNG',
+    body: `多数人选 v2rayNG：稳定版 ${ng.stable?.tag} 有标准版与 F-Droid 变体各 5 个 APK，并带 GPG 签名。v2flyNG ${fly.stable?.tag} 只用 V2Fly 内核，有 4 个 APK，发布于 ${formatDate(fly.stable?.publishedAt)}，此后没有新版本。`,
+    points: ['近几年的手机基本是 arm64-v8a', '不确定架构可以用 v2rayNG 的 universal 包（体积约为两倍）', 'v2flyNG 没有 universal 包，也没有签名文件'],
+    links: [
+      { href: '/download/android/', label: '查看安卓 APK' },
+      { href: '/guide/android-apk/', label: 'APK 架构怎么选' },
+      { href: '/v2rayng/tutorial/', label: 'v2rayNG 教程' },
+    ],
+  },
+].map((d) => ({ ...d, links: d.links.filter((l) => has(l.href.slice(1, -1))) }));
+
+const quick = [
+  { title: '选择设备', text: '先确认系统与 CPU 架构，再决定用哪一款客户端。', href: '/clients/', label: '客户端怎么选' },
+  { title: '核验来源', text: '只从上游 GitHub 发行页下载，并核对签名或 SHA-256。', href: '/guide/verify-download/', label: '安装包校验' },
+  { title: '安装', text: '按系统选对包类型：zip、dmg、deb、rpm 或 APK。', href: '/download/', label: '下载中心' },
+  { title: '导入自有配置', text: '导入你自己的服务器配置或已获授权的订阅。', href: '/guide/first-connection/', label: '第一次连接' },
+  { title: '检查连接', text: '看日志与本地端口确认真的生效，不行就按层排查。', href: '/troubleshooting/', label: '故障排查' },
+].filter((q) => has(q.href.slice(1, -1)));
+
+const courses = [
+  {
+    title: '入门总课',
+    level: '零基础',
+    items: linkIf([
+      { id: 'guide/what-is-v2ray', label: 'V2Ray 是什么' },
+      { id: 'guide/first-connection', label: '第一次连接的通用流程' },
+      { id: 'guide/verify-download', label: '安装包校验' },
+    ]),
+  },
+  {
+    title: 'v2rayN 桌面课',
+    level: '电脑用户',
+    items: linkIf([
+      { id: 'v2rayn/tutorial', label: 'v2rayN 首次使用' },
+      { id: 'v2rayn/subscription', label: '订阅导入与更新' },
+      { id: 'guide/system-proxy', label: '系统代理' },
+      { id: 'guide/tun', label: 'TUN 模式' },
+    ]),
+  },
+  {
+    title: 'v2rayNG 安卓课',
+    level: '手机用户',
+    items: linkIf([
+      { id: 'guide/android-apk', label: 'APK 架构与选包' },
+      { id: 'v2rayng/tutorial', label: 'v2rayNG 首次使用' },
+      { id: 'v2rayng/subscription', label: '订阅导入与更新' },
+      { id: 'guide/android-vpn', label: 'VPN 模式与权限' },
+    ]),
+  },
+  {
+    title: 'v2flyNG 安卓课',
+    level: '需要 V2Fly 内核',
+    items: linkIf([
+      { id: 'v2flyng/tutorial', label: 'v2flyNG 首次使用' },
+      { id: 'v2flyng/subscription', label: '订阅导入前的核对' },
+      { id: 'compare/v2rayng-v2flyng', label: '和 v2rayNG 的区别' },
+    ]),
+  },
+];
+
+const knowledge = [
+  {
+    title: '配置原理',
+    href: '/config/',
+    items: linkIf([
+      { id: 'config/json', label: 'JSON 配置结构' },
+      { id: 'config/inbounds-outbounds', label: '入站与出站' },
+      { id: 'config/routing', label: '路由规则' },
+      { id: 'config/dns', label: 'DNS' },
+      { id: 'config/transports', label: '传输方式' },
+    ]),
+  },
+  {
+    title: '协议百科',
+    href: '/protocols/',
+    items: linkIf([
+      { id: 'protocols/vmess', label: 'VMess' },
+      { id: 'protocols/vless', label: 'VLESS' },
+      { id: 'protocols/trojan', label: 'Trojan' },
+      { id: 'protocols/shadowsocks', label: 'Shadowsocks' },
+    ]),
+  },
+];
+
+const faq = [
+  {
+    q: 'V2Ray 是什么？是一种协议吗？',
+    a: 'V2Ray 是一个内核软件项目和围绕它形成的生态的名字，不是某一种协议。VMess、VLESS、Trojan、Shadowsocks 才是协议。目前 V2Ray Core 由 V2Fly 社区维护，Xray-core 是另一个独立发行的内核。详见 [V2Ray 是什么](/guide/what-is-v2ray/)。',
+  },
+  {
+    q: '下载客户端之后就能直接用吗？自带节点或订阅吗？',
+    a: '不能，也不自带。v2rayN、v2rayNG、v2flyNG 都只是客户端软件，需要你导入自己的服务器配置或已获授权的订阅才能工作。本站同样不提供节点或订阅。',
+  },
+  {
+    q: 'v2rayN 和 v2rayNG 有什么区别？',
+    a: '平台不同：v2rayN 是电脑版，支持 Windows、macOS、Linux；v2rayNG 是手机版，只支持 Android。两者由同一位开发者维护，各自独立发版。见 [三款客户端对比](/compare/)。',
+  },
+  {
+    q: 'v2flyNG 和 v2rayNG 有什么区别？',
+    a: `两者都是安卓客户端。v2flyNG 使用 V2Fly 内核，上游说明其源码复制自 v2rayNG 并修改了包名与部分资源；它目前的版本是 ${fly.stable?.tag}（${formatDate(fly.stable?.publishedAt)} 发布），之后没有新的发行。v2rayNG 仍在持续更新。见 [v2rayNG 和 v2flyNG 的区别](/compare/v2rayng-v2flyng/)。`,
+  },
+  {
+    q: '安卓手机该下载哪个 APK？',
+    a: '近几年的手机一般选 `arm64-v8a`；较老的 32 位设备选 `armeabi-v7a`；模拟器通常是 `x86_64`。不确定时 v2rayNG 提供包含全部架构的 `universal` 包。见 [APK 架构与选包](/guide/android-apk/)。',
+  },
+  {
+    q: 'Mac 怎么判断该选哪个安装包？',
+    a: '打开「关于本机」：芯片显示 Apple M 系列的选文件名带 `arm64` 的包，显示 Intel 的选带 `64` 的包。见 [macOS 下载](/download/macos/)。',
+  },
+  {
+    q: 'iPhone / iPad 能用 v2rayNG 吗？',
+    a: '不能。v2rayN、v2rayNG、v2flyNG 都没有 iOS 版本，应用商店里名字相近的应用不是这三个项目发布的。见 [iOS 说明](/guide/ios/)。',
+  },
+  {
+    q: '怎么确认下载的是上游发布的原版文件？',
+    a: '只从各项目的 GitHub Releases 页面下载，然后核对文件。v2rayN 与 v2rayNG 的每个文件都配有 GPG 签名；v2flyNG 没有签名文件，只能比对发行页显示的 SHA-256。步骤见 [安装包校验](/guide/verify-download/)。',
+  },
+  {
+    q: '应该用稳定版还是预发布版？',
+    a: `一般用稳定版。上游标记为 Pre-release 的版本功能更新但可能不稳定：例如 v2rayN ${n.prerelease?.tag ?? '8.0.x'} 与 v2rayNG ${ng.prerelease?.tag ?? '2.4.x'} 目前都是预发布。升级前先备份，见 [版本更新](/versions/)。`,
+  },
+  {
+    q: '同一份订阅在电脑和手机上通用吗？',
+    a: '不一定。能否使用取决于订阅里的条目用了哪些协议与传输，以及你所用客户端的内核是否支持它们。导入后应逐条核对，尤其是使用 V2Fly 内核的 v2flyNG。',
+  },
+  {
+    q: 'VPN 已经显示开启，为什么还是连不上？',
+    a: '「已开启」只说明本机的转发通道建立了，不代表远端可用。常见原因包括配置失效、被另一个 VPN 抢占、应用被排除在代理之外、DNS 问题等。按 [故障排查](/troubleshooting/) 的分层方法逐项确认。',
+  },
+  {
+    q: '系统代理和 TUN 模式有什么区别？',
+    a: '系统代理只对遵循系统代理设置的程序生效；TUN 模式通过虚拟网卡接管更底层的流量，覆盖面更广，但需要更高权限。见 [系统代理](/guide/system-proxy/) 与 [TUN 模式](/guide/tun/)。',
+  },
+  {
+    q: '退出客户端后上不了网，怎么恢复？',
+    a: '多半是系统代理设置没有还原。先在客户端里把系统代理切回「清除」或「不改变」再退出；仍异常就到系统的代理设置里手动关闭代理。详见 [系统代理](/guide/system-proxy/)。',
+  },
+  {
+    q: '发现内容有误，怎么反馈？',
+    a: '请到 [反馈页](/contact/) 查看方式。反馈时不要附带订阅地址、UUID、密码或二维码等敏感信息。',
+  },
+].filter((f) => {
+  // 答案里链接到尚未发布页面的条目不展示
+  const links = [...f.a.matchAll(/\]\((\/[^)]*)\)/g)].map((m) => m[1].slice(1, -1));
+  return links.every((id) => id === '' || has(id));
+});
+
+const jsonLd = graph([
+  websiteSchema(),
+  publisherSchema(),
+  webPageSchema({ path: '/', title: page.title, description: page.description, updated: page.updated, published: page.published }),
+  faqSchema(faq),
+]);
+---
+
+<Base title={page.title} description={page.description} path="/" section="home" jsonLd={jsonLd}>
+  <!-- 02 Hero -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow">{SITE.name}</p>
+        <h1><span class="nw">V2Ray 下载、</span><span class="nw">客户端与</span><span class="nw">使用指南</span></h1>
+        <p class="hero__lead">
+          V2Ray 是一套开源的网络代理内核与生态。这里按设备整理 v2rayN、v2rayNG、v2flyNG
+          三款客户端的上游下载来源、安装配置课程和排错方法，每个版本号都标注上游发布日期与本站核验日期。
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="/clients/">选择客户端</a>
+          <a class="btn btn--secondary" href="/download/">下载安装包</a>
+          <a class="btn btn--ghost" href="/tutorial/">开始学习</a>
+        </div>
+        <p class="hero__sources">
+          <span>数据来源：</span>
+          <a href={pN.releasesUrl} rel="noopener noreferrer">2dust/v2rayN</a>
+          <a href={pNG.releasesUrl} rel="noopener noreferrer">2dust/v2rayNG</a>
+          <a href={pFly.releasesUrl} rel="noopener noreferrer">2dust/v2flyNG</a>
+          <a href="/official-links/">全部上游入口</a>
+        </p>
+      </div>
+      <HeroArt />
+    </div>
+  </section>
+
+  <!-- 03 三大客户端 -->
+  <section class="section" aria-labelledby="home-clients">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 id="home-clients">三款 V2Ray 客户端，各管一类设备</h2>
+        <p>它们是图形界面，真正处理网络流量的是内核。先按设备选对客户端，再看对应的教程。</p>
+      </div>
+      <div class="grid grid--3">
+        {
+          clients.map((c) => (
+            <article class="card client-card">
+              <div>
+                <h3 class="card__title">
+                  <a href={`/${c.slug}/`}>{c.name}</a>
+                </h3>
+                <p class="card__meta">{c.tagline}</p>
+              </div>
+              <dl>
+                {c.rows.map(([k, v]) => (
+                  <>
+                    <dt>{k}</dt>
+                    <dd>{v}</dd>
+                  </>
+                ))}
+              </dl>
+              <p class="client-card__links">
+                {c.links.map((l) => (
+                  <a href={l.href}>{l.label}</a>
+                ))}
+              </p>
+            </article>
+          ))
+        }
+      </div>
+      <p style="margin-top:18px">
+        还拿不准？<a href="/clients/">V2Ray 客户端选择指南</a>按系统、内核与使用方式逐项对比。
+      </p>
+    </div>
+  </section>
+
+  <!-- 04 设备选择器 -->
+  <section class="section" aria-labelledby="home-device">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 id="home-device">按设备找安装包</h2>
+        <p>请手动选择你的系统。本站不会根据浏览器信息自动跳转，因为你可能是在替另一台设备下载。</p>
+      </div>
+      <div class="device-picker card" data-device-picker>
+        <div class="device-tabs" role="tablist" aria-label="选择系统">
+          {
+            devices.map((d) => (
+              <a href={`#device-${d.id}`} role="tab" id={`tab-${d.id}`} aria-controls={`device-${d.id}`} data-device={d.id}>
+                {d.label}
+              </a>
+            ))
+          }
+        </div>
+        {
+          devices.map((d) => (
+            <div class="device-panel" role="tabpanel" id={`device-${d.id}`} aria-labelledby={`tab-${d.id}`} data-device={d.id}>
+              <h3>{d.title}</h3>
+              <p>{d.body}</p>
+              <ul>
+                {d.points.map((p) => (
+                  <li>{p}</li>
+                ))}
+              </ul>
+              <p class="client-card__links" style="margin-top:12px">
+                {d.links.map((l) => (
+                  <a href={l.href}>{l.label}</a>
+                ))}
+              </p>
+            </div>
+          ))
+        }
+        <p class="card__meta">
+          iPhone / iPad：这三款客户端都没有 iOS 版本，{has('guide/ios') ? <a href="/guide/ios/">查看说明</a> : '请勿相信冒名应用'}。想按架构精确匹配文件，可以用<a href="/lab/package-selector/">安装包选择器</a>。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 发行快照 -->
+  <section class="section" aria-labelledby="home-releases">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 id="home-releases">当前发行快照</h2>
+        <p>
+          三款客户端各自独立发版。下面是上游 GitHub Releases 的真实数据，核验于 {n.verifiedAt}；预发布版本单独标出，不当作稳定版。
+        </p>
+      </div>
+      <ReleaseSnapshot />
+      <p style="margin-top:18px">
+        <a href="/versions/">查看版本更新与发行记录</a> · 独立内核见 <a href="/download/core/">V2Ray Core 下载</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- 06 关系图 -->
+  <section class="section" aria-labelledby="home-relation">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 id="home-relation">V2Ray、V2Fly、Xray 和客户端是什么关系</h2>
+        <p>
+          内核负责收发与转发流量，客户端负责让你不用手写配置。软件本身不包含任何可用的服务器，这一点三款客户端都一样。
+        </p>
+      </div>
+      <RelationMap />
+      <div class="grid grid--3" style="margin-top:18px">
+        <div>
+          <h3>内核</h3>
+          <p>V2Ray Core 由 V2Fly 社区维护（v5.x），Xray-core 是独立发行的另一个内核（v26.x）。两者版本号互不相干。</p>
+        </div>
+        <div>
+          <h3>协议与传输</h3>
+          <p>VMess、VLESS、Trojan、Shadowsocks 是协议；TCP、WebSocket、gRPC 是传输方式。某个组合能否使用，取决于具体内核版本。</p>
+        </div>
+        <div>
+          <h3>客户端</h3>
+          <p>v2rayN、v2rayNG、v2flyNG 是界面。它们把你导入的配置翻译成内核能读的 JSON，再启动内核。</p>
+        </div>
+      </div>
+      {has('guide/what-is-v2ray') && <p style="margin-top:14px"><a href="/guide/what-is-v2ray/">延伸阅读：V2Ray 是什么</a></p>}
+    </div>
+  </section>
+
+  <!-- 07 对比矩阵 -->
+  <section class="section" aria-labelledby="home-matrix">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 id="home-matrix">客户端对比矩阵</h2>
+        <p>每一格都来自上游 README、Wiki、构建配置或发行页，出处见<a href="/sources/">资料来源</a>。</p>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="三款客户端对比矩阵">
+        <table>
+          <caption class="sr-only">v2rayN、v2rayNG、v2flyNG 对比（核验于 {n.verifiedAt}）</caption>
+          <thead>
+            <tr>
+              <th scope="col">项目</th>
+              <th scope="col"><a href="/v2rayn/">v2rayN</a></th>
+              <th scope="col"><a href="/v2rayng/">v2rayNG</a></th>
+              <th scope="col"><a href="/v2flyng/">v2flyNG</a></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">系统</th>
+              <td>Windows、macOS、Linux</td>
+              <td>Android</td>
+              <td>Android</td>
+            </tr>
+            <tr>
+              <th scope="row">稳定版</th>
+              <td>{n.stable?.tag}（{formatDate(n.stable?.publishedAt)}）</td>
+              <td>{ng.stable?.tag}（{formatDate(ng.stable?.publishedAt)}）</td>
+              <td>{fly.stable?.tag}（{formatDate(fly.stable?.publishedAt)}）</td>
+            </tr>
+            <tr>
+              <th scope="row">预发布</th>
+              <td>{n.prerelease ? `${n.prerelease.tag}（${formatDate(n.prerelease.publishedAt)}）` : '无'}</td>
+              <td>{ng.prerelease ? `${ng.prerelease.tag}（${formatDate(ng.prerelease.publishedAt)}）` : '无'}</td>
+              <td>{fly.prerelease ? fly.prerelease.tag : '无'}</td>
+            </tr>
+            <tr>
+              <th scope="row">内核</th>
+              <td>自带 Xray、sing-box、mihomo；可另配 V2Fly 等</td>
+              <td>Xray；支持 V2Fly</td>
+              <td>V2Fly</td>
+            </tr>
+            <tr>
+              <th scope="row">可导入的配置</th>
+              <td>分享链接、订阅、自定义配置（细节以版本为准）</td>
+              <td>分享链接、订阅等；2.3.15 起可导入 v2rayn:// 内部分享</td>
+              <td>沿用 v2rayNG 1.10.x 时期的导入方式（未实测）</td>
+            </tr>
+            <tr>
+              <th scope="row">安装包</th>
+              <td>zip 便携包、dmg、deb、rpm</td>
+              <td>APK：5 种 ABI × 标准版 / F-Droid 变体</td>
+              <td>APK：4 种 ABI，无 universal</td>
+            </tr>
+            <tr>
+              <th scope="row">最低系统</th>
+              <td>Windows 10、macOS 13.6、Debian 12 等（Wiki，v8.x）</td>
+              <td>Android 7.0（master 分支）</td>
+              <td>Android 5.0（main 分支）</td>
+            </tr>
+            <tr>
+              <th scope="row">文件校验</th>
+              <td>GPG 签名 + SHA-256</td>
+              <td>GPG 签名 + SHA-256</td>
+              <td>仅 SHA-256，无签名文件</td>
+            </tr>
+            <tr>
+              <th scope="row">文档</th>
+              <td>上游 Wiki 较完整</td>
+              <td>Wiki 有发布文件说明</td>
+              <td>无独立 Wiki，反馈到 v2rayNG issues</td>
+            </tr>
+            <tr>
+              <th scope="row">许可证</th>
+              <td>{pN.license}</td>
+              <td>{pNG.license}</td>
+              <td>{pFly.license}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p><a href="/compare/">完整对比与选型建议</a></p>
+    </div>
+  </section>
+
+  <!-- 08 快速入门 -->
+  <section class="section" aria-labelledby="home-quick">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 id="home-quick">五步快速入门</h2>
+        <p>每一步都对应一篇教程。跳过「核验来源」是最常见、也最不该省的一步。</p>
+      </div>
+      <ol class="quick-steps">
+        {
+          quick.map((q) => (
+            <li class="card">
+              <h3>{q.title}</h3>
+              <p>{q.text}</p>
+              <a href={q.href}>{q.label}</a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- 09 课程入口 -->
+  <section class="section" aria-labelledby="home-courses">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 id="home-courses">按客户端与水平学习</h2>
+        <p>普通用户先学图形客户端；想理解原理或自己写配置，再看后面的配置与协议部分。</p>
+      </div>
+      <div class="grid grid--4">
+        {
+          courses
+            .filter((c) => c.items.length > 0)
+            .map((c) => (
+              <div class="card">
+                <h3 class="card__title">{c.title}</h3>
+                <p class="card__meta">{c.level}</p>
+                <ul class="topic-list" style="margin-top:10px">
+                  {c.items.map((i) => (
+                    <li>
+                      <a href={urlOf(i.id)}>{i.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+        }
+      </div>
+      <p style="margin-top:18px"><a href="/tutorial/">查看完整教学路径</a></p>
+    </div>
+  </section>
+
+  <!-- 10 协议与配置 -->
+  <section class="section" aria-labelledby="home-knowledge">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 id="home-knowledge">协议与配置知识</h2>
+        <p>同一个名词在不同内核、不同版本里的支持情况并不相同。这部分每一条都注明依据的是哪份官方文档。</p>
+      </div>
+      <div class="grid grid--2">
+        {
+          knowledge.map((k) => (
+            <div class="card">
+              <h3 class="card__title">
+                <a href={k.href}>{k.title}</a>
+              </h3>
+              <ul class="topic-list" style="margin-top:10px">
+                {k.items.map((i) => (
+                  <li>
+                    <a href={urlOf(i.id)}>{i.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+      <p style="margin-top:18px">
+        手里有一份 JSON 想先看看结构对不对？试试<a href="/lab/">本地配置检查工具</a>，内容不会离开你的浏览器。
+      </p>
+    </div>
+  </section>
+
+  <!-- 11 版本动态与兼容性 -->
+  <section class="section" aria-labelledby="home-compat">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 id="home-compat">版本动态与兼容性提醒</h2>
+      </div>
+      <div class="grid grid--2">
+        <div class="callout callout--warn">
+          <p class="callout__title">预发布不是稳定版</p>
+          <p>
+            v2rayN {n.prerelease?.tag} 与 v2rayNG {ng.prerelease?.tag} 在上游都标记为 Pre-release。8.x 的 v2rayN 调整了发行文件（新增 AOT 与 WebAPI
+            包，Linux 只保留 x64 与 arm64），旧教程里的文件名可能对不上。
+          </p>
+        </div>
+        <div class="callout callout--warn">
+          <p class="callout__title">v2rayNG 2.3 起界面改版</p>
+          <p>2.3.15 的发行说明写明界面已迁移到 Jetpack Compose。网上基于旧界面的截图教程，菜单位置可能已经不同。</p>
+        </div>
+        <div class="callout">
+          <p class="callout__title">v2flyNG 停留在 {fly.stable?.tag}</p>
+          <p>
+            最近一次发行是 {formatDate(fly.stable?.publishedAt)}，内容为同步 v2rayNG 1.10.31 的代码。不要把 v2rayNG 2.x 的功能说明套用到它身上。
+          </p>
+        </div>
+        <div class="callout">
+          <p class="callout__title">跳过证书验证的参数已被移除</p>
+          <p>
+            v2rayN 与 v2rayNG 近期的发行说明都置顶提示 allowInsecure 参数被移除。依赖该参数的旧配置需要改为使用有效证书，详见
+            <a href="https://github.com/2dust/v2rayN/discussions/9460" rel="noopener noreferrer">上游说明</a>。
+          </p>
+        </div>
+      </div>
+      <p style="margin-top:14px"><a href="/versions/">全部版本记录</a></p>
+    </div>
+  </section>
+
+  <!-- 机场推荐（推广）：放在下载、教程与版本信息之后 -->
+  <section class="section" aria-labelledby="home-providers">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 id="home-providers">机场推荐：按你用的客户端选</h2>
+        <p>
+          客户端不带节点。没有自己的服务器时，可以参考这三份名单。这里是<strong>推广内容</strong>，站长可能获得佣金；靠前的几家由站长指定，不是测速排名。
+        </p>
+      </div>
+      <div class="grid grid--3">
+        {
+          (['v2rayn', 'v2rayng', 'v2flyng'] as const).map((c) => (
+            <div>
+              <h3 style="margin-bottom:10px">{{ v2rayn: 'v2rayN（电脑）', v2rayng: 'v2rayNG（安卓）', v2flyng: 'v2flyNG（安卓）' }[c]}</h3>
+              <ProviderPicks client={c} />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 FAQ -->
+  <section class="section" aria-labelledby="home-faq">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 id="home-faq">常见问题</h2>
+        <p>更细的问题按现象分类放在<a href="/troubleshooting/">故障排查</a>。</p>
+      </div>
+      <div class="faq" style="max-width:86ch">
+        {
+          faq.map((f) => (
+            <details>
+              <summary>{f.q}</summary>
+              <div set:html={renderInline(f.a)} />
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 来源与维护 -->
+  <section class="section" aria-labelledby="home-about">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 id="home-about">来源与维护方式</h2>
+      </div>
+      <div class="grid grid--3">
+        <div class="card">
+          <h3 class="card__title">独立站点</h3>
+          <p>{SITE.independence}</p>
+          <p style="margin-top:8px"><a href="/about/">关于本站</a></p>
+        </div>
+        <div class="card">
+          <h3 class="card__title">只链接上游</h3>
+          <p>下载链接全部指向各项目的 GitHub 发行页，本站不托管任何安装包，也不使用第三方网盘或镜像。</p>
+          <p style="margin-top:8px"><a href="/official-links/">上游官方入口</a> · <a href="/sources/">资料来源</a></p>
+        </div>
+        <div class="card">
+          <h3 class="card__title">如实标注</h3>
+          <p>版本数据附核验日期；没有实机测试过的操作会明确写出来。发现错误欢迎指出。</p>
+          <p style="margin-top:8px"><a href="/contact/">反馈与纠错</a> · <a href="/privacy/">隐私说明</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

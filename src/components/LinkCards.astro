@@ -1,0 +1,19 @@
+---
+interface Props {
+  items: { href: string; title: string; desc?: string }[];
+}
+const { items } = Astro.props;
+---
+
+<ul class="link-cards">
+  {
+    items.map((item) => (
+      <li>
+        <a href={item.href} rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}>
+          <strong>{item.title}</strong>
+          {item.desc && <span>{item.desc}</span>}
+        </a>
+      </li>
+    ))
+  }
+</ul>

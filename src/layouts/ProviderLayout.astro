@@ -1,0 +1,138 @@
+---
+// 机场推荐专区的共用版式：独立于教程与下载，页首固定显示推广披露。
+import Base from './Base.astro';
+import { SITE } from '../data/site';
+import { PROVIDER_BASE, PROVIDER_PAGES, PROVIDERS_META, RANK_ALL, SOURCE_UPDATED } from '../lib/providers';
+import { BRAND } from '../lib/brand';
+import {
+  graph,
+  websiteSchema,
+  publisherSchema,
+  webPageSchema,
+  breadcrumbSchema,
+  faqSchema,
+  renderInline,
+  type Crumb,
+} from '../lib/schema';
+
+interface Props {
+  path: string;
+  title: string;
+  h1: string;
+  description: string;
+  lead: string;
+  crumbs: Crumb[];
+  faq: { q: string; a: string }[];
+  /** 排序列表页输出 ItemList（只指向本站详情页，不含评分） */
+  itemList?: { name: string; path: string }[];
+  verifiedAt?: string | null;
+}
+
+const { path, title, h1, description, lead, crumbs, faq, itemList, verifiedAt } = Astro.props;
+const published = new Date(`${PROVIDERS_META.publishedAt}T00:00:00Z`);
+const updated = new Date(`${PROVIDERS_META.updatedAt}T00:00:00Z`);
+const allCrumbs: Crumb[] = [{ name: '首页', path: '/' }, ...crumbs];
+
+const jsonLd = graph([
+  websiteSchema(),
+  publisherSchema(),
+  webPageSchema({ path, title, description, updated, published }),
+  breadcrumbSchema(allCrumbs),
+  faqSchema(faq),
+  ...(itemList
+    ? [
+        {
+          '@type': 'ItemList',
+          itemListElement: itemList.map((x, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name: x.name,
+            url: new URL(x.path, SITE.url).href,
+          })),
+        },
+      ]
+    : []),
+]);
+---
+
+<Base {title} {description} {path} section="providers" {jsonLd} {published} {updated}>
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="面包屑">
+      <ol>
+        {
+          allCrumbs.map((c, i) => (
+            <li>{i === allCrumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.path}>{c.name}</a>}</li>
+          ))
+        }
+      </ol>
+    </nav>
+
+    <header class="doc-hero">
+      <h1>{h1}</h1>
+      <p class="doc-hero__lead">{lead}</p>
+      <p class="doc-meta">
+        <span>更新于 <time datetime={PROVIDERS_META.updatedAt}>{PROVIDERS_META.updatedAt}</time></span>
+        <span>{verifiedAt ? `站长核对资料：${verifiedAt}` : `站长资料更新：${SOURCE_UPDATED}`}</span>
+      </p>
+    </header>
+
+    <aside class="callout callout--warn disclosure" role="note" aria-label="推广披露">
+      <p class="callout__title">推广内容</p>
+      <p>
+        本页含推广链接，你通过它注册或购买，本站站长可能获得佣金。价格与规则由站长提供，本站没有购买、测速或逐家验证；实付金额与条款以对方结算页为准。请遵守所在地法律法规。
+      </p>
+    </aside>
+
+    <div class="doc-layout provider-layout">
+      <aside class="doc-side">
+        <details class="side-nav" data-side-nav>
+          <summary>机场推荐目录</summary>
+          <nav class="side-nav__body" aria-label="机场推荐目录">
+            <p class="side-nav__group">按客户端选</p>
+            <ul>
+              {
+                PROVIDER_PAGES.map((p) => (
+                  <li>
+                    <a href={`/${p.id}/`} aria-current={`/${p.id}/` === path ? 'page' : undefined}>
+                      {p.id === 'subscription/providers' ? '全部 20 家' : p.navLabel}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+            <p class="side-nav__group">各家资料</p>
+            <ul>
+              {
+                RANK_ALL.map((p) => (
+                  <li>
+                    <a href={p.url} aria-current={p.url === path ? 'page' : undefined}>
+                      {p.name}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </nav>
+        </details>
+      </aside>
+
+      <article class="prose prose--wide">
+        <slot />
+
+        <section aria-labelledby="page-faq">
+          <h2 id="page-faq">常见问题</h2>
+          <div class="faq">
+            {
+              faq.map((f) => (
+                <details>
+                  <summary>{f.q}</summary>
+                  <div set:html={renderInline(f.a)} />
+                </details>
+              ))
+            }
+          </div>
+        </section>
+      </article>
+    </div>
+  </div>
+</Base>

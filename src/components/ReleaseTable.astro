@@ -1,0 +1,142 @@
+---
+import {
+  getProject,
+  getReleases,
+  formatDate,
+  formatSize,
+  archLabel,
+  variantLabel,
+  PLATFORM_LABEL,
+  type Asset,
+} from '../lib/releases';
+
+interface Props {
+  project: string;
+  channel?: 'stable' | 'prerelease';
+  platform?: string;
+  /** 只显示这些变体（如 ['wpf','avalonia']），省略则全部显示 */
+  variants?: string[];
+  /** 只显示这些架构 */
+  architectures?: string[];
+  caption?: string;
+  showHash?: boolean;
+  showPlatform?: boolean;
+}
+
+const { project, channel = 'stable', platform, variants, architectures, caption, showHash = true, showPlatform } = Astro.props;
+const p = getProject(project);
+const data = getReleases(project);
+const rel = channel === 'stable' ? data.stable : data.prerelease;
+
+let assets: Asset[] = rel?.assets ?? [];
+if (platform) assets = assets.filter((a) => a.platform === platform);
+if (variants) assets = assets.filter((a) => variants.includes(a.variant));
+if (architectures) assets = assets.filter((a) => architectures.includes(a.architecture));
+
+const withPlatform = showPlatform ?? !platform;
+const hasSig = assets.some((a) => a.signatureUrl);
+const hasDgst = assets.some((a) => a.checksumUrl);
+const hasVerifyCol = hasSig || hasDgst;
+const channelLabel = channel === 'stable' ? '稳定版' : '预发布';
+const tableCaption =
+  caption ?? `${p.name} ${rel?.tag ?? ''}${platform ? ` ${PLATFORM_LABEL[platform] ?? platform}` : ''} 发行文件（${channelLabel}）`;
+---
+
+{
+  !rel ? (
+    <div class="callout callout--warn" role="note">
+      <p>
+        {channel === 'prerelease'
+          ? `${p.name} 目前没有比稳定版更新的预发布版本。`
+          : `暂时没有可验证的 ${p.name} 稳定版发行数据。`}
+        请直接<a href={p.releasesUrl} rel="noopener noreferrer">查看上游发布页</a>。
+      </p>
+    </div>
+  ) : (
+    <div data-asset-group>
+      <p class="release-meta">
+        <strong>
+          {p.name} {rel.tag}
+        </strong>
+        <span class={`chip ${channel === 'stable' ? 'chip--stable' : 'chip--pre'}`}>{channelLabel}</span>
+        <span>上游发布于 {formatDate(rel.publishedAt)}</span>
+        <span>本站核验于 {data.verifiedAt}</span>
+        <a href={rel.releaseUrl} rel="noopener noreferrer">
+          上游发行页
+        </a>
+        {data.fetchStatus !== 'ok' && <span class="chip chip--pre">数据未能刷新，显示的是上次核验的快照</span>}
+      </p>
+      {assets.length === 0 ? (
+        <p>
+          这个发行里没有符合条件的文件。请到<a href={rel.releaseUrl} rel="noopener noreferrer">上游发行页</a>核对。
+        </p>
+      ) : (
+        <div class="table-wrap" tabindex="0" role="region" aria-label={tableCaption}>
+          <table class="release-table">
+            <caption class="sr-only">{tableCaption}</caption>
+            <thead>
+              <tr>
+                <th scope="col">文件名</th>
+                {withPlatform && <th scope="col">系统</th>}
+                <th scope="col">架构</th>
+                <th scope="col">类型</th>
+                <th scope="col">大小</th>
+                {hasVerifyCol && <th scope="col">校验文件</th>}
+                <th scope="col">下载（GitHub）</th>
+              </tr>
+            </thead>
+            <tbody>
+              {assets.map((a) => (
+                <tr
+                  data-asset
+                  data-client={project}
+                  data-channel={channel}
+                  data-platform={a.platform}
+                  data-arch={a.architecture}
+                  data-type={a.packageType}
+                  data-variant={a.variant}
+                >
+                  <td>
+                    <code>{a.assetName}</code>
+                    {showHash && a.sha256 && (
+                      <span class="hash" title="GitHub 发行页给出的 SHA-256 摘要">
+                        sha256:{a.sha256}
+                      </span>
+                    )}
+                  </td>
+                  {withPlatform && <td>{PLATFORM_LABEL[a.platform] ?? a.platform}</td>}
+                  <td>{archLabel(a.architecture)}</td>
+                  <td>
+                    {a.packageType}
+                    {a.variant !== 'standard' && <span> · {variantLabel(a.variant)}</span>}
+                  </td>
+                  <td>{formatSize(a.size)}</td>
+                  {hasVerifyCol && (
+                    <td>
+                      {a.signatureUrl && (
+                        <a href={a.signatureUrl} rel="noopener noreferrer nofollow" aria-label={`.sig 签名文件：${a.assetName}`}>
+                          .sig
+                        </a>
+                      )}
+                      {a.checksumUrl && (
+                        <a href={a.checksumUrl} rel="noopener noreferrer nofollow" aria-label={`.dgst 摘要文件：${a.assetName}`}>
+                          .dgst
+                        </a>
+                      )}
+                      {!a.signatureUrl && !a.checksumUrl && <span>无</span>}
+                    </td>
+                  )}
+                  <td>
+                    <a class="dl" href={a.url} rel="noopener noreferrer nofollow" aria-label={`下载 ${a.assetName}（GitHub）`}>
+                      下载
+                    </a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  )
+}

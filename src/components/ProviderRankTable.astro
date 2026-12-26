@@ -1,0 +1,60 @@
+---
+import { FIT_LABEL, SPONSORED_REL, money, perGb, protocolText, type Ranked } from '../lib/providers';
+
+interface Props {
+  rows: Ranked[];
+  caption: string;
+  /** 起始名次 */
+  start?: number;
+  showFit?: boolean;
+}
+const { rows, caption, start = 1, showFit = false } = Astro.props;
+---
+
+<div class="table-wrap" tabindex="0" role="region" aria-label={caption}>
+  <table class="provider-table">
+    <caption class="sr-only">{caption}</caption>
+    <thead>
+      <tr>
+        <th scope="col">顺序</th>
+        <th scope="col">机场</th>
+        <th scope="col">比较的套餐</th>
+        <th scope="col">月付原价</th>
+        <th scope="col">每 GB</th>
+        <th scope="col">协议</th>
+        {showFit && <th scope="col">v2flyNG</th>}
+        <th scope="col">优惠码</th>
+        <th scope="col">官网（推广）</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map(({ provider: p, plan }, i) => (
+          <tr>
+            <td>{start + i}</td>
+            <th scope="row">
+              <a href={p.url}>{p.name}</a>
+            </th>
+            <td>{plan.gbText}/月</td>
+            <td>{money(plan.monthly)}</td>
+            <td>{perGb(plan)}</td>
+            <td>{protocolText(p)}</td>
+            {showFit && (
+              <td>
+                <span class={`chip fit--${p.v2flyFit}`}>{FIT_LABEL[p.v2flyFit]}</span>
+              </td>
+            )}
+            <td>
+              <code>{p.coupon}</code> {p.discount.replace(/（.*$/, '')}
+            </td>
+            <td>
+              <a href={p.link} rel={SPONSORED_REL} target="_blank" aria-label={`访问官网：${p.name}（推广链接，新窗口打开）`}>
+                访问官网
+              </a>
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

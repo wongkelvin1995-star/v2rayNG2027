@@ -1,0 +1,74 @@
+---
+import ProviderLayout from '../../../layouts/ProviderLayout.astro';
+import ProviderRankTable from '../../../components/ProviderRankTable.astro';
+import { RANK_V2FLYNG, pageMeta } from '../../../lib/providers';
+
+const meta = pageMeta('subscription/providers/v2flyng');
+const full = RANK_V2FLYNG.filter((r) => r.provider.v2flyFit === 'full');
+const partial = RANK_V2FLYNG.filter((r) => r.provider.v2flyFit === 'partial');
+const check = RANK_V2FLYNG.filter((r) => r.provider.v2flyFit === 'check');
+const faq = [
+  {
+    q: 'v2flyNG 的订阅地址从哪里来？',
+    a: 'v2flyNG 本身不提供订阅地址。它来自你自己的服务器，或你购买的服务。下单后向客服索取，再按 [v2flyNG 订阅导入](/v2flyng/subscription/) 添加。',
+  },
+  {
+    q: 'VLESS 机场在 v2flyNG 上一定不能用吗？',
+    a: '不能这样断言。V2Fly 文档写的是已弃用、可能被移除，本站也没有实测 v2flyNG 1.10.31。准确的说法是风险更高，所以不建议首选。',
+  },
+  {
+    q: '为了用机场，要不要从 v2flyNG 换成 v2rayNG？',
+    a: '多数情况值得考虑。v2rayNG 支持 Xray 内核，更新也更活跃，可选的机场更多。两者区别见 [v2rayNG 和 v2flyNG 的区别](/compare/v2rayng-v2flyng/)。',
+  },
+];
+---
+
+<ProviderLayout
+  path="/subscription/providers/v2flyng/"
+  title={meta.title}
+  h1={meta.h1}
+  description={meta.description}
+  lead={meta.lead}
+  crumbs={[
+    { name: '机场推荐', path: '/subscription/providers/' },
+    { name: meta.navLabel, path: '/subscription/providers/v2flyng/' },
+  ]}
+  faq={faq}
+  itemList={RANK_V2FLYNG.map((r) => ({ name: r.provider.name, path: r.provider.url }))}
+>
+  <h2 id="why">为什么要先看协议</h2>
+  <p>v2rayNG 可以用 Xray 内核，v2flyNG 只有 V2Fly 内核。下表是 V2Fly 文档对名单中几种协议的说法，查阅于 2026-12-24：</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="协议与 V2Fly 内核的匹配">
+    <table>
+      <thead>
+        <tr><th scope="col">机场使用的协议</th><th scope="col">V2Fly 文档</th><th scope="col">对 v2flyNG 用户的建议</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row"><a href="/protocols/shadowsocks/">Shadowsocks</a></th><td>列出，无弃用标注</td><td>优先选择</td></tr>
+        <tr><th scope="row"><a href="/protocols/trojan/">Trojan</a></th><td>列出，并建议用它替代 VLESS</td><td>可以选择</td></tr>
+        <tr><th scope="row"><a href="/protocols/vless/">VLESS</a></th><td>标注为已弃用，可能被移除</td><td>不建议首选</td></tr>
+        <tr><th scope="row">VLESS 配合 REALITY</th><td>没有 REALITY 的说明</td><td>改用 v2rayN 或 v2rayNG</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>这是依据文档的判断，不是连接测试。1.10.31 内置的内核版本也没有核验，所以每一组都建议先月付再长期。三组的先后由协议决定；同一组内，站长重点推荐的在前，其余按价格排列。</p>
+
+  <h2 id="full">协议全部匹配（{full.length} 家）</h2>
+  <p>资料里只列出 Shadowsocks，导入后通常不需要按协议挑节点。</p>
+  <ProviderRankTable rows={full} caption="协议全部匹配 v2flyNG 的机场" />
+
+  <h2 id="partial">部分节点匹配（{partial.length} 家）</h2>
+  <p>资料里列出多种协议。导入后只留 Shadowsocks 或 Trojan 节点；如果这两类节点太少，就不值得为它付费。</p>
+  <ProviderRankTable rows={partial} start={full.length + 1} caption="部分节点匹配 v2flyNG 的机场" />
+
+  <h2 id="check">不建议 v2flyNG 用户首选（{check.length} 家）</h2>
+  <p>资料只列出 VLESS。已经买了其中一家的话，换成 <a href="/v2rayng/">v2rayNG</a> 通常比反复调试更省事。</p>
+  <ProviderRankTable rows={check} start={full.length + partial.length + 1} caption="不建议 v2flyNG 用户首选的机场" />
+
+  <h2 id="test">导入后怎么验证</h2>
+  <ol>
+    <li>先只连一个 Shadowsocks 节点，确认内核能正常启动。</li>
+    <li>打开应用日志，看有没有不支持的协议或配置解析失败的提示。</li>
+    <li>同一节点在 v2rayNG 能连、在 v2flyNG 不能连，首先怀疑内核差异，参见 <a href="/troubleshooting/v2flyng-no-connection/">v2flyNG 无法连接</a>。</li>
+  </ol>
+</ProviderLayout>

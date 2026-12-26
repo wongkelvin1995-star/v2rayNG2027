@@ -1,0 +1,20 @@
+# Cloudflare Pages 重定向规则
+# 语法：来源 目标 状态码
+# 只为确实存在的旧地址或常见误输入建立 301，不批量制造跳转。
+
+/index.html             /                    301
+/sitemap                /site-map/           301
+/sitemap/               /site-map/           301
+/downloads              /download/           301
+/downloads/             /download/           301
+/faq                    /troubleshooting/    301
+/faq/                   /troubleshooting/    301
+/tutorials              /tutorial/           301
+/tutorials/             /tutorial/           301
+/subscription           /subscription/providers/ 302
+/subscription/          /subscription/providers/ 302
+/v2rayN/                /v2rayn/             301
+/v2rayNG/               /v2rayng/            301
+/v2flyNG/               /v2flyng/            301
+
+# www → 裸域、http → https 需要在 Cloudflare 的域名与规则里配置（见 docs/DEPLOY.md），这里无法处理跨主机跳转。

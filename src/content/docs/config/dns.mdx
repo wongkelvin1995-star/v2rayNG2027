@@ -1,0 +1,153 @@
+---
+title: "V2Ray DNS 配置原理：内置 DNS、系统 DNS 与路由的关系"
+description: "V2Ray DNS 配置常被误解为“改了就能换解析”。本页依据 V2Fly 与 Xray 官方文档说明内置 DNS 在什么情况下才会被用到、它与系统 DNS 的分工、解析结果怎样影响路由匹配，并对照服务器地址写法与常用字段。"
+h1: "V2Ray DNS 配置：内置 DNS 管什么、不管什么"
+navLabel: "DNS 配置"
+keyword: "V2Ray DNS 配置"
+section: config
+priority: P1
+template: doc
+lead: "内核里的 DNS 不是系统 DNS 的替代品。它只在几种特定情况下才被调用：路由需要把域名换成 IP 来匹配规则，或者某个出站被要求先解析再连接。先弄清它什么时候出场，再谈怎么配，才不会改了半天却看不到任何变化。"
+published: 2026-12-24
+updated: 2026-12-24
+appliesTo: "V2Ray Core v5.x（V2Fly，v4 与 v5 两种配置格式）与 Xray-core v26.x 的在线文档，2026-12-24 查阅"
+tested: false
+testNote: "内置 DNS 的用途、查询流程、字段与版本标注均来自 V2Fly 与 Xray 官方文档，本站没有抓包或运行内核验证。示例为 V2Fly v4 写法的结构示意。图形客户端生成了怎样的 DNS 配置、界面选项与字段如何对应，本站未实测。"
+sources: [cfg-v2fly-v4-dns, cfg-v2fly-v5-dns, cfg-xray-dns, cfg-v2fly-v4-overview, cfg-v2fly-v5-overview, cfg-xray-config-index, cfg-v2fly-v4-routing, cfg-xray-routing, cfg-v2fly-v4-freedom, cfg-xray-freedom, cfg-xray-outbound, cfg-xray-inbound]
+faq:
+  - q: "配置里完全不写 dns 会怎样？"
+    a: "三份文档的说法一致：没有配置这一项时，使用本机（系统）的 DNS 设置。对只想导入自有配置并连接的读者来说，这通常已经够用；只有当路由或出站确实需要内核自己解析域名时，才有必要去配置它。"
+  - q: "我改了 dns 里的 servers，为什么看不出任何变化？"
+    a: "很可能是内置 DNS 根本没被用到。路由的 `domainStrategy` 为默认的 `AsIs` 时不做解析；代理出站通常把域名原样交给服务器，由服务器那一端解析；V2Fly 文档还写明 `freedom` 出站默认不使用内置 DNS。先对照本页“什么时候会用到内置 DNS”一节确认是否命中了其中任何一种。"
+  - q: "内置 DNS 可以当成一台普通的 DNS 服务器来用吗？"
+    a: "不适合。V2Fly 与 Xray 的文档都写明它只处理基础的 IP 查询，也就是 A 和 AAAA 记录；V2Fly 文档直接建议需要完整 DNS 功能时使用 CoreDNS 这类专门的软件。"
+  - q: "把服务器地址换成 https 开头的 DoH，是不是就不会有 DNS 泄漏了？"
+    a: "不能这样推断。DoH 只是让“内核发出的这一次查询”走加密通道。域名可能早在交给内核之前就被本机程序用系统 DNS 解析过；写成 `localhost` 的查询不受内核控制；V2Fly 文档还提醒 `queryStrategy` 与 `freedom` 的解析策略不一致时，查询可能被 Go 运行时接管。查询到底从哪里发出，定位方法见 [DNS 故障排查](/troubleshooting/dns/)。"
+next:
+  href: /config/transports/
+  label: "下一课：传输方式与 TLS"
+---
+
+## 先分清三个“谁在解析”
+
+一次访问里，域名可能在三个不同的地方被解析成 IP。排查 DNS 问题的头一步，是确定问题发生在哪一处。
+
+| 谁在解析 | 发生在什么时候 | 由什么决定 | 内核管得到吗 |
+| --- | --- | --- | --- |
+| 本机程序与操作系统 | 程序在把请求交给本地入站之前，先用系统 DNS 查了 IP | 程序自身的行为与系统的 DNS 设置 | 管不到；内核收到的已经是 IP，只能靠入站嗅探把域名找回来 |
+| 内核的内置 DNS | 路由需要 IP 才能匹配规则时，或某个出站被要求先解析再连接时 | 配置里的 `dns`、路由的 `domainStrategy`、出站的解析策略 | 管得到，本页讲的就是这一层 |
+| 服务器那一端 | 代理出站把域名原样发给服务器之后 | 服务器的系统与配置 | 本地配置管不到 |
+
+这张表也解释了一个常见困惑：同一个域名，在本机用系统工具查到的结果，和经代理访问时实际连到的地址，可以不是同一个，因为做解析的不是同一方。
+
+## 什么时候会用到内置 DNS
+
+两份文档对内置 DNS 的定位是一致的：它是给内核自己用的。
+
+V2Fly 文档的说法是，内置 DNS 组件用来对目标地址（域名）进行解析，同时为 IP 路由规则的匹配提供依据。Xray 文档把用途列得更细，共三类：
+
+1. **路由阶段**：把域名解析成 IP，让带 `ip` 条件的规则可以匹配。文档特别注明，这只在路由的 `domainStrategy` 为 `IPIfNonMatch` 或 `IPOnDemand` 时才会发生。
+2. **出站阶段**：出站被设置为先解析再连接时，例如把 `targetStrategy` 或 `sockopt.domainStrategy` 设为 `UseIP`。
+3. **DNS 劫持或递归**：在 TUN 或透明代理场景，用路由配合 DNS 出站把系统发出的 DNS 请求引到内置 DNS。
+
+反过来说，下面几种情况下内置 DNS **不会出场**：
+
+- 路由的 `domainStrategy` 保持默认的 `AsIs`。
+- 流量走代理出站，且出站把域名原样交给服务器。
+- V2Fly 的 `freedom` 出站保持默认：文档写明它的 `domainStrategy` 默认是 `AsIs`，此时不使用内置 DNS，要改成 `UseIP`、`UseIPv4` 或 `UseIPv6` 才会用到。
+
+还有两条能力边界：内置 DNS 只处理 A 与 AAAA 两种查询（两份文档均有此说明）；整块 `dns` 不写时，内核使用本机的 DNS 设置。
+
+## 解析结果怎样影响路由
+
+当 `domainStrategy` 不是 `AsIs` 时，内置 DNS 的回答会直接决定一条连接命中哪条 IP 规则。这带来两个推论：
+
+- **解析错了，路由就跟着错。** 规则本身没有问题，但域名被解析到了意料之外的地址，于是落进了另一条规则。两份文档都提供了按预期范围过滤结果的字段：V2Fly 是 `expectIPs`，Xray 是 `expectedIPs` 与 `unexpectedIPs`。
+- **DNS 查询本身也是流量。** 内核向上游 DNS 服务器发出的查询，同样要有一个去处。文档对此有明确划分：普通写法的查询会经过路由；地址里带 `+local` 的不经路由，直接由直连出站发出；写成 `localhost` 的交给本机预设的 DNS，这类请求不受内核控制。
+
+为了让查询的去向可控，`dns` 可以设置 `tag`。设了之后，路由规则就能用 `inboundTag` 匹配到这些查询，再明确指定它们走哪个出站。Xray 文档还提醒了一个容易踩的坑：DNS 服务器地址本身是域名时，解析它又需要 DNS，可能形成循环，建议在 `hosts` 里为它写一条静态映射。
+
+路由规则一侧的细节见 [路由规则](/config/routing/)。
+
+## 服务器地址的几种写法
+
+`servers` 里每一项的写法，决定了查询用什么协议发出、是否经过路由。表中“版本”一列是 V2Fly v4 文档给出的起始版本；Xray 文档没有逐项标注版本。
+
+| 写法 | 含义 | 是否经过路由 | V2Fly v4 文档 | Xray 文档 |
+| --- | --- | --- | --- | --- |
+| 纯 IP，如 `203.0.113.10` | 传统的 UDP 查询，默认端口 53 | 经过 | 有 | 有 |
+| `tcp://` 开头 | 通过 TCP 查询 | 经过 | 有，v4.40.0+ | 有 |
+| `tcp+local://` 开头 | 通过 TCP 查询 | 不经过，直连发出 | 有，v4.40.0+ | 有 |
+| `https://` 开头 | DNS over HTTPS | 经过 | 有，v4.22.0+ | 有 |
+| `https+local://` 开头 | DNS over HTTPS | 不经过，直连发出 | 有，v4.22.0+ | 有 |
+| `quic+local://` 开头 | DNS over QUIC | 不经过，直连发出 | 有，v4.34.0+，默认端口 784 | 有，默认端口 853 |
+| `localhost` | 使用本机预设的 DNS | 不受内核控制 | 有 | 有 |
+| `fakedns` | 使用 FakeDNS | 不适用 | 有，v4.35.0+ | 有 |
+| `udp://`、`h2c://` 开头 | 显式的 UDP 查询、明文 h2c 形式的 DoH | 以文档为准 | 未列出 | 有 |
+
+（来源：V2Fly 文档《DNS 域名解析》；Xray 文档《内置 DNS 服务器》。表中的 IP 是文档保留地址，仅作占位。）
+
+## 常用字段对照
+
+三种配置格式里，同一个作用的字段名并不相同。
+
+| 作用 | V2Fly v4 | V2Fly v5 | Xray |
+| --- | --- | --- | --- |
+| 上游服务器列表 | `servers` | `nameServer` | `servers` |
+| 静态域名映射 | `hosts` | `staticHosts` | `hosts` |
+| 查询 A 还是 AAAA | `queryStrategy`：`UseIP`、`UseIPv4`、`UseIPv6` | `queryStrategy`：`USE_IP`、`USE_IP4`、`USE_IP6` | `queryStrategy`：另有 `UseSystem` |
+| 某台服务器优先负责的域名 | `domains` | `prioritizedDomain` | `domains` |
+| 按预期范围过滤结果 | `expectIPs` | `expectIPs` | `expectedIPs`、`unexpectedIPs` |
+| 缓存开关 | `disableCache` | `cacheStrategy`；`disableCache` 标为弃用 | `disableCache`，另有 `serveStale` |
+| 回退查询的控制 | `disableFallback`、`disableFallbackIfMatch`、`skipFallback` | `fallbackStrategy` | 同 v4，另有 `finalQuery` |
+| 给查询打标记 | `tag` | `tag` | `tag` |
+| 是否读取系统 hosts 文件 | 未列出 | 未列出 | `useSystemHosts` |
+
+查询的大致顺序，两份文档描述相近：先查 `hosts`，命中就直接返回；没命中时，优先使用 `domains` 与该域名匹配的服务器；这些服务器失败或结果被过滤掉之后，再按配置顺序用其余服务器做回退查询。
+
+## 一个结构示意
+
+<Callout type="warn" title="这是结构示意，不能直接用于连接">
+
+下面的片段采用 V2Fly v4 写法，`dns.example.com` 与 `203.0.113.10` 都是占位值，不是可用的 DNS 服务。它只用来说明各字段的位置关系。
+
+</Callout>
+
+```json
+{
+  "dns": {
+    "hosts": {
+      "dns.example.com": "203.0.113.10"
+    },
+    "servers": [
+      "https://dns.example.com/dns-query",
+      "localhost"
+    ],
+    "queryStrategy": "UseIPv4",
+    "tag": "dns-query"
+  }
+}
+```
+
+逐项来看：`hosts` 为 DoH 服务器的域名写了静态映射，避免“为了查 DNS 先要查 DNS”；`servers` 的头一项经过路由发出，`localhost` 作为后备交给系统；`queryStrategy` 只查 A 记录，V2Fly 文档建议没有 IPv6 的用户这样设置；`tag` 让路由规则可以用 `inboundTag` 指定这些查询的出站。
+
+## 稳妥的默认做法
+
+以下是本站依据文档整理的建议，不是上游的硬性要求：
+
+1. **没有明确需求就不写 `dns`。** 缺省使用系统设置，行为最容易预测。
+2. **先确认内置 DNS 真的会被用到**，再去调整它。对照前面“什么时候会用到”一节。
+3. **让 IP 版本前后一致。** V2Fly 文档提醒：`queryStrategy` 与 `freedom` 出站的解析策略如果指向不同的 IP 版本，查询可能被 Go 运行时接管，造成 DNS 泄漏。
+4. **用域名形式的服务器地址时，配上 `hosts` 映射**，避免解析循环。
+5. **给 `dns` 设 `tag`，并在路由里写明它的去向**，不要让查询的出口取决于“碰巧没命中任何规则”。
+6. **只填你信任的 DNS 服务器。** 无论用哪种协议，上游服务器都能看到你查询的域名。加密查询保护的是传输途中的内容，不等于匿名。
+
+## 出问题时去哪里
+
+本页只讲原理与配置。域名解析失败、解析结果不对、怀疑查询没有按预期路径发出，这类现象的定位步骤在 [DNS 故障排查](/troubleshooting/dns/)。修改配置后，照例先用 [本地检查工具](/lab/) 查语法，再用 [内核测试命令](/config/json/) 确认内核接受。
+
+## 自测
+
+1. 路由的 `domainStrategy` 为 `AsIs`、流量全部走代理出站时，内置 DNS 会参与目标域名的解析吗？
+2. `https://` 与 `https+local://` 两种写法，查询的出口有什么不同？
+3. 为什么说 `localhost` 这一项“不受内核控制”？

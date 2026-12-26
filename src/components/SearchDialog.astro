@@ -1,0 +1,16 @@
+---
+// 站内本地搜索：首次打开时才加载 /search-index.json，在浏览器内做子串匹配，不向任何服务器发送查询词。
+// 无 JS 时页头的搜索入口是一个指向 /site-map/ 的普通链接。
+---
+
+<dialog class="search-dialog" id="search-dialog" aria-label="站内搜索">
+  <form method="dialog" class="search-dialog__head">
+    <label class="sr-only" for="search-input">搜索关键词</label>
+    <input id="search-input" type="search" placeholder="搜索页面，例如：v2rayNG APK、订阅导入、TUN" autocomplete="off" spellcheck="false" />
+    <button class="btn btn--secondary" type="submit">关闭</button>
+  </form>
+  <ul class="search-results" id="search-results" aria-live="polite"></ul>
+  <p class="search-hint" id="search-hint">
+    搜索只在你的浏览器里进行，查询词不会被上传。也可以直接查看<a href="/site-map/">站点地图</a>。
+  </p>
+</dialog>

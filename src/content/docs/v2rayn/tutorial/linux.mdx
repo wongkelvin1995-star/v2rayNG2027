@@ -1,0 +1,165 @@
+---
+title: "v2rayN Linux 教程：deb、rpm、zip 怎么选与上游安装命令"
+description: "v2rayN Linux 教程：按发行版和 CPU 架构在 deb、rpm、zip 之间做选择，使用上游给出的 apt 与 dnf 安装命令或 zip 便携运行方式，留意 Wiki 文件名与实际资产名的出入、8.0.x 预发布精简的架构，以及卸载与数据位置。"
+h1: "v2rayN Linux 教程：按发行版与架构选包并安装"
+navLabel: "Linux 教程"
+keyword: "v2rayN Linux 教程"
+section: tutorial
+priority: P1
+template: doc
+lead: "Linux 上的 v2rayN 有 deb、rpm、zip 三种包。先用两条命令确认发行版和架构，再对照决策表选包；安装命令直接取自上游 Wiki，但其中 rpm 的文件名与发行页实际资产名不一致，照抄会找不到文件。"
+published: 2026-12-24
+updated: 2026-12-24
+appliesTo: "v2rayN 7.25.6（稳定版）的 Linux 包；8.0.6 预发布只保留 x64 与 arm64；支持的发行版范围出自针对 v8.x 的 Wiki 页"
+tested: false
+testNote: "包类型、支持的发行版与安装命令来自上游 Wiki《发布文件介绍 (v8.x)》，资产清单来自上游发行数据，关闭窗口与备份行为来自《重要界面功能介绍》。未在任何 Linux 发行版上实机安装；deb / rpm 安装后的包名、数据目录、桌面环境下系统代理的实际效果均未核验。"
+sources: [v2rayn-wiki-files, v2rayn-releases, v2rayn-wiki-ui, v2rayn-wiki-faq, v2rayn-readme]
+releaseProjects: [v2rayn]
+faq:
+  - q: "Arch、openSUSE 这类不在上游支持列表里的发行版怎么装 v2rayN？"
+    a: "上游 Wiki 列出的只有 Debian 12+、Ubuntu 24.04+、Fedora 36+、Redhat 9+。不在列表里的发行版，上游没有给出安装方式；可以尝试 zip 便携包，但能否运行取决于系统自带的依赖库，本站未测试，不作保证。"
+  - q: "照着 Wiki 的 dnf 命令安装，提示找不到 rpm 文件，是下载坏了吗？"
+    a: "多半不是。Wiki 里 x64 的 rpm 写作 `v2rayN-linux-rhel-x64.rpm`，而 7.25.6 与 8.0.6 发行页上的实际文件名是 `v2rayN-linux-rhel-64.rpm`。命令里的文件名要与你下载到的文件一致，以发行页为准。"
+  - q: "龙芯或 RISC-V 的机器能用 v2rayN 吗？"
+    a: "稳定版 7.25.6 提供了 loong64 与 riscv64 的 deb 和 rpm，但没有对应的 zip 便携包。8.0.6 预发布已不再提供这两种架构，上游称之为精简 Linux 发布架构。如果你依赖它们，升级前要先确认新版本还有没有对应的包。"
+  - q: "可以用 sudo 来运行 zip 便携版吗？"
+    a: "上游 Wiki 写的是以普通用户运行 `./v2rayN`。以 root 运行会让配置和日志文件归 root 所有，之后普通用户再打开时可能读写失败，也无谓地扩大了权限。需要特权的只有 TUN 等个别功能，见[TUN 模式](/guide/tun/)。"
+next:
+  href: /v2rayn/subscription/
+  label: "下一课：在 v2rayN 里管理自有订阅"
+---
+
+## 学习目标
+
+- 用命令确认发行版与 CPU 架构。
+- 在 deb、rpm、zip 三种包之间做出选择，并知道稳定版与预发布在架构上的差别。
+- 用上游给出的命令安装，或以便携方式运行。
+- 知道卸载前要先查什么，以及数据目录为什么需要你自己确认。
+
+界面、导入、启用这些共通步骤见[v2rayN 共通流程](/v2rayn/tutorial/)。
+
+## 适用范围与版本
+
+上游 Wiki 写明支持 Debian 12+、Ubuntu 24.04+、Fedora 36+、Redhat 9+（来源：上游 Wiki《发布文件介绍》，标注针对 v8.x）。这份范围是否原样适用于 7.25.6，上游没有单独说明。
+
+## 开始之前：确认发行版与架构
+
+```bash
+cat /etc/os-release
+uname -m
+```
+
+`uname -m` 的输出与文件名里架构标记的对应关系：
+
+| `uname -m` 输出 | 文件名里的标记 | 7.25.6（稳定版） | 8.0.6（预发布） |
+| --- | --- | --- | --- |
+| `x86_64` | `linux-64`、`rhel-64` | deb、rpm、zip | deb、rpm、zip |
+| `aarch64` | `linux-arm64`、`rhel-arm64` | deb、rpm、zip | deb、rpm、zip |
+| `loongarch64` | `linux-loong64`、`rhel-loong64` | deb、rpm（无 zip） | 不再提供 |
+| `riscv64` | `linux-riscv64`、`rhel-riscv64` | deb、rpm（无 zip） | 不再提供 |
+
+（来源：两个发行的实际资产列表；8.0.6 的变化上游称为“精简 Linux 发布架构”。）
+
+## 三种包怎么选
+
+| 你的情况 | 建议的包 | 原因 |
+| --- | --- | --- |
+| Debian 12+ 或 Ubuntu 24.04+，想让 apt 管理 | `.deb` | 上游标明 deb 适用 Debian / Ubuntu，属于安装版 |
+| Fedora 36+ 或 Redhat 9+，想让 dnf 管理 | `.rpm` | 上游标明 rpm 适用 Fedora / Redhat，属于安装版 |
+| 发行版在支持列表内，但想把数据与程序放在同一个文件夹 | `.zip` | 便携版，数据存在解压目录，可复制多份互相独立 |
+| 没有 root 权限 | `.zip` | 解压与运行都不需要 sudo |
+| 发行版不在支持列表内 | 先试 `.zip` | 上游未覆盖，能否运行取决于系统依赖，未实测 |
+| loong64 或 riscv64 架构 | 7.25.6 的 `.deb` 或 `.rpm` | 这两种架构没有 zip，且预发布已不再提供 |
+
+安装或运行之前请先做签名校验，方法见[下载校验](/guide/verify-download/)。当前稳定版的 Linux 文件如下，完整选型说明在[Linux 下载页](/download/linux/)。
+
+<ReleaseTable project="v2rayn" platform="linux" showHash={false} />
+
+## 安装
+
+### deb（Debian / Ubuntu）
+
+在存放安装包的目录里执行上游给出的命令（arm64 机器把文件名换成 `v2rayN-linux-arm64.deb`）：
+
+```bash
+sudo apt install -y ./v2rayN-linux-64.deb
+```
+
+文件名前的 `./` 不能省，它告诉 apt 这是本地文件而不是软件源里的包名。
+
+### rpm（Fedora / Redhat）
+
+```bash
+sudo dnf install -y ./v2rayN-linux-rhel-64.rpm
+```
+
+<Callout type="warn" title="Wiki 里的文件名与实际资产名不一致">
+
+上游 Wiki 的命令写的是 `v2rayN-linux-rhel-x64.rpm`，但 7.25.6 与 8.0.6 发行页上的实际文件名是 `v2rayN-linux-rhel-64.rpm`（没有 x）。上面的命令已按实际资产名书写。arm64 的 `v2rayN-linux-rhel-arm64.rpm` 两处一致。无论如何，以你下载到的文件名为准。
+
+</Callout>
+
+### zip（便携运行）
+
+解压到你有写权限的目录后，上游给出的用法是赋予执行权限，再以普通用户运行：
+
+```bash
+chmod +x v2rayN
+./v2rayN
+```
+
+路径同样建议只用英文字符、不带空格（来源：上游 Wiki《常见问题》）。便携版不会出现在应用菜单里，需要的话自行创建启动器。
+
+## 首次启动之后
+
+共通步骤见[共通流程](/v2rayn/tutorial/)。Linux 上请额外留意：
+
+- **系统代理是否生效取决于桌面环境。** 上游 Wiki 没有逐一说明各桌面环境下“自动配置系统代理”的实现方式，本站也未实测。选了之后请到桌面环境自己的网络代理设置里核对；命令行程序通常不读桌面的代理设置，需要单独配置。原理见[系统代理](/guide/system-proxy/)。
+- **关窗口就是退出。** 在非 Windows 系统上，点关闭会结束运行并退出所有进程（来源：上游 Wiki《重要界面功能介绍》；受一个设置项控制，以你安装的版本为准）。
+- **备份文件的扩展名。** 上游 Wiki 提到在非 Windows 系统上做“备份和还原”时，备份需要把扩展名改为 zip，还原时只能选择 zip 文件。
+
+GNOME 桌面可以这样查看当前代理模式，其它桌面环境请用各自的设置界面：
+
+```bash
+gsettings get org.gnome.system.proxy mode
+```
+
+输出 `'none'` 表示没有启用系统代理，`'manual'` 表示手动代理已启用。
+
+## 数据位置
+
+- **zip 便携版**：就在解压出来的文件夹里，备份时整体复制即可。
+- **deb / rpm 安装版**：上游只说数据存放在“系统规定的用户文件位置”，没有给出具体路径，**本站未核验**，不在这里猜测目录名。上游 Wiki 提到程序里有“打开存储所在的位置”这项功能，专门用于在不同安装方式下找到配置与日志，请用它确认。
+
+## 卸载
+
+安装版的包名本站没有核验，所以先查再删，不要照抄别处的包名：
+
+```bash
+# Debian / Ubuntu：先找到包名
+dpkg -l | grep -i v2rayn
+# 然后用查到的包名卸载
+sudo apt remove <查到的包名>
+
+# Fedora / Redhat：先找到包名
+rpm -qa | grep -i v2rayn
+sudo dnf remove <查到的包名>
+```
+
+卸载包通常不会删除你用户目录下的配置数据。是否保留由你决定：打算重装就留着；不再使用则在确认位置后手动删除——里面有订阅地址等凭据，不要留在共用机器上。
+
+zip 便携版没有“卸载”一说：退出程序，确认系统代理已恢复，删除文件夹即可。
+
+## 常见错误
+
+- **在错误的目录执行安装命令**：`./文件名` 是相对当前目录的，先 `cd` 到安装包所在目录。
+- **给 x86_64 机器下了 arm64 包**：安装时会报架构不匹配。
+- **用 sudo 跑便携版**：配置文件变成 root 所有，之后普通用户打不开。
+- **升级到预发布后发现架构没了**：loong64、riscv64 用户请留在 7.25.6，或先看[v2rayN 版本说明](/versions/v2rayn/)。
+
+## 自测
+
+- 你的 `uname -m` 输出是什么？对应文件名里的哪个标记？
+- 为什么本页 rpm 命令里的文件名与 Wiki 不同？
+- 安装版的数据目录应该用什么办法确认？
+- 卸载之前先执行哪条命令？

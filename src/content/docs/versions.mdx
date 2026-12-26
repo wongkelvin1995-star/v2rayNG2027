@@ -1,0 +1,77 @@
+---
+title: "V2Ray 客户端版本更新｜v2rayN、v2rayNG、v2flyNG 发行记录"
+description: "跟踪 v2rayN、v2rayNG、v2flyNG 三款客户端与两个内核的上游发行：当前稳定版、预发布、发布日期、变更概括与核验日期，并说明稳定版与预发布的区别和升级前的准备。"
+h1: "V2Ray 客户端版本更新与发行渠道"
+navLabel: "版本总览"
+keyword: "V2Ray 客户端版本"
+section: versions
+priority: P0
+template: versions
+lead: "三款客户端和两个内核各自独立发版，版本号互不对应。本页汇总每个项目当前的稳定版与预发布，并说明这些数据是怎么来的、多久核验一次、升级前该做什么。"
+published: 2026-12-24
+updated: 2026-12-24
+appliesTo: "2026-12-24 核验的 GitHub Releases 数据"
+sources: [v2rayn-releases, v2rayng-releases, v2flyng-releases, v2fly-releases, xray-releases]
+releaseProjects: [v2rayn, v2rayng, v2flyng, v2ray-core, xray-core]
+faq:
+  - q: "这里显示的是最新版本吗？"
+    a: "显示的是本站在核验日期那天从 GitHub 读到的数据，每张卡片都标了核验日期。上游随时可能发布新版本，最权威的永远是上游发行页本身。"
+  - q: "稳定版和预发布有什么区别？"
+    a: "这是上游在发行页上自己打的标记。没有标 Pre-release 的是正式发行；标了 Pre-release 的是提前放出的测试版本，可能有未解决的问题。本站把 GitHub 的 `releases/latest` 接口返回的版本称为稳定版。"
+  - q: "客户端版本和内核版本是一回事吗？"
+    a: "不是。例如 v2rayNG 2.3.15 是应用的版本号，它的发行说明引用的 Xray-core v26.10.31 是内核的版本号。排查问题或查文档时，两个都要弄清楚。"
+  - q: "可以一直用旧版本不升级吗？"
+    a: "可以运行不代表应该这样做。旧版本不会得到安全修复，例如 v2rayNG 2.3.15 的发行说明就把自己标为紧急安全更新。长期停留在旧版本前，请先了解你错过了什么。"
+next:
+  href: /versions/v2rayn/
+  label: "v2rayN 版本记录"
+---
+
+## 客户端
+
+<ReleaseSnapshot projects={['v2rayn', 'v2rayng', 'v2flyng']} />
+
+<LinkCards items={[
+  { href: '/versions/v2rayn/', title: 'v2rayN 版本记录', desc: '7.25.6 稳定版与 8.0.x 预发布的变化' },
+  { href: '/versions/v2rayng/', title: 'v2rayNG 版本记录', desc: '2.3.15 稳定版与 2.4.x 预发布的变化' },
+  { href: '/versions/v2flyng/', title: 'v2flyNG 版本记录', desc: '1.10.31 与历史发行' },
+]} />
+
+## 内核
+
+<ReleaseSnapshot projects={['v2ray-core', 'xray-core']} />
+
+内核的文件列表在 [内核下载](/download/core/)。本站没有逐条概括内核的发行说明，请阅读上游原文。
+
+## 当前需要留意的几件事
+
+| 事项 | 影响谁 | 说明 |
+| --- | --- | --- |
+| v2rayN 8.0.x 仍是预发布 | 电脑用户 | 8.0.0 到 8.0.6 全部标记为 Pre-release，稳定版仍是 7.25.6 |
+| v2rayN 8.x 调整了发行文件 | 电脑用户，尤其是 Linux | 新增 AOT 与 WebAPI 包；Linux 只保留 x64 与 arm64 |
+| v2rayNG 2.3 起界面改版 | 安卓用户 | 迁移到 Jetpack Compose，旧教程的菜单位置可能不符 |
+| v2rayNG 2.3.15 为安全更新 | 安卓用户 | 发行说明标注为紧急安全更新，内核跟进到 Xray-core v26.10.31 |
+| v2flyNG 超过一年没有新发行 | v2flyNG 用户 | 最近一次是 2025-12-12 的 1.10.31 |
+| 跳过证书验证的参数被移除 | 使用旧配置的人 | v2rayN 与 v2rayNG 的发行说明都置顶了[上游说明](https://github.com/2dust/v2rayN/discussions/9460) |
+
+## 这些数据怎么来的
+
+- **来源**：GitHub 公开的 Releases 接口，读取每个项目的 tag、发布时间、是否预发布、文件名、文件大小、GitHub 计算的 SHA-256，以及签名和摘要文件的地址。
+- **方式**：由脚本读取元数据后生成页面。脚本只读取信息，不下载、不运行任何发行文件。
+- **核验日期**：每个项目分别记录。读取失败（例如被限速）时，页面保留上一次成功核验的快照并标注"数据未能刷新"，不会显示猜测出来的版本。
+- **变更概括**：由本站阅读上游发行说明后自行撰写，只写说明里出现的内容，不转述为"修复了某某漏洞"之类上游没有写的结论。
+- **不采用的数据**：草稿发行不采用；预发布与稳定版分开显示。
+
+核验规则与全部来源见 [资料来源](/sources/)。
+
+## 升级前的准备
+
+1. **看清通道**：确认要装的是稳定版还是预发布。
+2. **读发行说明**：留意有没有移除的功能、改变的默认值、对内核版本的要求。
+3. **备份**：电脑上的便携版可以整份复制文件夹；安卓上使用应用内的备份功能。方法见 [备份与迁移](/guide/backup-migration/)。
+4. **校验新文件**：见 [安装包校验](/guide/verify-download/)。
+5. **保留旧安装包**：出现问题时可以回退。安卓上降级通常需要先卸载，这会清除应用数据，所以第 3 步不能省。
+
+## 关于历史版本
+
+本站只展示每个项目最近的发行记录。更早的版本请到上游发行页翻阅。使用很旧的版本存在两类风险：已知问题得不到修复，以及新教程和新配置与它对不上。

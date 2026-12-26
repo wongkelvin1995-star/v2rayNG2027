@@ -1,0 +1,64 @@
+---
+title: "v2flyNG 最新版本记录｜1.10.31 与历史发行"
+description: "v2flyNG 最近一次发行是 2025-12-12 的 1.10.31，内容为同步 v2rayNG 1.10.31 的代码。本页记录它的发行历史、更新间隔、与 v2rayNG 版本的对应关系以及长期不更新的影响。"
+h1: "v2flyNG 版本记录与更新状态"
+navLabel: "v2flyNG 版本"
+keyword: "v2flyNG 最新版本"
+section: versions
+priority: P1
+template: versions
+lead: "v2flyNG 的版本号跟随它所同步的 v2rayNG 版本。最近一次发行是 1.10.31，发布于 2025-12-12；截至核验日，仓库此后没有新的发行。"
+published: 2026-12-24
+updated: 2026-12-24
+appliesTo: "v2flyNG 1.10.31（2026-12-24 核验）"
+sources: [v2flyng-releases, v2flyng-readme, v2flyng-gradle, v2rayng-releases]
+releaseProjects: [v2flyng]
+faq:
+  - q: "v2flyNG 停止开发了吗？"
+    a: "上游没有这样宣布，仓库也没有被归档。可以确定的事实是：最近一次发行在 2025-12-12，到核验日已超过一年。是否会有后续版本，只能以上游仓库的实际动态为准。"
+  - q: "v2flyNG 1.10.31 相当于 v2rayNG 的哪个版本？"
+    a: "发行说明写的是同步 v2rayNG 1.10.31 的代码，所以它的界面与功能对应 v2rayNG 1.10.31，区别在于内核换成了 V2Fly、包名改成了 `com.v2ray.v2fly`。"
+  - q: "有 v2flyNG 2.x 吗？"
+    a: "核验时上游发行页上没有 2.x 版本。任何声称提供 v2flyNG 2.x 的下载都不是来自上游仓库。"
+next:
+  href: /compare/v2rayng-v2flyng/
+  label: "v2rayNG 和 v2flyNG 的区别"
+---
+
+## 当前版本
+
+<ReleaseNotes project="v2flyng" />
+
+APK 文件见 [v2flyNG 专题](/v2flyng/) 与 [安卓下载](/download/android/)。
+
+## 发行历史
+
+<ReleaseHistory project="v2flyng" />
+
+从这张表可以看到 v2flyNG 的发行间隔并不固定：2025 年里有多次发行，2025-12-12 之后则没有新的记录。1.10.31 的版本号与它所同步的 v2rayNG 版本相同。
+
+## 与 v2rayNG 的版本差距
+
+| 对比项 | v2flyNG | v2rayNG |
+| --- | --- | --- |
+| 最近的稳定发行 | 1.10.31（2025-12-12） | 2.3.15（2026-11-01） |
+| 界面 | v2rayNG 1.10.x 时期 | Jetpack Compose（2.3.15 发行说明） |
+| 内核 | V2Fly | Xray（2.3.15 引用 v26.10.31） |
+| 发行文件 | 4 个 APK，无签名文件 | 10 个 APK，带 GPG 签名 |
+| 目标系统版本 | API 35 | API 37（master 分支） |
+
+## 长期没有新发行意味着什么
+
+客观地说，一个应用停留在一年多以前的版本，会带来几个可以预见的情况：
+
+- **不包含此后的修复。** v2rayNG 在这期间发布过标注为紧急安全更新的版本；v2flyNG 没有对应的发行。两者内核不同，受影响的范围未必相同，但这是评估时应当知道的事实。
+- **新系统上的兼容性没有保证。** 它的目标系统版本是 API 35，在更新的安卓版本上的表现本站没有测试。
+- **新教程对不上。** 现在写给 v2rayNG 2.x 的界面说明，不适用于它。
+
+这不等于它不能用。如果你的设备与配置和它匹配，并且了解上述情况，它仍然是一个可以工作的 V2Fly 内核客户端。怎么权衡见 [v2flyNG 专题](/v2flyng/) 里的"该不该选它"。
+
+## 如何自己确认有没有新版本
+
+打开[上游发行页](https://github.com/2dust/v2flyNG/releases)，看最上面一条的版本号与日期。本站的数据附有核验日期，上游的页面永远比本站新。
+
+回到 [版本总览](/versions/)。

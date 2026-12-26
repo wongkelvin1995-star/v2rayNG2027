@@ -1,0 +1,169 @@
+---
+title: "Shadowsocks 在 V2Ray 中的用法：AEAD、2022 系列与内核支持"
+description: "Shadowsocks 是独立协议，V2Ray 与 Xray 内核提供的是兼容实现。本页对照两份官方文档列出的加密方式，说明 AEAD 与旧式流加密的区别、Shadowsocks 2022 在两个内核中的支持差异，以及它与专用 Shadowsocks 客户端、v2rayN 和 v2rayNG 的关系。"
+h1: "Shadowsocks：V2Ray 系内核兼容的独立协议"
+navLabel: "Shadowsocks"
+keyword: "Shadowsocks V2Ray"
+section: protocols
+priority: P1
+template: doc
+lead: "Shadowsocks 不是 V2Ray 的一部分，它有自己的规范和专用软件。V2Ray 与 Xray 内核只是各自实现了一份兼容版本，所以“能连哪些服务器、能用哪些加密方式”取决于内核实现到了哪一步。两份官方文档在这一点上列出的清单并不相同。"
+published: 2026-12-24
+updated: 2026-12-24
+appliesTo: "V2Ray Core v5.x（V2Fly）与 Xray-core v26.x 的在线文档，2026-12-24 查阅；加密方式清单以你所用内核版本的文档为准"
+tested: false
+testNote: "加密方式清单与字段来自 V2Fly 与 Xray 官方文档，没有做任何连接测试，也没有与任何专用 Shadowsocks 软件做过互通验证。示例是按文档字段写出的结构示意，未在内核上加载。AEAD 与流加密的区别一节是通用密码学概念，不是文档原文。旧式流加密在两个内核的某些旧版本中是否可用、何时被移除，本站未核验。v2flyNG 1.10.31 内置的 v2fly 内核版本未核验，因此它是否具备 Shadowsocks 2022 出站无法判断。各图形客户端界面上的选项未实机核对。"
+sources: [cfg-v2fly-v4-shadowsocks, cfg-v2fly-v5-shadowsocks, cfg-v2fly-v5-ss2022, cfg-xray-out-shadowsocks, cfg-xray-in-shadowsocks, cfg-xray-transport, cfg-v2rayn-wiki-subscription, v2rayn-wiki-cores, v2rayng-readme, v2flyng-readme, v2flyng-releases]
+faq:
+  - q: "Shadowsocks 是 V2Ray 的一种协议吗？"
+    a: "它是一个独立的协议，不是 V2Ray 项目设计的。V2Fly 与 Xray 文档对各自实现的描述都是“兼容大部分其它版本的实现”。也就是说，内核里的 Shadowsocks 是为了与已有的 Shadowsocks 服务互通而提供的一种入站和出站类型。"
+  - q: "旧配置里的加密方式是 cfb 结尾的，导入后提示不支持怎么办？"
+    a: "本站查阅时，V2Fly 与 Xray 文档列出的加密方式里都没有这类旧式流加密。客户端这一侧没有可以绕开的办法，需要请服务器的管理者把加密方式换成两端文档都列出的一种，例如某个带 gcm 或 poly1305 的 AEAD 方式，然后两端一起更新。旧版本内核是否仍接受流加密，本站未核验。"
+  - q: "Shadowsocks 2022 的密码为什么不能像以前那样随便写？"
+    a: "因为它用的不是口令，而是固定长度的预共享密钥。Xray 文档说明：`2022-blake3-aes-128-gcm` 需要 16 字节的密钥，另外两种需要 32 字节，并以 Base64 形式填写，可以用 `openssl rand -base64` 加长度来生成。长度不对，配置就不会被接受。"
+  - q: "Shadowsocks 还需要再配 TLS 吗？"
+    a: "使用 AEAD 或 2022 系列加密方式时，载荷由协议自身加密，不依赖 TLS。例外是 V2Fly 文档列出的 `none`：这种方式不加密，而且服务器端不会验证密码，文档写明一般需要加上 TLS 并在传输层做安全配置。另外要注意，协议自带加密不等于匿名，本站不对任何配置的匿名性作保证。"
+next:
+  href: /lab/
+  label: "动手：用本地检查工具核对配置结构"
+---
+
+## 它不是“V2Ray 的协议”
+
+V2Fly 文档对 Shadowsocks 的介绍只有一句：Shadowsocks 协议，包含入站和出站两部分，兼容大部分其它版本的实现；v5 的页面直接把协议名链接到 Shadowsocks 自己的站点。Xray 文档的说法相同，并说明支持 TCP 与 UDP 数据包转发。
+
+这句话的重点在“兼容”二字。它意味着：
+
+- 协议的规范不归 V2Ray 或 Xray 管，内核只是实现方之一；
+- 内核支持哪些加密方式，要看它的实现清单，而不是 Shadowsocks 规范里有什么；
+- 同一份服务器配置，换一个内核或换一个版本，可能从“能用”变成“不支持该加密方式”。
+
+在 [协议总览](/protocols/) 的分层里，它与 VMess、VLESS、Trojan 处在同一层，只是出身不同。
+
+## 加密方式：两份文档各列了什么
+
+Shadowsocks 的 `method` 字段决定加密方式。下表按 2026-12-24 查阅的页面整理，“未列出”表示那一页的清单里没有它。
+
+| 加密方式 | 类别 | V2Fly 文档（Shadowsocks 页，v4 与 v5 相同） | V2Fly v5 文档（Shadowsocks2022 页） | Xray 文档 |
+| --- | --- | --- | --- | --- |
+| `aes-256-gcm` | AEAD | 有 | 不适用 | 有 |
+| `aes-128-gcm` | AEAD | 有 | 不适用 | 有 |
+| `chacha20-poly1305`，又写作 `chacha20-ietf-poly1305` | AEAD | 有 | 不适用 | 有 |
+| `xchacha20-poly1305` | AEAD | 未列出 | 不适用 | 有 |
+| `none`，又写作 `plain` | 不加密 | 有（V2Ray 4.27.0+） | 不适用 | 所读页面未列出 |
+| `2022-blake3-aes-128-gcm` | 2022 系列 | 未列出 | 有 | 有，标为推荐 |
+| `2022-blake3-aes-256-gcm` | 2022 系列 | 未列出 | 有 | 有，标为推荐 |
+| `2022-blake3-chacha20-poly1305` | 2022 系列 | 未列出 | 未列出 | 有，标为推荐 |
+| 旧式流加密（名称以 cfb、ctr 等结尾的那一类） | 流加密 | 未列出 | 不适用 | 未列出 |
+
+（来源：V2Fly 文档《Shadowsocks》v4 与 v5 两页、《Shadowsocks2022》；Xray 文档《Shadowsocks 出站》《Shadowsocks 入站》。）
+
+关于 `none`，V2Fly 文档有一条专门的提醒：在这种不加密的方式下，服务器端不会验证密码，一般需要加上 TLS 并在传输层使用安全配置。它不是一个可以随手选的“省资源”选项。
+
+## AEAD 与旧式流加密差在哪里
+
+这一节是通用的密码学概念，不是两份文档的原话，放在这里是为了帮助理解上面那张表。
+
+- **流加密**只做一件事：把内容变成看不懂的密文。它不检查密文在途中有没有被改动。接收方解密出什么，就当作什么。
+- **AEAD**（带关联数据的认证加密）在加密的同时附带一个校验值。接收方先验证，验证不过就丢弃。名字里带 `gcm` 或 `poly1305` 的，都属于这一类。
+
+差别不在“加密强度”，而在**有没有完整性保护**。没有完整性保护的协议，攻击者即使看不懂内容，也可以通过修改密文并观察服务器的反应来获取信息。完整性保护的缺失，是 AEAD 方式后来被普遍采用的背景之一。
+
+对读者的实际意义是：如果某份老配置用的还是流加密，在两份文档当前列出的清单里已经找不到对应项，需要服务器与客户端一起换成 AEAD 或 2022 系列。
+
+## Shadowsocks 2022：两个内核的进度不同
+
+Shadowsocks 2022 是协议的新一版。Xray 文档把它列为推荐，并说明新格式提升了性能、带有完整的重放保护，解决了旧协议在重放防护等方面的若干问题。
+
+| 对照项 | 传统 AEAD 方式 | 2022 系列 |
+| --- | --- | --- |
+| 凭据的形式 | 任意字符串，不限长度；文档建议 16 个字符或更长 | 固定长度的预共享密钥，以 Base64 填写 |
+| 密钥长度 | 无要求 | Xray 文档：`aes-128-gcm` 为 16 字节，其余两种为 32 字节 |
+| Xray 文档 | 列在“其它加密方式” | 列为推荐，入站与出站都有；多用户时不支持为单个用户单独指定加密方式 |
+| V2Fly 文档 | 入站与出站都有 | 独立的协议名 `shadowsocks2022`，只有出站（v5.12.0+）；字段是 `psk` 与 `ipsk` |
+| V2Fly 文档的自述 | 无特别说明 | 目前仅实现了出站协议，截至 v5.12.0 并未完全符合协议标准 |
+
+Xray 文档给出的密钥生成方式如下，长度按所选加密方式填 16 或 32：
+
+```bash
+openssl rand -base64 32
+```
+
+生成的密钥等同于密码，不要粘贴到聊天记录、截图或任何在线工具里。
+
+由这张表可以看出，“支持 Shadowsocks 2022”在两个内核那里不是一回事：Xray 文档里它是 Shadowsocks 协议下的几种加密方式；V2Fly 文档里它是一个单独的、只有出站的协议，而且页面自己说明尚未完全符合标准。
+
+## 与专用 Shadowsocks 客户端的关系
+
+Shadowsocks 有自己的一系列专用客户端与服务端软件，本站不涉及它们的安装与使用。就“能否互通”而言，可以确定的只有文档写出来的部分：
+
+- 两个内核都声明兼容大部分其它实现。互通的前提是双方都支持所选的加密方式，这要对照上面的清单逐项确认。
+- 在内核里，Shadowsocks 出站同样可以写 `streamSettings`。但 Xray《传输配置》的兼容性说明把 Shadowsocks 标为“受限”，原因是它的 UDP 数据包不经过这部分设置。把 Shadowsocks 套在其它传输方式或 TLS 里，属于内核自己的组合方式；专用客户端能否对接这种组合，本站未核验。
+- 反过来，专用软件特有的扩展功能，内核是否支持，也不在本站已核验的范围内。
+
+一句话：把它当成“与标准 Shadowsocks 服务互通”的工具最稳妥，越偏离标准用法，越需要自己验证。
+
+## 在 v2rayN 与 v2rayNG 里
+
+在图形客户端中，Shadowsocks 只是若干“配置类型”里的一种，和 VMess、VLESS、Trojan 并列：
+
+- [v2rayN](/v2rayn/)：上游的订阅文档把 Shadowsocks 列在可导入的协议里（来源：v2rayN Wiki《订阅功能说明》）。
+- [v2rayNG](/v2rayng/)：README 写明支持 Xray core 与 v2fly core，两个内核的文档都列有 Shadowsocks。
+- [v2flyNG](/v2flyng/)：面向 v2fly core。传统 AEAD 方式在 V2Fly 文档的清单里；至于 2022 系列，V2Fly 文档标注的起点是 v5.12.0，而 v2flyNG 1.10.31 内置的内核版本本站未核验，因此无法判断它是否具备，请以实际导入结果为准。
+
+界面上“添加 Shadowsocks 配置”的入口名称与可选的加密方式列表，本站没有实机核对，以你安装的版本为准。
+
+## 占位出站示例
+
+<Callout type="warn" title="这是结构示意，不能直接用于连接">
+
+地址、端口、密码都是占位值；`password` 的值连同尖括号一起整体替换。两段示例没有在内核上加载过。请只用于你自有或已获授权的服务器，加密方式必须与服务器一致。
+
+</Callout>
+
+V2Fly v4 文档的写法，服务器放在 `servers` 数组里：
+
+```json
+{
+  "tag": "proxy",
+  "protocol": "shadowsocks",
+  "settings": {
+    "servers": [
+      {
+        "address": "example.com",
+        "port": 8388,
+        "method": "aes-256-gcm",
+        "password": "<REPLACE_WITH_YOUR_PASSWORD>"
+      }
+    ]
+  }
+}
+```
+
+Xray 文档（2026-12-24 查阅）列出的出站字段是扁平的：
+
+```json
+{
+  "tag": "proxy",
+  "protocol": "shadowsocks",
+  "settings": {
+    "address": "example.com",
+    "port": 8388,
+    "method": "aes-256-gcm",
+    "password": "<REPLACE_WITH_YOUR_PASSWORD>"
+  }
+}
+```
+
+V2Fly v5 的 `jsonv5` 格式同样是扁平写法（`address`、`port`、`method`、`password`）。Xray 文档没有说明 `servers` 旧写法是否仍被接受，写完请用 [内核测试命令](/config/json/) 校验，语法问题可以先用 [本地检查工具](/lab/) 排除。本地入站怎么配、监听地址为什么要写回环，见 [入站与出站](/config/inbounds-outbounds/)。
+
+## 导入后不可用时先看什么
+
+| 现象 | 可能的原因 | 核对方法 |
+| --- | --- | --- |
+| 提示加密方式不支持 | 所选 `method` 不在所用内核的清单里 | 对照本页表格与内核版本的文档 |
+| 2022 系列配置被拒绝 | 密钥长度或 Base64 格式不对；或所用内核只实现了部分 | 核对密钥字节数；确认客户端调用的是哪个内核 |
+| 能连上但很快断开 | 密码或加密方式与服务器不一致 | 两端逐字符比对 |
+| 换了客户端后不可用 | 两个客户端调用的内核不同 | 见 [V2Ray 与 Xray 对照](/compare/v2ray-xray/) |
+
+更完整的步骤见 [故障排查](/troubleshooting/)。

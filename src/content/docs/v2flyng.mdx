@@ -1,0 +1,134 @@
+---
+title: "v2flyNG 安卓客户端｜V2Fly 内核下载与使用"
+description: "v2flyNG 是使用 V2Fly 内核的 Android 客户端，源码来自 v2rayNG。本页说明 1.10.31 的上游 APK、与 v2rayNG 的差别、有没有电脑版、安装配置步骤与常见故障。"
+h1: "v2flyNG 下载、安装与配置说明"
+navLabel: "v2flyNG 专题"
+keyword: "v2flyNG"
+section: v2flyng
+priority: P0
+template: hub
+lead: "v2flyNG 是只使用 V2Fly 内核的安卓客户端，由 v2rayNG 的作者发布。最近一次发行是 2025-12-12 的 1.10.31，提供 4 个 APK，没有签名文件，也没有电脑版或 iOS 版。"
+published: 2026-12-24
+updated: 2026-12-26
+appliesTo: "v2flyNG 1.10.31（2025-12-12 发布，核验时仍是最近一次发行）"
+sources: [v2flyng-readme, v2flyng-releases, v2flyng-gradle, v2rayng-readme, v2fly-repo]
+releaseProjects: [v2flyng]
+software: v2flyng
+faq:
+  - q: "v2flyNG 有电脑版或 Windows 版吗？"
+    a: "没有。上游仓库只发布安卓 APK。电脑上想用 V2Fly 内核，可以直接使用 [V2Ray Core](/download/core/)，或在 [v2rayN](/v2rayn/) 里另行放入 V2Fly 内核。"
+  - q: "v2flyNG 和 v2rayNG 可以同时安装吗？"
+    a: "可以。两者包名不同（`com.v2ray.v2fly` 与 `com.v2ray.ang`），系统把它们当作两个独立的应用，数据互不相通。但安卓同一时间只允许一个 VPN 生效，两者不能同时连接。"
+  - q: "v2flyNG 的订阅地址在哪里获取？"
+    a: "软件不提供任何订阅地址，上游与本站也都不提供。订阅来自你自己的服务器或你已获得授权的服务，导入方式见 [v2flyNG 订阅导入](/v2flyng/subscription/)。"
+  - q: "v2flyNG 还在更新吗？"
+    a: "截至 2026-12-24 核验，最近一次发行是 2025-12-12 的 1.10.31，之后超过一年没有新的发行。是否继续使用请结合这一点自行判断，见下文「该不该选它」。"
+next:
+  href: /v2flyng/tutorial/
+  label: "下一步：v2flyNG 使用教程"
+---
+
+## v2flyNG 是什么
+
+v2flyNG 是一个安卓应用，上游仓库的描述是"A V2Ray client for Android, support v2fly core"。README 里有两句关键说明：
+
+- 源码直接复制自 v2rayNG，然后修改了包名和部分资源；
+- 有问题请到 v2rayNG 的 issues 反馈。
+
+所以它不是一个从零写起的独立项目，而是 v2rayNG 在某个时间点的代码配上 V2Fly 内核的版本。它没有自己的 Wiki。
+
+| 项目 | 事实 | 出处 |
+| --- | --- | --- |
+| 开发者 | 2dust | 上游仓库 |
+| 内核 | V2Fly（v2fly/v2ray-core） | README、仓库描述 |
+| 许可证 | GPL-3.0 | 仓库元数据 |
+| 包名 | `com.v2ray.v2fly` | 构建配置（main） |
+| 最低系统 | Android 5.0（API 21） | 构建配置 minSdk |
+| 目标系统 | API 35 | 构建配置 targetSdk |
+| 最近发行 | 1.10.31，2025-12-12 | GitHub Releases |
+| 发行说明 | 同步 v2rayNG 1.10.31 的代码 | GitHub Releases |
+
+## 适用系统
+
+只有安卓。没有 Windows、macOS、Linux 版本，也没有 iOS 版本。
+
+它的最低系统要求（Android 5.0）比 v2rayNG 当前主线（Android 7.0）低。对于停留在 Android 5 或 6 的旧设备，这是一个实际的差别。
+
+## 下载：1.10.31 的 APK
+
+<ReleaseTable project="v2flyng" />
+
+和 v2rayNG 相比，这个发行少了三样东西：
+
+| 对比项 | v2flyNG 1.10.31 | v2rayNG 2.3.15 |
+| --- | --- | --- |
+| universal 通用包 | 没有，必须自己选对 ABI | 有 |
+| F-Droid 变体 | 发行页没有 | 有 5 个 |
+| GPG 签名文件与公钥 | 没有 | 每个 APK 都有 |
+
+因为没有 universal 包，下载前必须确认设备的 ABI，方法见 [APK 架构与选包](/guide/android-apk/)。
+
+<Callout type="warn" title="只能比对 SHA-256">
+
+v2flyNG 的发行页没有签名文件。你能做的校验是：下载后计算文件的 SHA-256，与 GitHub 发行页上显示的摘要（即上表文件名下方的那串）比对。这只能证明"文件和发行页上的一致"，不像 GPG 签名那样能证明发布者身份。步骤见 [安装包校验](/guide/verify-download/)。
+
+</Callout>
+
+## 和 v2rayNG 的区别
+
+最常被问到的问题，简要回答：
+
+1. **内核不同。** v2flyNG 只使用 V2Fly 内核；v2rayNG 以 Xray 内核为主，也支持 V2Fly。
+2. **版本时期不同。** v2flyNG 1.10.31 对应 v2rayNG 1.10.x 时期的代码。v2rayNG 之后已经发布了 2.x 系列，界面改为 Jetpack Compose，并增加了不少订阅与测试功能——这些 v2flyNG 都没有。
+3. **更新节奏不同。** v2rayNG 在 2026 年底仍以每周一两个预发布的速度更新；v2flyNG 一年多没有新发行。
+4. **校验手段不同。** 见上表。
+
+逐项对照表在 [v2rayNG 和 v2flyNG 的区别](/compare/v2rayng-v2flyng/)。
+
+## 该不该选它
+
+| 你的情况 | 建议 |
+| --- | --- |
+| 没有特别要求，只想在安卓上用 | 选 [v2rayNG](/v2rayng/) |
+| 设备系统是 Android 5 或 6 | v2flyNG 的最低要求更低，可以考虑；同时了解它不再频繁更新 |
+| 服务器端明确使用 V2Fly，且希望客户端内核一致 | v2flyNG 符合；v2rayNG 也写明支持 V2Fly 内核 |
+| 配置用到了 Xray 才有的协议或传输 | 这类配置在 V2Fly 内核下能否工作，本站未实测，需要你对照 [V2Fly 文档](https://www.v2fly.org/) 核对；通常更适合用 v2rayNG |
+| 在意安全更新的及时性 | v2rayNG 2.3.15 的发行说明标注为紧急安全更新；v2flyNG 没有对应的新发行 |
+
+## 安装与配置步骤
+
+1. **确认 ABI**，从上表选对应的 APK。
+2. **比对 SHA-256**。
+3. **安装**：授予来源应用一次性的"安装未知应用"权限，装完后可收回。
+4. **导入**你自有或已获授权的配置。导入后逐条检查——如果某条配置使用了 V2Fly 内核不支持的类型，它可能无法连接。
+5. **授予 VPN 权限**并连接，通过应用内的日志确认内核正常启动。
+
+v2flyNG 的界面属于 v2rayNG 1.10.x 时期，**不要照搬 v2rayNG 2.x 教程里的菜单路径**。专门的说明在这里：
+
+<LinkCards items={[
+  { href: '/v2flyng/tutorial/', title: 'v2flyNG 使用教程', desc: '针对 1.10.31 的安装、导入与核对' },
+  { href: '/v2flyng/subscription/', title: 'v2flyNG 订阅导入', desc: 'V2Fly 内核下导入前要核对什么' },
+  { href: '/troubleshooting/v2flyng-no-connection/', title: 'v2flyNG 无法连接', desc: '先判断是不是内核兼容问题' },
+  { href: '/guide/android-vpn/', title: 'VPN 模式与权限', desc: '两款安卓客户端共通的系统机制' },
+]} />
+
+## 兼容性提醒
+
+- **新系统上的表现未经本站测试。** 它的目标系统版本是 API 35。在更新的安卓版本上是否有兼容问题，需要你自己验证。
+- **内核版本未核验。** 1.10.31 内置的 V2Fly 内核具体是哪个版本，本站没有核验，因此不在这里写出版本号。
+- **反馈渠道在 v2rayNG。** 上游 README 要求把问题反馈到 [v2rayNG issues](https://github.com/2dust/v2rayNG/issues)。
+
+## 上游出处
+
+- 仓库与 README：[github.com/2dust/v2flyNG](https://github.com/2dust/v2flyNG)
+- 发行页：[github.com/2dust/v2flyNG/releases](https://github.com/2dust/v2flyNG/releases)
+- 内核：[github.com/v2fly/v2ray-core](https://github.com/v2fly/v2ray-core)
+- 内核文档：[v2fly.org](https://www.v2fly.org/)
+
+版本记录见 [v2flyNG 版本记录](/versions/v2flyng/)。
+
+## v2flyNG 可以搭配哪些机场
+
+v2flyNG 只是客户端，需要另外准备订阅。如果你还没有自己的服务器，可以看站内的推广专区，排序规则写在页面里。
+
+<ProviderPicks client="v2flyng" />

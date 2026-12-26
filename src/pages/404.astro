@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="页面不存在（404）｜V2Ray 2027 中文指南"
+  description="你访问的页面不存在或已经移动。可以回到首页，或从站点地图、下载中心与使用教程重新开始。"
+  path="/404.html"
+  noindex
+>
+  <div class="wrap section">
+    <div class="doc-hero">
+      <p class="eyebrow">404</p>
+      <h1>这个页面不存在</h1>
+      <p class="doc-hero__lead">地址可能输错了，或者页面已经合并到别处。下面这些入口应该能帮你找到要看的内容。</p>
+    </div>
+    <ul class="link-cards">
+      <li><a href="/"><strong>首页</strong><span>V2Ray 下载、客户端与使用指南</span></a></li>
+      <li><a href="/clients/"><strong>客户端选择</strong><span>v2rayN、v2rayNG、v2flyNG 怎么选</span></a></li>
+      <li><a href="/download/"><strong>下载中心</strong><span>按系统与架构找上游安装包</span></a></li>
+      <li><a href="/tutorial/"><strong>使用教程</strong><span>按设备与水平的学习路径</span></a></li>
+      <li><a href="/troubleshooting/"><strong>故障排查</strong><span>按现象分类的排错入口</span></a></li>
+      <li><a href="/site-map/"><strong>站点地图</strong><span>全部页面列表</span></a></li>
+    </ul>
+  </div>
+</Base>

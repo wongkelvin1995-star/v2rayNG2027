@@ -1,0 +1,179 @@
+---
+title: "V2Ray 路由规则详解：匹配要素、domainStrategy 与规则顺序"
+description: "V2Ray 路由规则决定每条连接交给哪个出站。本页对照 V2Fly 与 Xray 官方文档，整理域名、IP、端口、入站 tag 等匹配要素，解释 domainStrategy 三个取值、geosite 与 geoip 数据文件，以及规则顺序为什么会改变结果。"
+h1: "V2Ray 路由规则：流量按什么条件、以什么顺序分流"
+navLabel: "路由规则"
+keyword: "V2Ray 路由规则"
+section: config
+priority: P1
+template: doc
+lead: "路由不改写你的请求，它只回答一个问题：这条连接交给哪个出站。答案由三样东西共同决定：规则里写了哪些条件、规则排在第几、以及遇到域名时要不要先解析成 IP。三样里任何一样理解偏了，分流结果都会和预期不同。"
+published: 2026-12-24
+updated: 2026-12-24
+appliesTo: "V2Ray Core v5.x（V2Fly，v4 与 v5 两种配置格式）与 Xray-core v26.x 的在线文档，2026-12-24 查阅"
+tested: false
+testNote: "匹配要素、取值与默认行为均来自 V2Fly 与 Xray 官方文档，本站没有加载规则做验证。示例为 V2Fly v4 写法的结构示意。引用了数据文件里不存在的分类名时内核如何报错、更换数据文件后是否需要重启，本站未核验。图形客户端的路由界面未实测。"
+sources: [cfg-v2fly-v4-routing, cfg-v2fly-v5-router, cfg-v2fly-v5-geo, cfg-xray-routing, cfg-xray-geodata, cfg-v2fly-env, cfg-xray-inbound, cfg-xray-outbound, v2rayng-readme, v2rayn-wiki]
+faq:
+  - q: "一条规则里同时写了域名和 IP，是满足其中一个就算命中吗？"
+    a: "不是。V2Fly 与 Xray 的路由文档都写明：一条规则里指定了多个属性时，这些属性要同时满足，规则才生效。满足其一即可的情况只发生在同一个列表内部，例如 `ip` 列表里写了三段地址，命中任意一段就算这个条件成立。想表达“域名或 IP 任一符合”，应当拆成两条规则。"
+  - q: "IPIfNonMatch 和 IPOnDemand 该怎么选？"
+    a: "没有通用答案，只有取舍。`IPIfNonMatch` 只在一轮规则都没命中时才解析域名，解析次数少；`IPOnDemand` 一遇到带 IP 条件的规则就解析，IP 规则参与得更早，但每条域名连接都更依赖内置 DNS。两者都要求 [DNS 配置](/config/dns/) 本身可靠，否则路由结果会跟着解析结果一起出错。"
+  - q: "为什么写了域名规则，访问时却没有命中？"
+    a: "常见原因有三个。其一，程序交给入站的是 IP 而不是域名，域名规则没有东西可比，需要入站开启嗅探才能取到域名。其二，前面有一条更宽泛的规则先命中了。其三，这条规则里还写了别的条件，而它们没有同时满足。"
+  - q: "V2Fly 的路由规则可以原样搬到 Xray 吗？"
+    a: "按查阅时的文档，至少有四处写法不同：V2Fly v4 的域名键是 `domains`、Xray 是 `domain`；V2Fly v4 的规则有 `type` 字段而 Xray 的字段清单里没有；IP 反选一个写成 `geoip:!代码`、一个在整项前加 `!`；`attrs` 一个是脚本、一个是键值对象。旧写法是否仍被接受，请用目标内核的测试命令确认。"
+next:
+  href: /config/dns/
+  label: "下一课：内置 DNS 如何影响路由结果"
+---
+
+## 路由只做一件事：选出站
+
+Xray 的路由文档有一句话把边界说得很清楚：路由只影响选择出站，请求的真实目标地址始终是原始目标。它不改写你要访问的地址，只决定这条连接从哪个出口离开。
+
+工作方式在两份文档里是一致的：
+
+- 对每一条连接，内核按 `rules` 数组**从上到下**逐条判断，遇到头一条生效的规则就停下，把连接交给它指定的出站（或负载均衡器）。
+- 一条规则都没命中时，流量从 `outbounds` 里排在最前的出站发出。
+- 同一条规则里写了多个条件，要**同时满足**才算命中；同一个列表里的多个值，命中任意一个即可。
+
+出站与 tag 的关系见 [入站与出站](/config/inbounds-outbounds/)。
+
+## 一条规则能用哪些条件
+
+下表按“条件的含义”对齐三份文档里的键名。“未列出”表示本站查阅的那一页没有这一项。
+
+| 条件 | V2Fly v4 的键 | V2Fly v5 的键 | Xray 的键 | 说明 |
+| --- | --- | --- | --- | --- |
+| 目标域名 | `domains` | `domain`、`geoDomain` | `domain` | 写法见下一节 |
+| 目标 IP | `ip` | `geoip` | `ip` | 写法见下一节 |
+| 目标端口 | `port` | `portList` | `port` | 单个端口、区间或逗号分隔的混合写法 |
+| 来源端口 | `sourcePort` | `sourcePortList` | `sourcePort` | 格式同上 |
+| 网络类型 | `network` | `networks` | `network` | `tcp`、`udp` 或 `tcp,udp` |
+| 来源 IP | `source` | `sourceGeoip` | `sourceIP`，别名 `source` | 连接是谁发起的 |
+| 来源用户 | `user` | `userEmail` | `user` | 按用户的邮箱标识匹配 |
+| 来源入站 | `inboundTag` | `inboundTag` | `inboundTag` | 连接是从哪个入站进来的 |
+| 嗅探出的协议 | `protocol` | `protocol` | `protocol` | V2Fly 列出 `http`、`tls`、`bittorrent`，Xray 另有 `quic`；都要求入站开启嗅探 |
+| HTTP 属性 | `attrs`，一段脚本 | 未列出 | `attrs`，头部键值对象 | 同名但形态不同 |
+| 本地入站的端口与 IP | 未列出 | 未列出 | `localPort`、`localIP` | Xray 文档独有 |
+| 来源进程 | 未列出 | 未列出 | `process` | Xray 文档注明仅支持 Windows 与 Linux |
+| 命中后的去向 | `outboundTag`、`balancerTag` | `tag`、`balancingTag` | `outboundTag`、`balancerTag` | 两者同时写时前者生效 |
+| 规则类型 | `type`，只支持 `field` | 未列出 | 未列出 | V2Fly v4 的每条规则都带这一项 |
+
+（来源：V2Fly 文档《Routing 路由》《Router 路由》；Xray 文档《路由》。）
+
+## 域名与 IP 的写法
+
+域名条件不只是“写个域名”那么简单，前缀不同，匹配范围差别很大。
+
+| 写法 | 匹配范围 | 例子的含义 |
+| --- | --- | --- |
+| 纯字符串 | 子串匹配：出现在目标域名的任何位置都算 | `example.com` 也会匹配到 `example.com.evil.test` 这类包含它的域名 |
+| `domain:` 前缀 | 该域名本身及其所有子域名 | `domain:example.com` 匹配 `example.com` 与 `www.example.com` |
+| `full:` 前缀 | 只匹配完全相同的域名 | `full:example.com` 不匹配 `www.example.com` |
+| `regexp:` 前缀 | 正则表达式 | 写错的正则很难排查，尽量少用 |
+| `geosite:` 前缀 | 数据文件里预定义的一组域名 | 分类里有什么，由数据文件决定 |
+| `ext:文件名:标签` | 从资源目录的指定文件里读取一组域名 | 文件格式与 `geosite.dat` 相同 |
+
+上面六种在 V2Fly v4 与 Xray 的文档里都有。Xray 文档另外列出了 `keyword:`（与纯字符串等价）和 `dotless:`（只针对不含点号的主机名）。V2Fly v5 把前缀换成了对象：用 `type`（`Plain`、`Regex`、`RootDomain`、`Full`）加 `value` 来表达同样的四种匹配。
+
+因为纯字符串是子串匹配，范围比多数人预想的宽。V2Fly 文档把 `domain:` 标为推荐写法，日常规则用它更不容易误伤。
+
+IP 条件可以写单个地址、CIDR 网段、`geoip:` 加两位国家或地区代码，以及表示全部私有地址的 `geoip:private`。两个内核在“反选”上的写法不同：V2Fly v4 文档写作 `geoip:!代码`，Xray 文档则是在整项前面加 `!`，并说明多个反选项之间是“且”、正选项与反选项之间是“或”。
+
+## domainStrategy：要不要为了 IP 规则去解析域名
+
+本机程序交给内核的目标，很多时候是域名而不是 IP。这时只写了 IP 条件的规则没有东西可比。`domainStrategy` 决定内核是否为此去做一次 DNS 解析。
+
+| 取值 | V2Fly v4 文档的说明 | Xray 文档的说明 | 代价 |
+| --- | --- | --- | --- |
+| `AsIs`（默认） | 只使用域名进行路由选择 | 不进行 DNS 解析 | 目标是域名时，IP 规则不参与 |
+| `IPIfNonMatch` | 没有域名规则命中时，把域名解析成 IP，再匹配 IP 规则 | 先完整匹配一轮；都没命中且目标是域名，才开始第二轮，遇到带 `ip` 条件的规则时用内置 DNS 解析后匹配 | 未命中的连接多一次解析 |
+| `IPOnDemand` | 匹配过程中一碰到基于 IP 的规则，就立即解析 | 目标是域名时，遇到带 `ip` 条件的规则即解析后匹配 | 解析更频繁，对 DNS 的依赖更重 |
+
+补充三点，均来自文档：
+
+- 解析出来的 IP **只用于路由选择**，转发时仍然使用原始域名（V2Fly 文档）。
+- 域名解析出多个 IP 时，任意一个符合条件即视为命中（Xray 文档）。
+- V2Fly v5 文档里这三个取值的拼写是 `AsIs`、`IpIfNonMatch`、`IpOnDemand`，大小写与 v4 不同。
+
+这里的解析用的是内核内置的 DNS，所以路由结果会受 DNS 配置影响，下一课 [DNS 配置](/config/dns/) 专门讲这一层。
+
+## geosite 与 geoip 数据文件
+
+`geosite:` 和 `geoip:` 后面的名字不是内核内置的，而是从两个数据文件里查出来的：
+
+- `geosite.dat`：按分类存放的域名列表。V2Fly 文档说明预定义列表来自 domain-list-community 项目，并举了广告域名分类 `category-ads` 等例子。
+- `geoip.dat`：按国家或地区代码存放的 IP 段，外加 `private` 这样的特殊分类。
+
+关于这两个文件，需要知道的事实有这些：
+
+- V2Fly 文档《环境变量》写明，资源目录应当包含这两个文件，默认位置与内核程序相同。
+- Xray 文档提到默认附带的是标准版域名数据和精简版 IP 数据，精简版只收录少数分类，需要更多分类时要换用完整版；另有顶层 `geodata` 项可以定时热重载数据文件，并提醒低内存设备慎用。
+- v2rayNG 的 README 写明，它的 `geoip.dat` 与 `geosite.dat` 位于 `Android/data/com.v2ray.ang/files/assets`，部分设备路径可能不同。
+
+分类里到底有哪些域名或地址，取决于你手里那份文件的版本。规则“看起来没问题却不命中”时，数据文件过旧或用的是精简版，是值得排查的一个方向。
+
+## 规则顺序为什么会改变结果
+
+因为“头一条命中就停”，同样的几条规则换个顺序，结果可能完全不同。经验上的排法是：**越具体、越想优先保证的规则越靠前，越宽泛的越靠后。**
+
+下面是一段结构示意（V2Fly v4 写法，不能直接用于连接；`proxy`、`direct`、`block` 是出站的 tag）：
+
+```json
+{
+  "domainStrategy": "IPIfNonMatch",
+  "rules": [
+    {
+      "type": "field",
+      "domains": ["geosite:category-ads"],
+      "outboundTag": "block"
+    },
+    {
+      "type": "field",
+      "ip": ["geoip:private"],
+      "outboundTag": "direct"
+    },
+    {
+      "type": "field",
+      "domains": ["domain:example.com"],
+      "outboundTag": "proxy"
+    },
+    {
+      "type": "field",
+      "network": "tcp,udp",
+      "outboundTag": "direct"
+    }
+  ]
+}
+```
+
+读这段规则时请注意两点。阻断规则排在最前，是为了不让后面的规则先把它想拦的域名放走。最后一条只写了网络类型，等于“以上都没命中的全部流量”；Xray 文档建议用这种写法做兜底，这样默认去向是明写出来的，而不是依赖出站数组的顺序。
+
+另外，V2Fly 文档建议域名规则和 IP 规则分开写。原因就是前面说的“同时满足”：把域名和 IP 塞进同一条规则，含义会变成两者都要符合。
+
+## 几种分流思路的对照
+
+以下只是中性的结构对照，不构成任何使用建议。请只在你自有或已获授权的网络与服务器上配置。
+
+| 思路 | 规则的大意 | 特点 | 需要留意 |
+| --- | --- | --- | --- |
+| 全部经由代理 | 不写规则，或只保留一条私有地址直连 | 行为容易预测，排错简单 | 访问本机与局域网设备要靠私有地址直连那一条 |
+| 私有地址直连 | `geoip:private` 指向直连出站 | 几乎所有配置的基础规则 | 依赖 `geoip` 数据文件 |
+| 指定域名走指定出站 | 用 `domain:` 或 `full:` 点名少量域名 | 只让你自己的少数服务经过服务器 | 程序只给出 IP 时，需要嗅探才能匹配域名 |
+| 按入站分流 | 用 `inboundTag` 把不同本地端口对应到不同出站 | 一个内核同时提供几种出口 | tag 拼写必须一致 |
+| 阻断一类域名 | 用 `geosite:` 分类指向阻断出站 | 例如屏蔽广告域名 | 分类内容由数据文件决定，可能误伤 |
+| 按端口或网络类型 | 用 `port` 或 `network` 指向某个出站 | 让特定端口的流量固定去向 | 与域名条件写在一起时是“且”的关系 |
+
+## 在图形客户端里
+
+图形客户端通常把路由包装成“规则集”或若干选项，背后生成的仍是上面这些字段。v2rayN 的上游 Wiki 目录里有《系统代理和路由说明》《自定义路由规则说明》两页；v2rayNG 与 v2flyNG 的路由界面本站未实测，名称与位置以你安装的版本为准。入口见 [v2rayN 专题](/v2rayn/)、[v2rayNG 专题](/v2rayng/) 与 [v2flyNG 专题](/v2flyng/)。
+
+手写或修改规则之后，先用 [本地检查工具](/lab/) 排除语法错误，再用 [内核测试命令](/config/json/) 确认内核接受。
+
+## 自测
+
+1. 规则 A 写在规则 B 前面，两条都能匹配同一条连接，最后生效的是哪一条？
+2. `domainStrategy` 为 `AsIs` 时，一条只写了 `ip` 条件的规则，能匹配到以域名为目标的连接吗？
+3. 纯字符串 `example.com` 与 `domain:example.com` 的匹配范围有什么不同？

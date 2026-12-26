@@ -1,0 +1,69 @@
+---
+title: "v2rayN 最新版本记录｜7.25.6 稳定版与 8.0 预发布变化"
+description: "v2rayN 当前稳定版为 7.25.6，8.0.0 至 8.0.6 为预发布。本页记录两个通道的发布日期、变更概括、发行文件的差异与近期发行历史，数据来自上游 GitHub Releases。"
+h1: "v2rayN 版本记录：稳定版与预发布"
+navLabel: "v2rayN 版本"
+keyword: "v2rayN 最新版本"
+section: versions
+priority: P1
+template: versions
+lead: "v2rayN 的稳定版是 2026-10-11 发布的 7.25.6。此后上游发布的 8.0.0 到 8.0.6 全部标记为预发布，带来了 WebAPI、AOT 包等较大的变化。"
+published: 2026-12-24
+updated: 2026-12-24
+appliesTo: "v2rayN 7.25.6、8.0.6（2026-12-24 核验）"
+sources: [v2rayn-releases, v2rayn-wiki-files, v2rayn-allowinsecure]
+releaseProjects: [v2rayn]
+faq:
+  - q: "v2rayN 8.0 什么时候成为稳定版？"
+    a: "上游没有公布时间表，本站也不作预测。判断方法是看上游发行页：某个 8.x 版本不再带 Pre-release 标记时，它就是新的稳定版。"
+  - q: "从 7.x 升级到 8.x 需要注意什么？"
+    a: "8.x 仍是预发布。它的发行文件构成变了（新增 AOT、WebAPI 包，Linux 架构减少），路由规则中各条件的关系也有调整（发行说明称与 Xray 文档保持一致）。升级前整份备份便携文件夹，便于回退。"
+  - q: "v2rayN 会自动更新吗？"
+    a: "7.25.6 的发行说明提到新增了「通过代理检查更新」的选项，说明软件带有检查更新的功能。具体行为以你安装的版本为准；无论哪种方式更新，都建议保留上一版的安装包。"
+next:
+  href: /versions/v2rayng/
+  label: "v2rayNG 版本记录"
+---
+
+## 稳定版
+
+<ReleaseNotes project="v2rayn" />
+
+对应的下载文件：[Windows](/download/windows/)、[macOS](/download/macos/)、[Linux](/download/linux/)。
+
+## 预发布
+
+<ReleaseNotes project="v2rayn" channel="prerelease" />
+
+<Callout type="warn" title="预发布不等于最新稳定版">
+
+8.0.x 的每一个版本在上游都标着 Pre-release。除非你明确需要其中的功能，否则请使用 7.25.6。
+
+</Callout>
+
+## 7.25.6 与 8.0.6 的发行文件差异
+
+| 对比项 | 7.25.6（稳定版） | 8.0.6（预发布） |
+| --- | --- | --- |
+| Windows 包 | WPF 与 Avalonia，覆盖 x64、x86、ARM64 | 增加 AOT 包（x64、ARM64）与 WebAPI 包 |
+| macOS 包 | dmg 与 zip，x64 与 ARM64 | 增加 AOT 的 zip 包 |
+| Linux 架构 | x64、ARM64、loong64、riscv64 | 只有 x64、ARM64 |
+| Linux 包类型 | deb、rpm、zip | deb、rpm、zip，另有 AOT 与 WebAPI 的 zip |
+| 无界面运行 | 没有专门的包 | 提供 WebAPI 包 |
+| 签名 | 每个文件配 `.sig` | 每个文件配 `.sig` |
+
+这张表依据两个发行页的实际文件名整理。使用龙芯或 RISC-V 设备的 Linux 用户需要特别留意架构一栏。
+
+## 近期发行历史
+
+<ReleaseHistory project="v2rayn" />
+
+表中只列出最近的发行。更早的版本见[上游发行页](https://github.com/2dust/v2rayN/releases)。
+
+## 阅读发行说明时的提示
+
+- **内核版本单独看。** 7.25.6 的说明里有一个指向 Xray-core v26.10.10 的链接（核验时该标签页在 Xray 的发行页上已经打不开），并提到支持并锁定 sing-box v1.14。应用版本与内核版本是两套编号。
+- **置顶的说明要读。** 近期发行的顶部都链接了关于 allowInsecure 参数被移除的[讨论帖](https://github.com/2dust/v2rayN/discussions/9460)，这关系到旧配置能否继续使用。
+- **不确定下载哪个文件。** 发行说明末尾链接了上游的[发布文件介绍](https://github.com/2dust/v2rayN/wiki/Release-files-introduction)。
+
+回到 [版本总览](/versions/)，或查看 [v2rayN 专题](/v2rayn/)。

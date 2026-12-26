@@ -1,0 +1,114 @@
+---
+import ProviderLayout from '../../../layouts/ProviderLayout.astro';
+import ProviderRankTable from '../../../components/ProviderRankTable.astro';
+import { RANK_ALL, entryPlan, isFeatured, pageMeta, type Provider } from '../../../lib/providers';
+
+const meta = pageMeta('subscription/providers');
+const rows = RANK_ALL.map((provider) => ({ provider, plan: entryPlan(provider) }));
+const featured = rows.filter((r) => isFeatured(r.provider));
+const others = rows.filter((r) => !isFeatured(r.provider));
+
+const pick = (fn: (p: Provider) => boolean) => RANK_ALL.filter(fn);
+const needs = [
+  { need: '想花 ¥20 以内先试一个月', why: '常设月付档不超过 ¥20', list: pick((p) => entryPlan(p).monthly <= 20) },
+  { need: '每月要 1500 GB 以上', why: '有不少于 1500 GB 的周期套餐', list: pick((p) => p.planList.some((x) => x.gb >= 1500)) },
+  { need: '偶尔才用，不想按月付', why: '有不限时流量包，用完为止', list: pick((p) => p.dataPacks.length > 0) },
+  { need: '要五个常用地区以外的节点', why: '资料列出了其它国家或地区', list: pick((p) => /欧洲|英国|韩国|马来西亚/.test(p.regions)) },
+  { need: '官方就支持 Linux 或路由器', why: '系统或设备说明里写明', list: pick((p) => /Linux|路由/.test(p.systems + p.devices)) },
+];
+
+const faq = [
+  {
+    q: '机场和 v2rayN、v2rayNG 是什么关系？',
+    a: '机场提供服务器和订阅，v2rayN、v2rayNG、v2flyNG 是读取订阅并连接的客户端。它们是不同的运营方，本站没有看到客户端上游为名单中任何一家背书。',
+  },
+  {
+    q: '这 20 家都能导入这三款客户端吗？',
+    a: '站长反馈都可以导入。资料中书面列出的第三方客户端主要是 Clash 和小火箭，本站没有逐家实测。v2flyNG 对协议更挑，请先看 [v2flyNG 机场推荐](/subscription/providers/v2flyng/) 的分组。',
+  },
+  {
+    q: '排在前面是因为更快吗？',
+    a: '不是。前 8 家是站长指定的重点推荐，属于推广排序；其余 12 家先看协议兼容面，再沿用站长资料的顺序。本站没有测速，所以不对速度和稳定性作任何排名。',
+  },
+  {
+    q: '应该买月付还是年付？',
+    a: '第一次先买月付。名单里不少机场在 2026 年才成立，退款条件也多半要问客服。确认能导入、晚高峰也够用，再考虑长周期。',
+  },
+];
+---
+
+<ProviderLayout
+  path="/subscription/providers/"
+  title={meta.title}
+  h1={meta.h1}
+  description={meta.description}
+  lead={meta.lead}
+  crumbs={[{ name: '机场推荐', path: '/subscription/providers/' }]}
+  faq={faq}
+  itemList={RANK_ALL.map((p) => ({ name: p.name, path: p.url }))}
+>
+  <h2 id="by-client">先选你用的客户端</h2>
+  <ul class="link-cards">
+    <li><a href="/subscription/providers/v2rayn/"><strong>v2rayN 机场推荐</strong><span>Windows、Mac、Linux：比较 300 GB 以上的月付价</span></a></li>
+    <li><a href="/subscription/providers/v2rayng/"><strong>v2rayNG 机场推荐</strong><span>安卓：比较最低入门价与流量</span></a></li>
+    <li><a href="/subscription/providers/v2flyng/"><strong>v2flyNG 机场推荐</strong><span>安卓 V2Fly 内核：先看协议匹配</span></a></li>
+  </ul>
+
+  <h2 id="ranking">重点推荐（{featured.length} 家）</h2>
+  <p>
+    这 {featured.length} 家由站长指定并排定顺序，<strong>属于推广排序，不是测速或价格排名</strong>。表中价格是每家最便宜的常设月付档，未计优惠码。用 v2flyNG 的人请看"v2flyNG"一列再决定。
+  </p>
+  <ProviderRankTable rows={featured} caption="站长重点推荐的机场" showFit />
+
+  <h2 id="others">其它可选（{others.length} 家）</h2>
+  <p>先看三款客户端的协议兼容面，再沿用站长资料里的顺序。</p>
+  <ProviderRankTable rows={others} start={featured.length + 1} caption="其它可选的机场" showFit />
+
+  <h3 id="fit">"v2flyNG"一列是什么意思</h3>
+  <ul>
+    <li><strong>协议匹配：</strong>资料只列出 Shadowsocks，V2Fly 与 Xray 两个内核的文档都有它，三款客户端在协议上都对得上。</li>
+    <li><strong>部分节点匹配：</strong>同时有多种协议。v2flyNG 用户导入后先选 Shadowsocks 或 Trojan 节点。</li>
+    <li><strong>建议用 v2rayNG：</strong>资料只列出 VLESS，而 V2Fly 文档已把它标为弃用，所以不建议用 v2flyNG 连接。用 v2rayN 或 v2rayNG 不受影响。</li>
+  </ul>
+
+  <h2 id="by-need">按需求找</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="按需求找机场">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">你的需求</th>
+          <th scope="col">筛选条件</th>
+          <th scope="col">符合的机场</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          needs.map((n) => (
+            <tr>
+              <th scope="row">{n.need}</th>
+              <td>{n.why}</td>
+              <td class="link-row">
+                {n.list.map((p) => (
+                  <a href={p.url}>{p.name}</a>
+                ))}
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="ask">下单前问客服四句话</h2>
+  <ol>
+    <li><strong>能给 v2rayN 或 v2rayNG 用的订阅吗？</strong>要的是分享链接形式的订阅。只给 Clash 的 YAML 格式时，客户端未必能拆成一个个节点，原因见 <a href="/compare/v2ray-clash/">V2Ray 和 Clash 的区别</a>。</li>
+    <li><strong>订阅里有哪些协议？</strong>用 v2flyNG 的人尤其要问，答案关系到能不能连。</li>
+    <li><strong>什么情况能退款？</strong>请对方给明确条件，并保存聊天记录。</li>
+    <li><strong>这个优惠码适用我选的套餐吗？</strong>有些码只能用于指定档位或新用户首单。</li>
+  </ol>
+
+  <h2 id="import">买好之后怎么导入</h2>
+  <p>
+    拿到订阅后，电脑看 <a href="/v2rayn/subscription/">v2rayN 订阅导入</a>，安卓看 <a href="/v2rayng/subscription/">v2rayNG 订阅导入</a> 或 <a href="/v2flyng/subscription/">v2flyNG 订阅导入</a>。订阅链接等同于账号凭据，不要发给别人，也不要贴到任何在线转换网站。
+  </p>
+</ProviderLayout>

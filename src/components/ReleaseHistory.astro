@@ -1,0 +1,47 @@
+---
+import { getProject, getReleases, getNote, formatDate } from '../lib/releases';
+
+interface Props {
+  project: string;
+}
+const { project } = Astro.props;
+const p = getProject(project);
+const r = getReleases(project);
+---
+
+<div class="table-wrap" tabindex="0" role="region" aria-label={`${p.name} 近期发行记录`}>
+  <table>
+    <caption class="sr-only">{p.name} 近期发行记录（核验于 {r.verifiedAt}）</caption>
+    <thead>
+      <tr>
+        <th scope="col">版本 tag</th>
+        <th scope="col">通道</th>
+        <th scope="col">上游发布日期</th>
+        <th scope="col">本站概括</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        r.history.map((h) => {
+          const note = getNote(project, h.tag);
+          return (
+            <tr>
+              <th scope="row">
+                <a href={h.releaseUrl} rel="noopener noreferrer">
+                  {h.tag}
+                </a>
+              </th>
+              <td>
+                <span class={`chip ${h.releaseChannel === 'stable' ? 'chip--stable' : 'chip--pre'}`}>
+                  {h.releaseChannel === 'stable' ? '稳定版' : '预发布'}
+                </span>
+              </td>
+              <td>{formatDate(h.publishedAt)}</td>
+              <td>{note ? note.summary[0] : '未单独概括，请阅读上游发行说明'}</td>
+            </tr>
+          );
+        })
+      }
+    </tbody>
+  </table>
+</div>
